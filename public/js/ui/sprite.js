@@ -94,6 +94,36 @@ function spots(c, hsh) {
   return pts.slice(0, 2 + (hsh % 3)).map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3.5" fill="${shade(c, -0.25)}" opacity=".8"/>`).join('');
 }
 
+// 各部件在 96×96 画布上占的范围 [左, 上, 右, 下]。
+// 画完以后按这些范围把画面裁到刚好装下这只精灵，让占位图填满格子。
+const BODY_BOX = [[22, 32, 74, 84], [28, 28, 68, 84], [18, 38, 78, 84], [22, 30, 74, 84], [24, 28, 72, 84]];
+const TOP_BOX = {
+  fire: [34, 14, 62, 36], water: [40, 12, 56, 32], grass: [30, 18, 66, 36], electric: [28, 16, 68, 34],
+  ice: [36, 10, 62, 34], fighting: [26, 32, 80, 40], ground: [32, 22, 64, 34], flying: [8, 30, 88, 56],
+  psychic: [43, 33, 53, 43], bug: [27, 13, 69, 34], rock: [34, 16, 64, 36], ghost: [46, 14, 56, 32],
+  dragon: [24, 16, 72, 36], dark: [28, 18, 68, 40], steel: [43, 25, 53, 35], fairy: [38, 26, 58, 38], normal: [24, 24, 72, 44],
+};
+const WING_BOX = [8, 30, 88, 56];
+const FEET_BOX = [31, 80, 65, 88];
+const SHADOW_BOX = [26, 84, 70, 92];
+const AURA_BOX = [6, 12, 90, 96];
+
+/** 把几个范围合起来，算出一个正方形的 viewBox（四周留 margin） */
+function fitView(boxes, margin = 5) {
+  let [x0, y0, x1, y1] = [Infinity, Infinity, -Infinity, -Infinity];
+  for (const b of boxes) {
+    if (!b) continue;
+    x0 = Math.min(x0, b[0]);
+    y0 = Math.min(y0, b[1]);
+    x1 = Math.max(x1, b[2]);
+    y1 = Math.max(y1, b[3]);
+  }
+  const side = Math.max(x1 - x0, y1 - y0) + margin * 2;
+  const f = (v) => +v.toFixed(1);
+  return `${f((x0 + x1 - side) / 2)} ${f((y0 + y1 - side) / 2)} ${f(side)} ${f(side)}`;
+}
+const lift = (b, dy) => b && [b[0], b[1] + dy, b[2], b[3] + dy];
+
 export function placeholderSvg(sp) {
   const s = SPECIES[sp];
   if (!s) return eggSvg();
@@ -105,19 +135,28 @@ export function placeholderSvg(sp) {
   const dark = shade(c, -0.45);
   const stage = s.legendary ? 3 : stageOf(sp);
   const final = !s.evo;
-  const k = s.legendary ? 1.06 : stage === 1 && !final ? 0.76 : stage === 2 && !final ? 0.88 : 1;
   const ghost = t1 === 'ghost' || t2 === 'ghost';
+  const dy = ghost ? -4 : 0;
   const aura = s.legendary ? `<circle cx="48" cy="54" r="40" fill="none" stroke="${shade(c, 0.3)}" stroke-width="3" stroke-dasharray="4 6" opacity=".8"/>` : '';
   const sideF = feature(t2 === 'flying' || t2 === 'bug' ? t2 : t1 === 'flying' || t1 === 'bug' ? t1 : t1 === 'dragon' && final ? 'dragon' : '', c, dark, 'side');
-  const topF = feature(t1, c, dark, 'top') || feature(t2 || 'normal', c, dark, 'top');
+  const topKey = [t1, t2 || 'normal'].find((t) => feature(t, c, dark, 'top'));
+  const topF = topKey ? feature(topKey, c, dark, 'top') : '';
   const sp2 = t1 === 'poison' || t2 === 'poison' ? spots(c, h) : '';
   const feet = ghost ? '' : `<ellipse cx="38" cy="84" rx="7" ry="4" fill="${dark}" stroke="#1D2342" stroke-width="2"/><ellipse cx="58" cy="84" rx="7" ry="4" fill="${dark}" stroke="#1D2342" stroke-width="2"/>`;
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">${aura}<ellipse cx="48" cy="88" rx="22" ry="4" fill="#000" opacity=".12"/><g transform="translate(48 88) scale(${k}) translate(-48 -88)${ghost ? ' translate(0 -4)' : ''}">${sideF}${feet}${body(h % 5, c, belly, dark, ghost)}${sp2}${topF}${faceSvg(stage, t1, h)}</g></svg>`;
+  const view = fitView([
+    lift(BODY_BOX[h % 5], dy),
+    ghost ? null : FEET_BOX,
+    lift(topKey && TOP_BOX[topKey], dy),
+    lift(sideF && WING_BOX, dy),
+    SHADOW_BOX,
+    s.legendary ? AURA_BOX : null,
+  ]);
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${view}">${aura}<ellipse cx="48" cy="88" rx="22" ry="4" fill="#000" opacity=".12"/><g${ghost ? ' transform="translate(0 -4)"' : ''}>${sideF}${feet}${body(h % 5, c, belly, dark, ghost)}${sp2}${topF}${faceSvg(stage, t1, h)}</g></svg>`;
   return svg;
 }
 
 function eggSvg() {
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><ellipse cx="48" cy="88" rx="18" ry="4" fill="#000" opacity=".12"/><path d="M48 18 C64 18 72 44 72 60 C72 76 62 86 48 86 C34 86 24 76 24 60 C24 44 32 18 48 18Z" fill="#fff8e7" stroke="#b8a77a" stroke-width="2.2"/><circle cx="40" cy="48" r="5" fill="#9bd27a"/><circle cx="58" cy="62" r="7" fill="#9bd27a"/><circle cx="44" cy="72" r="4" fill="#9bd27a"/><circle cx="56" cy="38" r="3.5" fill="#9bd27a"/></svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="6 13 84 84"><ellipse cx="48" cy="88" rx="18" ry="4" fill="#000" opacity=".12"/><path d="M48 18 C64 18 72 44 72 60 C72 76 62 86 48 86 C34 86 24 76 24 60 C24 44 32 18 48 18Z" fill="#fff8e7" stroke="#b8a77a" stroke-width="2.2"/><circle cx="40" cy="48" r="5" fill="#9bd27a"/><circle cx="58" cy="62" r="7" fill="#9bd27a"/><circle cx="44" cy="72" r="4" fill="#9bd27a"/><circle cx="56" cy="38" r="3.5" fill="#9bd27a"/></svg>`;
 }
 
 export function placeholderUrl(sp) {
