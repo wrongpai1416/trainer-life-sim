@@ -8,6 +8,7 @@ import { ballArt, sceneArt, itemArt, typeGlyph } from './art.js';
 import { el, esc } from './dom.js';
 import { hpColor } from './cards.js';
 import { loadSettings, saveSettings } from '../core/store.js';
+import { sfx, soundOn, setSound } from './sound.js';
 
 const TERRAINS = ['grass', 'forest', 'water', 'sea', 'cave', 'mountain', 'city', 'snow', 'volcano', 'ruins', 'night', 'gym', 'league'];
 const KIND = { wild: '野生精灵', trainer: '训练家', gym: '道馆战', rival: '劲敌', villain: '反派', npc: '世界线', elite: '四天王', champion: '冠军战', legend: '传说' };
@@ -30,6 +31,7 @@ export function runBattleUI(b, { hint = false, onEnd, playerName = '你' }) {
     <div class="b-top">
       <span class="b-title"><span class="k">${esc(kindLabel)}</span>${wild ? '' : esc(headName(kindLabel, spec.foe.name))}</span>
       <div class="b-tools">
+        <button data-tool="sound" data-sfx="none" aria-label="音效" aria-pressed="${soundOn()}">${icon(soundOn() ? 'sound' : 'mute')}</button>
         <button data-tool="speed" aria-label="战斗速度">${icon('ff')}×${settings.speed}</button>
         <button data-tool="auto" class="${settings.auto ? 'on' : ''}" aria-pressed="${!!settings.auto}">自动</button>
         ${wild ? '' : `<button data-tool="skip">${icon('skip')}跳过</button>`}
@@ -77,6 +79,11 @@ export function runBattleUI(b, { hint = false, onEnd, playerName = '你' }) {
   q('.dialog').addEventListener('click', () => skipWait && skipWait());
 
   // ── 工具栏 ──
+  q('[data-tool="sound"]').addEventListener('click', (e) => {
+    setSound(!soundOn());
+    e.currentTarget.innerHTML = icon(soundOn() ? 'sound' : 'mute');
+    e.currentTarget.setAttribute('aria-pressed', String(soundOn()));
+  });
   q('[data-tool="speed"]').addEventListener('click', (e) => {
     settings.speed = settings.speed >= 3 ? 1 : settings.speed + 1;
     e.currentTarget.innerHTML = `${icon('ff')}×${settings.speed}`;
@@ -156,6 +163,7 @@ export function runBattleUI(b, { hint = false, onEnd, playerName = '你' }) {
         await delay(420 + e.text.length * 22);
         break;
       case 'send':
+        sfx('send');
         renderSide(e.side);
         await delay(380);
         break;
@@ -170,16 +178,19 @@ export function runBattleUI(b, { hint = false, onEnd, playerName = '你' }) {
             spot.p.style.setProperty('--fx', TYPES[e.type].color);
             spot.f.style.setProperty('--fx', TYPES[e.type].color);
           }
+          sfx('attack');
           sp.classList.add('lunge');
           await delay(240);
           sp.classList.remove('lunge');
         } else if (e.kind === 'hit') {
+          sfx(e.eff > 1 ? 'hitSuper' : e.eff > 0 && e.eff < 1 ? 'hitWeak' : 'hit');
           sp.classList.add('hit');
           if (e.eff > 1) arena.classList.add('shake');
           await delay(330);
           sp.classList.remove('hit');
           arena.classList.remove('shake');
         } else if (e.kind === 'heal') {
+          sfx('heal');
           sp.classList.add('heal');
           await delay(320);
           sp.classList.remove('heal');
@@ -188,15 +199,18 @@ export function runBattleUI(b, { hint = false, onEnd, playerName = '你' }) {
       }
       case 'stat': {
         const sp = spot[e.side];
+        sfx(e.up ? 'statUp' : 'statDown');
         sp.classList.add(e.up ? 'buff' : 'debuff');
         await delay(300);
         sp.classList.remove('buff', 'debuff');
         break;
       }
       case 'status':
+        if (e.status) sfx('status');
         setStatus(e.side, e.status);
         break;
       case 'faint':
+        sfx('faint');
         spot[e.side].classList.add('faint');
         pips(e.side);
         await delay(520);
@@ -216,20 +230,24 @@ export function runBattleUI(b, { hint = false, onEnd, playerName = '你' }) {
     const mon = spot.f.querySelector('.mon');
     fx.innerHTML = ballArt(e.ball);
     fx.className = 'ball-fx throw';
+    sfx('throw');
     await delay(440);
     mon.classList.add('sucked');
     fx.className = 'ball-fx';
     fx.style.opacity = '1';
     for (let i = 0; i < e.shakes; i++) {
       fx.classList.add('shake');
+      sfx('shake');
       await delay(430);
       fx.classList.remove('shake');
       await delay(150);
     }
     if (e.ok) {
+      sfx('caught');
       fx.classList.add('caught');
       await delay(620);
     } else {
+      sfx('breakFree');
       mon.classList.remove('sucked');
       fx.className = 'ball-fx';
       fx.style.opacity = '';
@@ -254,6 +272,8 @@ export function runBattleUI(b, { hint = false, onEnd, playerName = '你' }) {
     if (ended) return;
     ended = true;
     const [txt, cls] = RESULT[result] || RESULT.lose;
+    // 收服成功的音乐在灵球扣上时已经放过了
+    if (result !== 'caught') sfx(result === 'win' ? 'win' : result === 'run' ? 'run' : 'lose');
     const r = q('.result');
     r.querySelector('span').textContent = txt;
     r.className = `result show ${cls}`;
@@ -376,6 +396,7 @@ export function runBattleUI(b, { hint = false, onEnd, playerName = '你' }) {
   async function intro() {
     if (!wild) {
       vs.classList.add('show');
+      sfx('vs');
       setMsg('');
       await delay(1150);
       vs.classList.add('out');

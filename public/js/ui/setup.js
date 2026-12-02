@@ -11,6 +11,7 @@ import { icon } from './icons.js';
 import { ballArt, regionArt } from './art.js';
 import { esc, toast } from './dom.js';
 import { app, go, register } from './app.js';
+import { sfx } from './sound.js';
 
 const NAMES = ['阿杰', '小鱼', '团子', '阿星', '小满', '十一', '阿木', '林檎', '小葵', '夏天', '橘子', '一一', '小白', '阿乐', '青柠', '可可', '阿远', '南风', '小七', '豆包'];
 const POINTS = 20;
@@ -91,7 +92,7 @@ register('setup', (root) => {
       <div class="name-row"><input class="input" id="nm" maxlength="8" value="${esc(st.name)}" autocomplete="off"><button class="icon-btn" data-dice aria-label="换一个名字">${icon('refresh')}</button></div>
       <p class="field">出生在哪个地区</p>
       <div class="posters">${REGION_LIST.map(
-        (r) => `<button class="poster ${st.region === r.id ? 'on' : ''}" data-r="${r.id}" style="--rc:${r.color}" aria-pressed="${st.region === r.id}">
+        (r) => `<button class="poster ${st.region === r.id ? 'on' : ''}" data-r="${r.id}" data-sfx="none" style="--rc:${r.color}" aria-pressed="${st.region === r.id}">
           ${regionArt(r.id)}
           <div class="poster-body">
             <div class="poster-name">${esc(r.name)}</div><span class="poster-home">${esc(r.home)}</span>
@@ -111,6 +112,7 @@ register('setup', (root) => {
     };
     root.querySelectorAll('[data-r]').forEach((b) =>
       (b.onclick = () => {
+        sfx(st.region === b.dataset.r ? 'tap' : 'stamp');
         st.region = b.dataset.r;
         root.querySelectorAll('[data-r]').forEach((x) => {
           x.classList.toggle('on', x === b);
@@ -129,15 +131,15 @@ register('setup', (root) => {
   function step2() {
     const hasL2 = meta.legacy.length >= 2;
     const body = !st.talents
-      ? `<div class="gacha">${ballArt('masterball')}<p class="story">每一世的天赋都不一样。从十个里挑三个带走。</p><button class="btn primary slant" data-draw><span class="un">${icon('sparkle')}天赋十连抽</span></button></div>`
+      ? `<div class="gacha">${ballArt('masterball')}<p class="story">每一世的天赋都不一样。从十个里挑三个带走。</p><button class="btn primary slant" data-draw data-sfx="none"><span class="un">${icon('sparkle')}天赋十连抽</span></button></div>`
       : `<div class="pick-count"><span>挑三个带走</span><span><b>${st.picked.length}</b> / 3</span></div>
         <div class="talents">${st.talents
           .map((t, i) => {
             const on = st.picked.includes(t.id);
-            return `<button class="talent g${t.grade} ${st.fresh ? 'flip' : ''} ${on ? 'on' : ''}" data-t="${t.id}" style="animation-delay:${i * 70}ms" aria-pressed="${on}"><span class="grade">${GRADE_NAMES[t.grade]}</span><b>${esc(t.name)}</b><span>${esc(t.desc)}</span>${on ? stamp('', '带走', 's-new') : ''}</button>`;
+            return `<button class="talent g${t.grade} ${st.fresh ? 'flip' : ''} ${on ? 'on' : ''}" data-t="${t.id}" data-sfx="none" style="animation-delay:${i * 70}ms" aria-pressed="${on}"><span class="grade">${GRADE_NAMES[t.grade]}</span><b>${esc(t.name)}</b><span>${esc(t.desc)}</span>${on ? stamp('', '带走', 's-new') : ''}</button>`;
           })
           .join('')}</div>
-        ${st.redraws > 0 ? `<p style="margin:16px 0 0"><button class="btn small" data-redraw>${icon('refresh')}不满意，重抽一次</button></p>` : ''}`;
+        ${st.redraws > 0 ? `<p style="margin:16px 0 0"><button class="btn small" data-redraw data-sfx="none">${icon('refresh')}不满意，重抽一次</button></p>` : ''}`;
     shell('天赋', body, `<button class="btn primary slant" data-next ${st.talents && st.picked.length === 3 ? '' : 'disabled'}><span class="un">下一步：分配属性${icon('arrow')}</span></button>`);
     const draw = () => {
       st.talents = drawTalents(hasL2);
@@ -145,6 +147,11 @@ register('setup', (root) => {
       st.fresh = true;
       render();
       st.fresh = false;
+      // 十张卡依次翻开（和 .talent.flip 的 70ms 间隔对齐），抽到最高档的再响一声
+      sfx('draw');
+      st.talents.forEach((t, i) => sfx('flip', 0.08 + i * 0.07));
+      const top = st.talents.findIndex((t) => t.grade === 3);
+      if (top >= 0) sfx('rare', 0.25 + top * 0.07);
     };
     root.querySelector('[data-draw]')?.addEventListener('click', draw);
     root.querySelector('[data-redraw]')?.addEventListener('click', () => {
@@ -154,9 +161,16 @@ register('setup', (root) => {
     root.querySelectorAll('[data-t]').forEach((b) =>
       (b.onclick = () => {
         const id = b.dataset.t;
-        if (st.picked.includes(id)) st.picked = st.picked.filter((x) => x !== id);
-        else if (st.picked.length < 3) st.picked.push(id);
-        else return toast('最多带走三个天赋', 'lock');
+        if (st.picked.includes(id)) {
+          st.picked = st.picked.filter((x) => x !== id);
+          sfx('back');
+        } else if (st.picked.length < 3) {
+          st.picked.push(id);
+          sfx('stamp');
+        } else {
+          sfx('back');
+          return toast('最多带走三个天赋', 'lock');
+        }
         render();
       }),
     );
@@ -176,7 +190,7 @@ register('setup', (root) => {
       ? `<p class="field">前世的伙伴<small>可选，最多 ${maxLegacy} 只，会以幼年形态陪你出发</small></p>
         <div class="legacy-row">${meta.legacy
           .filter((sp) => SPECIES[sp])
-          .map((sp) => `<button class="legacy ${st.legacy.includes(sp) ? 'on' : ''}" data-l="${sp}" aria-pressed="${st.legacy.includes(sp)}">${spriteImg(sp)}<span>${esc(SPECIES[sp].name)}</span>${st.legacy.includes(sp) ? stamp('', '同行', 's-new') : ''}</button>`)
+          .map((sp) => `<button class="legacy ${st.legacy.includes(sp) ? 'on' : ''}" data-l="${sp}" data-sfx="none" aria-pressed="${st.legacy.includes(sp)}">${spriteImg(sp)}<span>${esc(SPECIES[sp].name)}</span>${st.legacy.includes(sp) ? stamp('', '同行', 's-new') : ''}</button>`)
           .join('')}</div>`
       : `<p class="field">前世的伙伴</p><p class="empty-note">当上冠军以后，队伍里有进化形态的精灵会记住你。下一世可以带着它的幼年形态出发。</p>`;
     shell(
@@ -219,9 +233,11 @@ register('setup', (root) => {
     root.querySelectorAll('[data-l]').forEach((b) =>
       (b.onclick = () => {
         const sp = b.dataset.l;
-        if (st.legacy.includes(sp)) st.legacy = st.legacy.filter((x) => x !== sp);
+        const had = st.legacy.includes(sp);
+        if (had) st.legacy = st.legacy.filter((x) => x !== sp);
         else if (st.legacy.length < maxLegacy) st.legacy.push(sp);
         else st.legacy = [...st.legacy.slice(1), sp];
+        sfx(had ? 'back' : 'stamp');
         render();
       }),
     );
