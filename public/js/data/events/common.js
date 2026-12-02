@@ -46,13 +46,13 @@ export function wildChoices(ctx, extra = []) {
 
 function setW(ctx) {
   const { sp, shiny } = ctx.data;
-  ctx.vars.w = `【${shiny ? '✨' : ''}${SPECIES[sp].name}】`;
+  ctx.vars.w = `【${shiny ? '闪光' : ''}${SPECIES[sp].name}】`;
 }
 
 function joinCard(ctx, r, extraText = '') {
   setW(ctx);
   return {
-    icon: r.mon.shiny ? '✨' : '🎉',
+    icon: r.mon.shiny ? 'sparkle' : 'ball',
     title: ctx.pick(JOIN_TITLES),
     text: `${extraText || ctx.pick(JOIN_TEXTS)}${r.text ? '\n' + r.text : ''}`,
   };
@@ -125,7 +125,7 @@ export function wildEvent(opts) {
       if (opts.lvlOffset != null) ctx.data.lvlOffset = opts.lvlOffset;
       setW(ctx);
       const [title, text] = typeof opts.intro === 'function' ? opts.intro(ctx) : ctx.pick(opts.intro);
-      const shinyNote = ctx.data.shiny ? '\n……等等，它的颜色好像和图鉴上的不太一样？✨' : '';
+      const shinyNote = ctx.data.shiny ? '\n……等等，它的颜色好像和图鉴上的不太一样？是闪光精灵！' : '';
       return { title, text: text + shinyNote, choices: wildChoices(ctx, opts.extra ? opts.extra(ctx) : []) };
     },
     on: { ...wildOn, ...(opts.on || {}) },
@@ -160,7 +160,7 @@ export function shopChoices(ctx, count = 4) {
   const avail = SHOP.filter((s) => !s.minCh || ctx.tier >= s.minCh);
   const list = avail.slice(-count).map((s) => ({
     key: s.key,
-    label: `买${s.label} · ${s.price}金币`,
+    label: `买${s.label}（${s.price} 金币）`,
     disabled: ctx.run.money < s.price,
     note: ctx.run.money < s.price ? '钱不够' : '',
   }));
@@ -174,7 +174,7 @@ export const shopOn = Object.fromEntries([
     (ctx) => {
       ctx.money(-s.price);
       const got = Object.entries(s.items).map(([k, n]) => ctx.give(k, n)).join('、');
-      return { icon: '🛍️', title: `买了${s.label}`, text: `花了 ${s.price} 金币，买到了${got}。${ctx.pick(['店员送了你一张会员卡。', '店员热情地说「欢迎下次光临！」', '{lead}好奇地闻了闻新买的东西。', ''])}` };
+      return { icon: 'bag', title: `买了${s.label}`, text: `花了 ${s.price} 金币，买到了${got}。${ctx.pick(['店员送了你一张会员卡。', '店员热情地说「欢迎下次光临！」', '{lead}好奇地闻了闻新买的东西。', ''])}` };
     },
   ]),
   ['shop_leave', () => ({ title: '逛了一圈什么都没买', text: '店员的眼神有点幽怨。' })],

@@ -72,7 +72,7 @@ function body(shapeIdx, c, belly, dark, ghost) {
     `M50 30 C66 32 72 46 72 60 ${ghost ? bottom : 'C72 76 60 84 46 84 C32 84 24 74 24 62'} C24 46 34 28 50 30Z`,
   ];
   const d = shapes[shapeIdx % shapes.length];
-  return `<path d="${d}" fill="${c}" stroke="${dark}" stroke-width="2.2" ${ghost ? 'opacity="0.92"' : ''}/>
+  return `<path d="${d}" fill="${c}" stroke="#1D2342" stroke-width="2.8" stroke-linejoin="round" ${ghost ? 'opacity="0.94"' : ''}/>
     <ellipse cx="48" cy="66" rx="14" ry="11" fill="${belly}" opacity="0.85"/>`;
 }
 
@@ -111,7 +111,7 @@ export function placeholderSvg(sp) {
   const sideF = feature(t2 === 'flying' || t2 === 'bug' ? t2 : t1 === 'flying' || t1 === 'bug' ? t1 : t1 === 'dragon' && final ? 'dragon' : '', c, dark, 'side');
   const topF = feature(t1, c, dark, 'top') || feature(t2 || 'normal', c, dark, 'top');
   const sp2 = t1 === 'poison' || t2 === 'poison' ? spots(c, h) : '';
-  const feet = ghost ? '' : `<ellipse cx="38" cy="84" rx="7" ry="4" fill="${dark}"/><ellipse cx="58" cy="84" rx="7" ry="4" fill="${dark}"/>`;
+  const feet = ghost ? '' : `<ellipse cx="38" cy="84" rx="7" ry="4" fill="${dark}" stroke="#1D2342" stroke-width="2"/><ellipse cx="58" cy="84" rx="7" ry="4" fill="${dark}" stroke="#1D2342" stroke-width="2"/>`;
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">${aura}<ellipse cx="48" cy="88" rx="22" ry="4" fill="#000" opacity=".12"/><g transform="translate(48 88) scale(${k}) translate(-48 -88)${ghost ? ' translate(0 -4)' : ''}">${sideF}${feet}${body(h % 5, c, belly, dark, ghost)}${sp2}${topF}${faceSvg(stage, t1, h)}</g></svg>`;
   return svg;
 }

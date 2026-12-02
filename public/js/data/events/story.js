@@ -163,15 +163,15 @@ function e4Event(i) {
         return { sp: f, lvl: (k === e.team.length - 1 ? 57 + i : 55 + i - ctx.ri(0, 1)) + bstAdj(f, 530) };
       });
       ctx.battle(
-        { kind: 'elite', tier: 8, terrain: 'league', carryHp: true, prize: 5000, foe: { name: `${e.title.split(' · ')[0]} ${e.name}`, team, ai: 'smart', items: { superpotion: 1 }, intro: e.lines.intro, winLine: e.lines.win } },
+        { kind: 'elite', tier: 8, terrain: 'league', carryHp: true, prize: 5000, foe: { name: `四天王 ${e.name}`, team, ai: 'smart', items: { superpotion: 1 }, intro: e.lines.intro, winLine: e.lines.win } },
         { win: 'win', lose: 'lose' },
       );
       return {
         kind: 'league',
-        icon: '🏛️',
+        icon: 'pillar',
         tag: '联盟',
         title: `第${['一', '二', '三', '四'][i]}位四天王：${e.name}`,
-        text: `${e.title}。擅长${T(e.type)}属性。\n${['推开第一扇门，房间里冷冷清清，只有一个人在等你。', '第二扇门后，空气都变得凝重起来。', '第三扇门。你听见自己的心跳声越来越响。', '最后一位四天王。只要赢下这一场——'][i]}`,
+        text: `四天王「${e.title}」，擅长${T(e.type)}属性。\n${['推开第一扇门，房间里冷冷清清，只有一个人在等你。', '第二扇门后，空气都变得凝重起来。', '第三扇门。你听见自己的心跳声越来越响。', '最后一位四天王。只要赢下这一场——'][i]}`,
       };
     },
     on: {
@@ -186,14 +186,14 @@ function e4Event(i) {
         }
         return {
           kind: 'league',
-          icon: '✅',
+          icon: 'check',
           title: `击败了四天王${e.name}`,
           text: `${e.name}：「${e.lines.win}」\n${i < 3 ? '在休息区稍作调整，大家恢复了一些体力。下一扇门已经打开了。' : '通往冠军之间的楼梯前，联盟的护士小姐为精灵们做了最后一次治疗。「去吧，大家都在等着看呢。」'}`,
         };
       },
       lose(ctx) {
         ctx.end('elite_fail');
-        return { kind: 'league', icon: '💔', title: `倒在了四天王${ctx.R.elite[i].name}面前`, text: '眼前一黑。等你醒来，已经躺在联盟的医务室里了。' };
+        return { kind: 'league', icon: 'heartbreak', title: `倒在了四天王${ctx.R.elite[i].name}面前`, text: '眼前一黑。等你醒来，已经躺在联盟的医务室里了。' };
       },
     },
   };
@@ -222,7 +222,7 @@ export const STORY_EVENTS = [
       if (t('alien')) lines.push('那天夜里，有人看见一颗流星落在了后山。');
       if (t('chosen')) lines.push('据说你出生的那一刻，天边出现了一道彩虹。');
       if (ctx.run.legacy.length) lines.push('护士说，你出生的时候，窗外一直有一只精灵在往里张望。');
-      return { kind: 'life', icon: '👶', title: '你出生在{home}', text: lines.join('') };
+      return { kind: 'life', icon: 'sprout', title: '你出生在{home}', text: lines.join('') };
     },
   },
   {
@@ -255,8 +255,8 @@ export const STORY_EVENTS = [
       const picks = ctx.shuffle(pool).slice(0, 2);
       const [t1, x1] = picks[0]();
       const [t2, x2] = picks[1]();
-      ctx.say({ kind: 'life', icon: '🧒', title: `五岁 · ${t1}`, text: x1 });
-      return { kind: 'life', icon: '🎒', title: `八岁 · ${t2}`, text: x2 };
+      ctx.say({ kind: 'life', icon: 'cap', title: `五岁那年，${t1}`, text: x1 });
+      return { kind: 'life', icon: 'bag', title: `八岁那年，${t2}`, text: x2 };
     },
   },
   {
@@ -278,7 +278,7 @@ export const STORY_EVENTS = [
       if (ctx.talent('rich')) extra += '爸爸塞给你一张金卡：「钱不够就刷。」';
       return {
         kind: 'life',
-        icon: '🎂',
+        icon: 'gift',
         title: '十岁生日，出发的日子',
         text: `今天是你的十岁生日，也是可以成为训练家的日子。妈妈一大早就帮你收拾好了背包，塞进了${gifts.join('、')}。${extra}\n「去吧，{player}。累了就回家。」`,
       };
@@ -295,7 +295,7 @@ export const STORY_EVENTS = [
       });
       return {
         kind: 'choice',
-        icon: '🔴',
+        icon: 'ball',
         title: '{prof}的桌上放着三颗灵球',
         text: `${ctx.flag('labkid') ? '「哟，是当年那个扫地的小鬼啊！」' : ''}{prof}推了推眼镜：「欢迎！这三只精灵里，你可以选一只作为你的第一个伙伴。」\n${st.map((id) => `【${SPECIES[id].name}】${SPECIES[id].desc}`).join('\n')}`,
         choices: labels.map((l, i) => ({ key: `s${i}`, label: `选择${l}` })),
@@ -311,7 +311,7 @@ export const STORY_EVENTS = [
       const sp = ctx.run.rival.starter;
       return {
         kind: 'rival',
-        icon: '⚡',
+        icon: 'bolt',
         tag: '劲敌',
         title: '劲敌{rival}登场',
         text: `${ctx.talent('childhood') ? '从小一起长大的' : '邻居家的'}{rival}冲进研究所，一把抓起了另一颗灵球——是${ctx.nm(sp)}！\n「${rivalLine(ctx, 'r1', 'intro')}」`,
@@ -335,7 +335,7 @@ export const STORY_EVENTS = [
       const g = ctx.tier >= 1 ? ctx.give('greatball', 2) : ctx.give('ball', 5);
       return {
         kind: 'story',
-        icon: '📞',
+        icon: 'phone',
         title: '{prof}打来了电话',
         text: `「{player}，旅途还顺利吗？我给你寄了点东西。」\n你收到了${g}。\n「对了，最近有人说看到了传说中的${ctx.R.legend.title}……不知道是不是真的。你路上留意一下。」`,
       };
@@ -348,7 +348,7 @@ export const STORY_EVENTS = [
     type: 'beat',
     run(ctx) {
       rivalBeat(ctx, 'r2', 3, -1, 'basic');
-      return { kind: 'rival', icon: '⚡', tag: '劲敌', title: '在{place}遇到了{rival}', text: `「${rivalLine(ctx, 'r2', 'intro')}」` };
+      return { kind: 'rival', icon: 'bolt', tag: '劲敌', title: '在{place}遇到了{rival}', text: `「${rivalLine(ctx, 'r2', 'intro')}」` };
     },
     on: {
       win(ctx) {
@@ -366,7 +366,7 @@ export const STORY_EVENTS = [
     type: 'beat',
     run(ctx) {
       rivalBeat(ctx, 'r3', 4, -1, 'basic');
-      return { kind: 'rival', icon: '⚡', tag: '劲敌', title: '{rival}在路口等你', text: `{rival}的队伍明显变强了。\n「${rivalLine(ctx, 'r3', 'intro')}」` };
+      return { kind: 'rival', icon: 'bolt', tag: '劲敌', title: '{rival}在路口等你', text: `{rival}的队伍明显变强了。\n「${rivalLine(ctx, 'r3', 'intro')}」` };
     },
     on: {
       win(ctx) {
@@ -387,7 +387,7 @@ export const STORY_EVENTS = [
       const rec = ctx.run.rival;
       return {
         kind: 'rival',
-        icon: '⚡',
+        icon: 'bolt',
         tag: '宿命之战',
         title: '冠军之路的尽头，{rival}在等你',
         text: `你们之间的战绩是 ${rec.losses} 胜 ${rec.wins} 负。\n「${rivalLine(ctx, 'final', 'intro')}」`,
@@ -397,7 +397,7 @@ export const STORY_EVENTS = [
       win(ctx) {
         ctx.run.rival.losses++;
         ctx.bondAll(5);
-        return { kind: 'rival', icon: '🤝', title: '和{rival}的最后一战', text: `「${rivalLine(ctx, 'final', 'win')}」` };
+        return { kind: 'rival', icon: 'hand', title: '和{rival}的最后一战', text: `「${rivalLine(ctx, 'final', 'win')}」` };
       },
       lose(ctx) {
         ctx.run.rival.wins++;
@@ -415,7 +415,7 @@ export const STORY_EVENTS = [
       const canJoin = ctx.attr('courage') <= 5 || ctx.attr('charm') >= 8 || ctx.tflag('airhead');
       return {
         kind: 'villain',
-        icon: '🦹',
+        icon: 'mask',
         tag: V.name,
         title: '穿黑衣服的人在抢精灵',
         text: `{place}的小路上，两个${V.grunt}正围着一个哭泣的小孩，想抢走他怀里的精灵。\n「小鬼，乖乖交出来！我们${V.name}看上的东西，还没有得不到的！」`,
@@ -435,7 +435,7 @@ export const STORY_EVENTS = [
       win(ctx) {
         ctx.set('villainFoe');
         ctx.attrUp('courage');
-        return { kind: 'villain', icon: '🦸', title: `赶跑了${ctx.R.villain.name}`, text: `${ctx.R.villain.grunt}灰溜溜地逃走了。小孩抽抽搭搭地向你道谢，还把口袋里的${ctx.give(randomItem(ctx))}送给了你。\n逃跑的时候，他们好像说了一句「${ctx.R.villain.facility}」……` };
+        return { kind: 'villain', icon: 'star', title: `赶跑了${ctx.R.villain.name}`, text: `${ctx.R.villain.grunt}灰溜溜地逃走了。小孩抽抽搭搭地向你道谢，还把口袋里的${ctx.give(randomItem(ctx))}送给了你。\n逃跑的时候，他们好像说了一句「${ctx.R.villain.facility}」……` };
       },
       lose(ctx) {
         const victim = ctx.member({ exclude: true });
@@ -449,7 +449,7 @@ export const STORY_EVENTS = [
           const m = ctx.money(-Math.min(ctx.run.money, 1000));
           t = `他们还抢走了你 ${m} 金币。`;
         }
-        return { kind: 'villain', icon: '😭', title: `被${ctx.R.villain.name}打败了`, text: `你被打倒在地，${ctx.R.villain.grunt}抢走了小孩的精灵扬长而去。${t}\n「${ctx.R.villain.name}……我记住你们了。」` };
+        return { kind: 'villain', icon: 'heartbreak', title: `被${ctx.R.villain.name}打败了`, text: `你被打倒在地，${ctx.R.villain.grunt}抢走了小孩的精灵扬长而去。${t}\n「${ctx.R.villain.name}……我记住你们了。」` };
       },
       police(ctx) {
         if (ctx.attr('wisdom') >= 6 || ctx.chance(0.5)) {
@@ -466,7 +466,7 @@ export const STORY_EVENTS = [
         ctx.set('villainPath');
         return {
           kind: 'villain',
-          icon: '🖤',
+          icon: 'mask',
           tag: '暗面',
           title: `加入了${ctx.R.villain.name}`,
           text: `${ctx.R.villain.grunt}愣了一下，随即大笑起来：「有意思！小鬼，明天去${ctx.R.villain.facility}附近报到。」\n他们放走了那个小孩——今天，算是给你的见面礼。你领到了一套黑色的制服。`,
@@ -481,7 +481,7 @@ export const STORY_EVENTS = [
       const V = ctx.R.villain;
       if (ctx.flag('villainPath')) {
         return {
-          kind: 'villain', icon: '🖤', tag: V.name,
+          kind: 'villain', icon: 'mask', tag: V.name,
           title: `${V.admins[0]}交给你一个任务`,
           text: `干部${V.admins[0]}把一张图纸拍在桌上：「今晚行动，目标${V.facility}。你负责引开守卫。」\n你看着图纸，手心全是汗。`,
           choices: [
@@ -492,7 +492,7 @@ export const STORY_EVENTS = [
         };
       }
       return {
-        kind: 'villain', icon: '🦹', tag: V.name,
+        kind: 'villain', icon: 'mask', tag: V.name,
         title: `${V.name}占领了${V.facility}`,
         text: `${V.facility}外面围满了人。听说${V.name}闯了进去，把所有研究员都关了起来。${ctx.flag('stolenMon') ? `\n你攥紧了拳头——被抢走的${ctx.mn(ctx.flag('stolenMon'))}，说不定就在里面。` : ''}`,
         choices: [
@@ -511,7 +511,7 @@ export const STORY_EVENTS = [
         ctx.set('villainFoe');
         ctx.attrUp('courage');
         const back = returnStolen(ctx);
-        return { kind: 'villain', icon: '🦸', title: `把${ctx.R.villain.name}赶出了${ctx.R.villain.facility}`, text: `研究员们被救了出来，所长激动地握着你的手，送给你${ctx.give('candy')}和${ctx.give('ultraball')}。${back}\n临走前，你听到干部的对讲机里传出一句：「……${ctx.R.legend.place}的准备已经完成了。」` };
+        return { kind: 'villain', icon: 'star', title: `把${ctx.R.villain.name}赶出了${ctx.R.villain.facility}`, text: `研究员们被救了出来，所长激动地握着你的手，送给你${ctx.give('candy')}和${ctx.give('ultraball')}。${back}\n临走前，你听到干部的对讲机里传出一句：「……${ctx.R.legend.place}的准备已经完成了。」` };
       },
       raid_lose(ctx) {
         return { kind: 'villain', title: '被干部打了出来', text: `你被${ctx.R.villain.admins[0]}打败，扔出了大门。警察赶到时，他们已经带着资料撤走了。` };
@@ -522,12 +522,12 @@ export const STORY_EVENTS = [
       mission(ctx) {
         ctx.set('villainDeep');
         ctx.money(3000);
-        return { kind: 'villain', icon: '🖤', title: '任务完成了', text: `守卫被你引开，${ctx.R.villain.name}顺利拿到了关于${ctx.R.legend.title}的资料。干部丢给你一个装着 3000 金币的信封：「干得不错，新人。」\n{lead}看着你，眼神有点陌生。` };
+        return { kind: 'villain', icon: 'mask', title: '任务完成了', text: `守卫被你引开，${ctx.R.villain.name}顺利拿到了关于${ctx.R.legend.title}的资料。干部丢给你一个装着 3000 金币的信封：「干得不错，新人。」\n{lead}看着你，眼神有点陌生。` };
       },
       mole(ctx) {
         ctx.set('villainMole');
         ctx.attrUp('wisdom');
-        return { kind: 'villain', icon: '🕵️', title: '你成了卧底', text: `你在厕所里偷偷给警察发了短信。行动失败了，${ctx.R.villain.name}到处找内鬼——还好，没人怀疑到你头上。` };
+        return { kind: 'villain', icon: 'eye', title: '你成了卧底', text: `你在厕所里偷偷给警察发了短信。行动失败了，${ctx.R.villain.name}到处找内鬼——还好，没人怀疑到你头上。` };
       },
       quit(ctx) {
         const V = ctx.R.villain;
@@ -537,7 +537,7 @@ export const STORY_EVENTS = [
       quit_win(ctx) {
         ctx.set('villainPath', false);
         ctx.set('villainFoe');
-        return { kind: 'villain', icon: '🕊️', title: `脱离了${ctx.R.villain.name}`, text: '你头也不回地走出了基地。外面的阳光有点刺眼，{lead}却高兴地蹦了起来。' };
+        return { kind: 'villain', icon: 'feather', title: `脱离了${ctx.R.villain.name}`, text: '你头也不回地走出了基地。外面的阳光有点刺眼，{lead}却高兴地蹦了起来。' };
       },
       quit_lose(ctx) {
         return { kind: 'villain', title: '没能离开', text: '你被打倒了。干部冷冷地说：「这次就当没听见。下次再说这种话，后果自负。」' };
@@ -552,7 +552,7 @@ export const STORY_EVENTS = [
       const L = ctx.R.legend;
       if (ctx.flag('villainPath')) {
         return {
-          kind: 'villain', icon: '🌩️', tag: '决战',
+          kind: 'villain', icon: 'storm', tag: '决战',
           title: `${L.place}：首领${V.boss}的计划`,
           text: `${L.omen}。\n首领${V.boss}站在祭坛中央：「${V.goal}——今天，就是这个梦想实现的日子。」\n他回头看了你一眼：「守好入口。不许任何人进来。」`,
           choices: [
@@ -562,7 +562,7 @@ export const STORY_EVENTS = [
         };
       }
       return {
-        kind: 'villain', icon: '🌩️', tag: '决战',
+        kind: 'villain', icon: 'storm', tag: '决战',
         title: `${L.place}上空乌云密布`,
         text: `${L.omen}。\n你赶到${L.place}时，${V.name}首领${V.boss}正在祭坛前念着什么。\n「${V.goal}……没有人能阻止我。」`,
         choices: [{ key: 'stop', label: `阻止${V.boss}`, tag: '战斗' }],
@@ -580,7 +580,7 @@ export const STORY_EVENTS = [
       },
       help(ctx) {
         ctx.end('villain');
-        return { kind: 'villain', icon: '🖤', title: '你守住了入口', text: `身后传来震天的轰鸣。${ctx.R.legend.title}的咆哮回荡在整个${ctx.R.name}上空。\n你没有回头。` };
+        return { kind: 'villain', icon: 'mask', title: '你守住了入口', text: `身后传来震天的轰鸣。${ctx.R.legend.title}的咆哮回荡在整个${ctx.R.name}上空。\n你没有回头。` };
       },
       boss_win(ctx) {
         ctx.set('bossBeaten');
@@ -591,7 +591,7 @@ export const STORY_EVENTS = [
         const canFollow = ctx.attr('charm') >= 7 || ctx.tflag('whisperer') || ctx.attr('luck') >= 9;
         if (ctx.flag('betrayed')) ctx.set('redeemed');
         return {
-          kind: 'legend', icon: '🌟', tag: '传说',
+          kind: 'legend', icon: 'star', tag: '传说',
           title: `${SPECIES[sp].name}苏醒了`,
           text: `${ctx.R.villain.boss}倒下的瞬间，祭坛裂开了。一道光冲上天空——是传说中的${L.title}，${ctx.nm(sp)}！\n它低头看着你，眼神里没有愤怒，只有好奇。${back}`,
           choices: [
@@ -605,7 +605,7 @@ export const STORY_EVENTS = [
       boss_lose(ctx) {
         const L = ctx.R.legend;
         ctx.set('legendLost');
-        return { kind: 'legend', icon: '🌪️', title: `${ctx.R.legend.title}挣脱了束缚`, text: `你倒下了。${ctx.R.villain.boss}狂笑着启动了装置——但${ctx.nm(L.id)}的力量远超他的想象。它挣断锁链，冲破云层消失了。\n${ctx.R.villain.name}的计划失败了，你也失去了见到它的机会。` };
+        return { kind: 'legend', icon: 'storm', title: `${ctx.R.legend.title}挣脱了束缚`, text: `你倒下了。${ctx.R.villain.boss}狂笑着启动了装置——但${ctx.nm(L.id)}的力量远超他的想象。它挣断锁链，冲破云层消失了。\n${ctx.R.villain.name}的计划失败了，你也失去了见到它的机会。` };
       },
       l_fight(ctx) {
         const sp = ctx.data.legend;
@@ -619,11 +619,11 @@ export const STORY_EVENTS = [
         ctx.take('masterball');
         const r = ctx.addMon(ctx.data.legend, { origin: 'legend', bond: 30 });
         ctx.set('legendCaught');
-        return { kind: 'legend', icon: '🟣', title: `收服了${SPECIES[ctx.data.legend].name}！`, text: `大师灵球划出一道紫色的弧线。没有挣扎，没有摇晃——传说，就这样成为了你的伙伴。${r.text ? '\n' + r.text : ''}` };
+        return { kind: 'legend', icon: 'ball', title: `收服了${SPECIES[ctx.data.legend].name}！`, text: `大师灵球划出一道紫色的弧线。没有挣扎，没有摇晃——传说，就这样成为了你的伙伴。${r.text ? '\n' + r.text : ''}` };
       },
       l_caught(ctx) {
         ctx.set('legendCaught');
-        return { kind: 'legend', icon: '🌟', title: `收服了${SPECIES[ctx.data.legend].name}！`, text: `灵球剧烈地晃动着……一下、两下、三下。\n「咔哒。」\n你跪坐在地上，半天说不出话来。${ctx.caught && ctx.caught.text ? '\n' + ctx.caught.text : ''}` };
+        return { kind: 'legend', icon: 'star', title: `收服了${SPECIES[ctx.data.legend].name}！`, text: `灵球剧烈地晃动着……一下、两下、三下。\n「咔哒。」\n你跪坐在地上，半天说不出话来。${ctx.caught && ctx.caught.text ? '\n' + ctx.caught.text : ''}` };
       },
       l_win(ctx) {
         ctx.set('legendGone');
@@ -641,7 +641,7 @@ export const STORY_EVENTS = [
       },
       l_follow(ctx) {
         ctx.end('hermit');
-        return { kind: 'legend', icon: '⛰️', title: `跟着${SPECIES[ctx.data.legend].name}走进了云海`, text: '它在你面前低下了头。你回头看了一眼来时的路，然后爬上了它的背。' };
+        return { kind: 'legend', icon: 'mountain', title: `跟着${SPECIES[ctx.data.legend].name}走进了云海`, text: '它在你面前低下了头。你回头看了一眼来时的路，然后爬上了它的背。' };
       },
     },
   },
@@ -661,7 +661,7 @@ export const STORY_EVENTS = [
       }
       if (!c) c = ctx.pick(run.npcPool.filter((x) => !met.includes('n' + x.id)) || []);
       if (!c || !c.team || !c.team.length) {
-        return { kind: 'story', icon: '👀', title: '有人在远处看着你', text: '一个披着冠军披风的身影站在山坡上，远远地看了你一会儿，转身消失了。' };
+        return { kind: 'story', icon: 'eye', title: '有人在远处看着你', text: '一个披着冠军披风的身影站在山坡上，远远地看了你一会儿，转身消失了。' };
       }
       ctx.data.champ = { id: c.id, name: c.name, motto: c.motto, region: c.region, team: c.team, seed: !!c.seed, past };
       const team = c.team.slice(0, 6).map((m, i, arr) => ({
@@ -673,7 +673,7 @@ export const STORY_EVENTS = [
       const regionName = { qinglan: '青岚', jinsui: '金穗', shanhu: '珊瑚', shuangyuan: '霜原' }[c.region] || '某个';
       return {
         kind: 'npc',
-        icon: past ? '🪞' : '🌌',
+        icon: past ? 'infinity' : 'portal',
         tag: past ? '前世' : '其他世界线',
         title: past ? '你遇见了前世的自己' : `来自其他世界线的冠军「${c.name}」`,
         text: past
@@ -697,7 +697,7 @@ export const STORY_EVENTS = [
         ctx.run.stats.npcWins++;
         const gift = ctx.give(ctx.chance(0.5) ? 'candy' : 'ultraball');
         ctx.attrUp('courage');
-        return { kind: 'npc', icon: '🏅', title: `战胜了其他世界线的冠军${c.name}`, text: `${c.name}笑着摘下帽子：「不错。我在我的世界等你。」\n他留下了${gift}，身影慢慢变得透明，消失了。` };
+        return { kind: 'npc', icon: 'medal', title: `战胜了其他世界线的冠军${c.name}`, text: `${c.name}笑着摘下帽子：「不错。我在我的世界等你。」\n他留下了${gift}，身影慢慢变得透明，消失了。` };
       },
       lose(ctx) {
         const c = ctx.data.champ;
@@ -722,7 +722,8 @@ export const STORY_EVENTS = [
       const retry = ctx.flag('gymRetry' + ctx.tier);
       return {
         kind: 'gym',
-        icon: '🏟️',
+        icon: 'stadium',
+        tone: g.type,
         tag: `第${ctx.tier + 1}座道馆`,
         title: retry ? `再次挑战${g.name}` : `抵达${g.town}，挑战${g.name}`,
         text: retry
@@ -736,14 +737,14 @@ export const STORY_EVENTS = [
         const old = ctx.tier;
         ctx.run.badges++;
         ctx.bondAll(4);
-        ctx.say({ kind: 'badge', icon: '🏅', tag: `徽章 ${ctx.run.badges}/8`, title: `获得了${g.badge}！`, text: `${g.name}：「${g.lines.win}」\n你获得了 ${1000 * ctx.run.badges} 金币的奖金。` });
+        ctx.say({ kind: 'badge', icon: 'medal', tone: g.type, tag: `徽章 ${ctx.run.badges}/8`, title: `获得了${g.badge}！`, text: `${g.name}：「${g.lines.win}」\n你获得了 ${1000 * ctx.run.badges} 金币的奖金。` });
         ctx.growUp(old);
         const n = ctx.run.badges;
         if (n >= 5 && n <= 7 && !ctx.flag('gymOffer') && (ctx.attr('courage') >= 8 || ctx.tflag('gymfamily')) && ctx.chance(0.2)) {
           ctx.set('gymOffer');
           return {
             kind: 'choice',
-            icon: '🏟️',
+            icon: 'stadium',
             title: `${g.name}想把道馆交给你`,
             text: `比赛结束后，${g.name}叫住了你：「我年纪大了……不，我是认真的。你愿不愿意留下来，接手这座道馆？」`,
             choices: [
@@ -762,14 +763,14 @@ export const STORY_EVENTS = [
         ctx.run.plan.unshift('gym');
         return {
           kind: 'gym',
-          icon: '💢',
+          icon: 'angry',
           title: `输给了${g.name}`,
           text: `「${g.lines.lose}」\n你在精灵驿站醒来，${ctx.lostMoney ? `钱包少了 ${ctx.lostMoney} 金币。` : ''}你带着大家在${g.town}郊外特训了三天三夜——全队变强了一点。`,
         };
       },
       inherit(ctx) {
         ctx.end('gymleader');
-        return { kind: 'gym', icon: '🔑', title: '你接过了道馆的钥匙', text: '老馆主拍了拍你的肩膀，转身离开了。道馆的牌匾上，多了一个新的名字。' };
+        return { kind: 'gym', icon: 'key', title: '你接过了道馆的钥匙', text: '老馆主拍了拍你的肩膀，转身离开了。道馆的牌匾上，多了一个新的名字。' };
       },
       decline_gym(ctx) {
         return { kind: 'gym', title: '你婉拒了邀请', text: `${ctx.R.gyms[ctx.tier - 1].name}哈哈大笑：「好！我就喜欢有野心的年轻人。等你当上冠军，再回来看我。」` };
@@ -784,7 +785,7 @@ export const STORY_EVENTS = [
     run(ctx) {
       return {
         kind: 'story',
-        icon: '⛰️',
+        icon: 'mountain',
         title: '踏上冠军之路',
         text: `守门人检查了你的八枚徽章，点了点头：「进去吧。能走出这条路的，才有资格站在联盟门口。」\n洞窟里回荡着精灵的低吼。${ctx.lead() ? '{lead}紧紧贴着你的腿。' : ''}`,
       };
@@ -796,7 +797,7 @@ export const STORY_EVENTS = [
     run(ctx) {
       return {
         kind: 'league',
-        icon: '🏛️',
+        icon: 'pillar',
         tag: '联盟',
         title: '{rshort}联盟',
         text: '巨大的大门上刻着历代冠军的名字。四天王和冠军就在里面。\n「一旦进去，就要连续战斗，中途只能稍作休息。准备好了吗？」',
@@ -815,7 +816,7 @@ export const STORY_EVENTS = [
         return { kind: 'league', title: '大门在身后关上了', text: '没有退路了。' };
       },
       shop(ctx) {
-        return { kind: 'choice', icon: '🛍️', title: '联盟商店', text: '「祝你武运昌隆。」店员把货架上的东西擦得锃亮。', choices: shopChoices(ctx, 5).map((c) => (c.key === 'shop_leave' ? { ...c, label: '买好了，去推门' } : c)) };
+        return { kind: 'choice', icon: 'bag', title: '联盟商店', text: '「祝你武运昌隆。」店员把货架上的东西擦得锃亮。', choices: shopChoices(ctx, 5).map((c) => (c.key === 'shop_leave' ? { ...c, label: '买好了，去推门' } : c)) };
       },
       ...Object.fromEntries(Object.entries(shopOn).map(([k, fn]) => [k, (ctx) => {
         const r = fn(ctx);
@@ -844,18 +845,18 @@ export const STORY_EVENTS = [
         { kind: 'champion', tier: 8, terrain: 'league', carryHp: true, foe: { name: `${c.title} ${c.name}`, team, ai: 'smart', items: { superpotion: 2 }, intro: c.lines.intro, winLine: c.lines.win, loseLine: c.lines.lose } },
         { win: 'win', lose: 'lose' },
       );
-      return { kind: 'league', icon: '👑', tag: '冠军战', title: `冠军${c.name}`, text: `长长的走廊尽头，${c.title}${c.name}背对着你站在窗前。\n「${c.lines.intro}」` };
+      return { kind: 'league', icon: 'crown', tag: '冠军战', title: `冠军${c.name}`, text: `长长的走廊尽头，${c.title}${c.name}背对着你站在窗前。\n「${c.lines.intro}」` };
     },
     on: {
       win(ctx) {
         const ends = championEndings(ctx.run);
         if (ctx.flag('redeemed')) ends.push('redeemed');
         ctx.end(ends[0], ends.slice(1));
-        return { kind: 'league', icon: '🏆', title: '你成为了冠军！', text: `${ctx.R.champion.name}：「${ctx.R.champion.lines.win}」\n名人堂的机器亮了起来，记录下了你和伙伴们的名字。` };
+        return { kind: 'league', icon: 'trophy', title: '你成为了冠军！', text: `${ctx.R.champion.name}：「${ctx.R.champion.lines.win}」\n名人堂的机器亮了起来，记录下了你和伙伴们的名字。` };
       },
       lose(ctx) {
         ctx.end('champ_fail');
-        return { kind: 'league', icon: '💔', title: `败给了冠军${ctx.R.champion.name}`, text: `「${ctx.R.champion.lines.lose}」` };
+        return { kind: 'league', icon: 'heartbreak', title: `败给了冠军${ctx.R.champion.name}`, text: `「${ctx.R.champion.lines.lose}」` };
       },
     },
   },
@@ -873,7 +874,7 @@ function pickStarter(ctx, i) {
   const s = SPECIES[sp];
   ctx.say({
     kind: 'starter',
-    icon: '🎉',
+    icon: 'sparkle',
     title: `你选择了${s.name}！`,
     text: `${ctx.nm(sp)}从灵球里蹦了出来，${ctx.pick(['歪着头打量你', '一头撞进了你怀里', '围着你转了好几圈', '有点害羞地躲到了桌子后面'])}。\n{prof}：「很好的选择！它是${s.types.map(T).join('/')}属性的，好好相处吧。」\n你还得到了精灵图鉴和 5 个灵球。`,
   });
@@ -882,7 +883,7 @@ function pickStarter(ctx, i) {
     ctx.addMon(lsp, { origin: 'legacy', bond: 60, met: R.home });
     ctx.say({
       kind: 'legacy',
-      icon: '♾️',
+      icon: 'infinity',
       tag: '传承',
       title: `一只${SPECIES[lsp].name}跟在你身后`,
       text: `离开研究所时，一只${ctx.nm(lsp)}从草丛里钻出来，蹭了蹭你的腿。\n它看你的眼神，像是认识了你很久很久。`,
@@ -892,17 +893,17 @@ function pickStarter(ctx, i) {
     const pool = SPECIES_LIST.filter((x) => !x.legendary && stageOf(x.id) === 1 && hasFamily(x.id) && x.rarity >= 2 && x.rarity <= 3 && x.habitats.length);
     const esp = ctx.pick(pool).id;
     ctx.addMon(esp, { origin: 'egg', egg: 4, bond: 50 });
-    ctx.say({ kind: 'story', icon: '🥚', title: '博士偷偷塞给你一颗蛋', text: '「别告诉别人哦，这是我托人从外地带回来的。」\n蛋摸起来暖暖的，好像在轻轻动。' });
+    ctx.say({ kind: 'story', icon: 'egg', title: '博士偷偷塞给你一颗蛋', text: '「别告诉别人哦，这是我托人从外地带回来的。」\n蛋摸起来暖暖的，好像在轻轻动。' });
   }
   if (ctx.run.mods.startRare) {
     const rsp = ctx.pick(['075', '075', '087', '092', '115']);
     ctx.addMon(rsp, { origin: 'alien', bond: 45 });
-    ctx.say({ kind: 'story', icon: '🌠', title: `后山的流星：${SPECIES[rsp].name}`, text: `出门的时候，一只${ctx.nm(rsp)}从后山跑了下来，熟门熟路地钻进了你的背包。\n镇上的人都说，它就是那天夜里跟着流星一起来的。` });
+    ctx.say({ kind: 'story', icon: 'comet', title: `后山的流星：${SPECIES[rsp].name}`, text: `出门的时候，一只${ctx.nm(rsp)}从后山跑了下来，熟门熟路地钻进了你的背包。\n镇上的人都说，它就是那天夜里跟着流星一起来的。` });
   }
   if (ctx.flag('savedmon')) {
     const ssp = ctx.flag('savedmon');
     ctx.addMon(ssp, { origin: 'gift', bond: 55 });
-    ctx.say({ kind: 'story', icon: '💝', title: `小时候救的${SPECIES[ssp].name}来送行了`, text: `镇口，那只你小时候救下的${ctx.nm(ssp)}已经等在那里了。它不肯走，非要跟着你。` });
+    ctx.say({ kind: 'story', icon: 'heart', title: `小时候救的${SPECIES[ssp].name}来送行了`, text: `镇口，那只你小时候救下的${ctx.nm(ssp)}已经等在那里了。它不肯走，非要跟着你。` });
   }
   return null;
 }

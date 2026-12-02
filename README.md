@@ -11,14 +11,16 @@
 - **其他世界线的冠军**：通关后可以派出自己的队伍，它会出现在别的玩家的旅途里向他们挑战，名人堂能看到战绩
 - **前世的伙伴**：通关队伍里有进化形态的精灵（单形态和神兽除外），下一世可以带着它的幼年形态出发
 - 没有图片的精灵会自动画占位小怪物，换图只要把 PNG 放进文件夹
+- 界面里的图标、徽章、灵球、地区插画、战斗场景都是用代码画的（SVG + CSS），不用 emoji，在什么手机上看都一样；字体也随项目一起部署，不依赖谷歌字体
 
 ## 目录
 
 ```
 public/                 游戏本体（纯 HTML/CSS/JS，不需要打包）
   index.html
-  css/style.css         样式
-  img/                  图标、收款码图片放这里
+  css/style.css         样式（开头的 :root 里是全部配色）
+  fonts/                自带字体：得意黑（标题、按钮）、霞鹜文楷（剧情正文）
+  img/                  网站图标、收款码图片放这里
   sprites/              精灵图片放这里（看里面的 README.md）
   js/
     config.js           ★ 标题、打赏链接、收款码——最常改的文件
@@ -33,6 +35,9 @@ public/                 游戏本体（纯 HTML/CSS/JS，不需要打包）
       events/           事件文本（story 主线 / wild 野生 / travel 旅途 / party 队伍变化 / paths 人生岔路 / regional 地区特色）
     core/               游戏逻辑（一般不用动）
     ui/                 界面
+      icons.js          所有小图标（SVG）
+      art.js            灵球、属性标志、徽章、地区插画、战斗场景、道具图
+docs/                   写事件指南、前端设计说明
 src/worker.js           Cloudflare Worker：保存和分发玩家派出的冠军队伍
 wrangler.jsonc          Cloudflare 部署配置
 scripts/                检查数据、生成精灵清单的小工具
@@ -79,6 +84,8 @@ npm run dev        # 打开 http://localhost:8787
 | 改道馆馆主、台词、队伍 | `public/js/data/regions.js` |
 | 加新事件 / 新文本 | `public/js/data/events/`，写法见 [docs/写事件指南.md](docs/写事件指南.md) |
 | 调整难度 | `public/js/data/events/story.js` 里的 `GYM_ACE`（道馆等级）、四天王和冠军的等级 |
+| 改配色 | `public/css/style.css` 开头的 `:root`（`--ink` 墨蓝描边、`--volt` 电光黄按钮、`--red` 印章红、`--cloud` 背景） |
+| 改界面风格 | 先看 [docs/前端设计提示词.md](docs/前端设计提示词.md)，里面写了这套界面的设计规则，也可以直接交给 AI 照着改 |
 
 改完数据后运行一下检查，它会找出写错的编号，并自动模拟 40 局游戏看有没有报错：
 
@@ -121,3 +128,5 @@ npm run check
 ## 版权说明
 
 所有精灵、地区、人物、招式名都是原创的。属性克制、回合制对战属于通用的游戏机制。宣传时建议不要使用任何商业作品的名字或图片，换图时也请使用原创素材。
+
+两个字体都是 SIL Open Font License 1.1，可以免费商用，授权文件在 `public/fonts/` 里，请保留。字体按字符切成了小文件，玩家只会下载页面上实际出现的字。

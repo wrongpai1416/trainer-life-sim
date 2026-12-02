@@ -79,7 +79,7 @@ export class Battle {
     const foe = this.spec.foe;
     if (this.isWild()) {
       ev.push({ t: 'send', side: 'f' });
-      ev.push({ t: 'msg', text: `${this.kind === 'legend' ? '' : '野生的'}${this.fa.shiny ? '✨' : ''}${this.fa.name}出现了！` });
+      ev.push({ t: 'msg', text: `${this.kind === 'legend' ? '' : '野生的'}${this.fa.shiny ? '闪光' : ''}${this.fa.name}出现了！` });
     } else {
       ev.push({ t: 'msg', text: `${foe.name}向你发起了挑战！` });
       if (foe.intro) ev.push({ t: 'msg', text: `「${foe.intro}」` });

@@ -1,4 +1,6 @@
 // 界面小工具
+import { icon } from './icons.js';
+
 export const $ = (sel, root = document) => root.querySelector(sel);
 export const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
 
@@ -13,7 +15,7 @@ export function rich(s) {
     .replace(/\n/g, '<br>');
 }
 
-/** 纯文本版（复制战报用） */
+/** 纯文本版（复制分享用） */
 export function plain(s) {
   return String(s ?? '').replace(/【([^】]{1,24})】/g, '「$1」');
 }
@@ -25,37 +27,53 @@ export function el(html) {
 }
 
 let toastTimer = null;
-export function toast(msg, ms = 2200) {
+export function toast(msg, ico = 'check', ms = 2200) {
   let t = $('#toast');
   if (!t) {
-    t = el('<div id="toast" class="toast"></div>');
+    t = el('<div id="toast" class="toast" role="status" aria-live="polite"></div>');
     document.body.appendChild(t);
   }
-  t.textContent = msg;
+  t.innerHTML = `${icon(ico)}<span>${esc(msg)}</span>`;
   t.classList.add('show');
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => t.classList.remove('show'), ms);
 }
 
-/** 弹窗。返回 { root, close } */
-export function modal(html, { onClose, wide = false } = {}) {
-  const root = el(`<div class="modal-mask"><div class="modal ${wide ? 'wide' : ''}"><button class="modal-x" aria-label="关闭">×</button><div class="modal-body">${html}</div></div></div>`);
+/** 底部弹出面板。返回 { root, body, close } */
+export function sheet(title, html = '', { onClose, sub = '' } = {}) {
+  const root = el(`<div class="sheet-mask" role="dialog" aria-modal="true">
+    <div class="sheet">
+      <div class="sheet-head"><h3>${esc(title)}${sub ? `<small>${esc(sub)}</small>` : ''}</h3><button class="icon-btn inv" data-x aria-label="关闭">${icon('close')}</button></div>
+      <div class="sheet-body">${html}</div>
+    </div>
+  </div>`);
   document.body.appendChild(root);
   requestAnimationFrame(() => root.classList.add('show'));
+  let closed = false;
   const close = () => {
+    if (closed) return;
+    closed = true;
     root.classList.remove('show');
-    setTimeout(() => root.remove(), 180);
+    setTimeout(() => root.remove(), 200);
     if (onClose) onClose();
   };
   root.addEventListener('click', (e) => {
-    if (e.target === root || e.target.classList.contains('modal-x')) close();
+    if (e.target === root || e.target.closest('[data-x]')) close();
   });
-  return { root, close, body: root.querySelector('.modal-body') };
+  const head = root.querySelector('.sheet-head h3');
+  return {
+    root,
+    body: root.querySelector('.sheet-body'),
+    close,
+    setTitle(t, s = '') {
+      head.innerHTML = `${esc(t)}${s ? `<small>${esc(s)}</small>` : ''}`;
+    },
+  };
 }
 
 export function confirmBox(msg, okText = '确定', cancelText = '取消') {
   return new Promise((resolve) => {
-    const m = modal(`<p class="confirm-msg">${rich(msg)}</p><div class="row-btns"><button class="btn ghost" data-v="0">${esc(cancelText)}</button><button class="btn red" data-v="1">${esc(okText)}</button></div>`, { onClose: () => resolve(false) });
+    const m = sheet('确认一下', `<p class="confirm-msg story">${rich(msg)}</p><div class="row-btns"><button class="btn" data-v="0">${esc(cancelText)}</button><button class="btn primary" data-v="1">${esc(okText)}</button></div>`, { onClose: () => resolve(false) });
     m.root.querySelectorAll('[data-v]').forEach((b) =>
       b.addEventListener('click', () => {
         const v = b.dataset.v === '1';

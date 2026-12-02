@@ -260,7 +260,7 @@ export const STAT_NAMES = { atk: '攻击', def: '防御', spa: '特攻', spd: '�
 export function moveDesc(m) {
   const parts = [];
   if (m.cat === 'status') parts.push('变化招式');
-  else parts.push(`${m.cat === 'phys' ? '物理' : '特殊'} · 威力 ${m.pow}`);
+  else parts.push(`${m.cat === 'phys' ? '物理' : '特殊'}招式，威力 ${m.pow}`);
   parts.push(m.acc === 0 ? '必中' : `命中 ${m.acc}`);
   if (m.pri) parts.push('先制');
   if (m.crit) parts.push('容易会心');

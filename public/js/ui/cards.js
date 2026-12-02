@@ -1,61 +1,96 @@
-// 「队伍卡片」：一句话标题 + 六格精灵栏 + 正文
+// 「队伍卡片」：一句话标题（名牌）+ 六格精灵栏 + 正文 + 选项
 import { SPECIES } from '../data/species.js';
 import { TYPES } from '../data/types.js';
 import { spriteImg } from './sprite.js';
+import { icon, hasIcon, KIND_ICON } from './icons.js';
+import { typeChip } from './art.js';
 import { esc, rich } from './dom.js';
 
-export function typeBadge(t) {
-  return `<span class="type" style="--tc:${TYPES[t].color}">${TYPES[t].name}</span>`;
+/** 颜色和白色混合（amt 越大越白） */
+export function tint(hex, amt) {
+  const n = parseInt(hex.slice(1), 16);
+  const f = (c) => Math.round(c + (255 - c) * amt);
+  return `rgb(${f((n >> 16) & 255)},${f((n >> 8) & 255)},${f(n & 255)})`;
+}
+
+/** 精灵格子的底色：按属性对角拼色 */
+export function monBg(sp) {
+  const s = SPECIES[sp];
+  if (!s) return 'var(--cloud)';
+  const a = TYPES[s.types[0]].color;
+  const b = TYPES[s.types[1] || s.types[0]].color;
+  return `linear-gradient(135deg, ${tint(a, 0.55)} 0 50%, ${tint(b, s.types[1] ? 0.55 : 0.72)} 50% 100%)`;
 }
 
 export function typeBadges(sp) {
-  return SPECIES[sp].types.map(typeBadge).join('');
+  return SPECIES[sp].types.map((t) => typeChip(t)).join('');
 }
 
-/** 六格队伍栏。party: 卡片快照 [{u,sp,s,e}]，diff: {add, gone, evo, hatch} */
+const STAMP = { add: ['s-new', '新'], evo: ['s-evo', '进化'], hatch: ['s-hatch', '孵化'], gone: ['s-gone', '离队'] };
+export function stamp(kind, text, cls = '') {
+  const [c, t] = STAMP[kind] || ['', text];
+  return `<i class="stamp ${c} ${cls}" aria-hidden="true">${esc(text || t)}</i>`;
+}
+
+function slot(m, mark, { names }) {
+  const name = m.e ? '精灵蛋' : SPECIES[m.sp].name;
+  const bg = m.e ? 'linear-gradient(135deg,#fff7e0 0 50%,#f6ecd0 50%)' : monBg(m.sp);
+  const cls = ['slot', mark === 'gone' ? 'gone' : '', m.s && !m.e ? 'shiny' : ''].join(' ');
+  return `<div class="${cls}">
+    <div class="slot-box" style="--bg:${bg}">${spriteImg(m.sp, { shiny: m.s, egg: m.e })}</div>
+    ${m.s && !m.e ? `<span class="shine">${icon('sparkle')}</span>` : ''}
+    ${mark ? stamp(mark) : ''}
+    ${names ? `<span class="slot-name">${esc(name)}</span>` : ''}
+  </div>`;
+}
+
+/** 六格队伍栏。party: [{u,sp,s,e}]，diff: {add, gone, evo, hatch} */
 export function partyRow(party, diff = { add: [], gone: [], evo: [], hatch: [] }, { names = true } = {}) {
-  const slots = [];
-  for (const m of party) {
-    const st = diff.add.includes(m.u) ? 'is-new' : diff.evo.includes(m.u) ? 'is-evo' : diff.hatch.includes(m.u) ? 'is-hatch' : '';
-    const badge = st === 'is-new' ? 'NEW' : st === 'is-evo' ? '进化' : st === 'is-hatch' ? '孵化' : '';
-    const name = m.e ? '精灵蛋' : SPECIES[m.sp].name;
-    slots.push(`<div class="slot ${st} ${m.s ? 'is-shiny' : ''}">${spriteImg(m.sp, { shiny: m.s, egg: m.e })}${badge ? `<i class="slot-badge">${badge}</i>` : ''}${names ? `<span class="slot-name">${esc(name)}</span>` : ''}</div>`);
-  }
-  const room = 6 - slots.length;
-  const gone = (diff.gone || []).slice(0, room);
-  for (const g of gone) {
-    slots.push(`<div class="slot is-gone">${spriteImg(g.sp, { shiny: g.s, egg: g.e })}<i class="slot-badge">离队</i>${names ? `<span class="slot-name">${esc(g.e ? '精灵蛋' : SPECIES[g.sp].name)}</span>` : ''}</div>`);
-  }
-  while (slots.length < 6) slots.push('<div class="slot empty"><span class="ball-mark"></span></div>');
-  return `<div class="party-row">${slots.join('')}</div>`;
+  const out = party.map((m) => {
+    const mark = diff.add.includes(m.u) ? 'add' : diff.evo.includes(m.u) ? 'evo' : diff.hatch.includes(m.u) ? 'hatch' : '';
+    return slot(m, mark, { names });
+  });
+  for (const g of (diff.gone || []).slice(0, 6 - out.length)) out.push(slot({ u: 'g', sp: g.sp, s: g.s, e: g.e }, 'gone', { names }));
+  while (out.length < 6) out.push(`<div class="slot empty"><div class="slot-box">${icon('ball')}</div>${names ? '<span class="slot-name">&nbsp;</span>' : ''}</div>`);
+  return `<div class="party">${out.join('')}</div>`;
 }
 
-const KIND_CLASS = {
-  chapter: 'k-chapter', gym: 'k-gym', badge: 'k-badge', rival: 'k-rival', villain: 'k-villain', legend: 'k-legend',
-  league: 'k-league', ending: 'k-ending', npc: 'k-npc', evolve: 'k-evolve', life: 'k-life', starter: 'k-starter',
-  legacy: 'k-legacy', manage: 'k-manage', trainer: 'k-trainer',
-};
+/** 章节路牌 */
+function routeSign(c) {
+  const m = c.meta || {};
+  return `<div class="route" data-n="${c.n}">
+    <div class="route-board">
+      <span class="route-no">${m.no || ''}</span>
+      <div class="route-name">${esc(m.route || c.title)}</div>
+      ${m.town ? `<div class="route-to">${esc(m.place || '')}${icon('arrow')}${esc(m.town)}</div>` : ''}
+    </div>
+    <i class="route-post l"></i><i class="route-post r"></i>
+  </div>
+  <p class="route-note">${rich(c.text)}</p>`;
+}
 
-/** 一张卡片。live: 是否是最新一张（会显示选项按钮） */
-export function cardHtml(c, { live = false, pending = null } = {}) {
-  if (c.kind === 'chapter') {
-    return `<div class="card k-chapter" data-n="${c.n}"><div class="chapter-line"><span>${esc(c.title)}</span></div><p class="chapter-text">${rich(c.text)}</p></div>`;
-  }
+/** 一张卡片 */
+export function cardHtml(c, { pending = null } = {}) {
+  if (c.kind === 'chapter') return `<section class="chapter" data-n="${c.n}">${routeSign(c)}</section>`;
+  const ic = hasIcon(c.icon) ? c.icon : KIND_ICON[c.kind] || 'mapPin';
+  const tone = c.tone && TYPES[c.tone] ? `--tone:${TYPES[c.tone].color};` : '';
+  const live = pending && pending.card === c.n;
   const choices = c.choices
     ? `<div class="choices">${c.choices
         .map((ch) => {
           const chosen = c.chosen === ch.key;
-          const canClick = pending && pending.type === 'choice' && pending.card === c.n && !ch.disabled;
-          const cls = ['choice', ch.tag === '结局' ? 'is-ending' : '', ch.tag === '战斗' ? 'is-battle' : '', ch.tag === '暗面' ? 'is-dark' : '', chosen ? 'is-chosen' : '', c.chosen && !chosen ? 'is-faded' : '', ch.disabled ? 'is-disabled' : ''].join(' ');
-          return `<button class="${cls}" data-choice="${esc(ch.key)}" ${canClick ? '' : 'disabled'}>${ch.tag ? `<em class="ctag">${esc(ch.tag)}</em>` : ''}<span>${rich(ch.label)}</span>${ch.note ? `<small>${esc(ch.note)}</small>` : ''}</button>`;
+          const can = live && pending.type === 'choice' && !ch.disabled;
+          const cls = ['choice', ch.tag === '结局' ? 'is-ending' : '', ch.tag === '战斗' ? 'is-battle' : '', ch.tag === '暗面' ? 'is-dark' : '', chosen ? 'is-chosen' : '', c.chosen && !chosen ? 'is-faded' : ''].join(' ');
+          return `<button class="${cls}" data-choice="${esc(ch.key)}" ${can ? '' : 'disabled'}>${ch.tag ? `<em class="ctag">${esc(ch.tag)}</em>` : ''}<span class="c-main">${rich(ch.label)}${ch.note ? `<small>${esc(ch.note)}</small>` : ''}</span></button>`;
         })
         .join('')}</div>`
     : '';
-  const battleBtn = c.battle && pending && pending.type === 'battle' && pending.card === c.n ? `<button class="btn red big battle-go" data-battle="1">⚔️ 开始战斗</button>` : '';
-  return `<article class="card ${KIND_CLASS[c.kind] || ''}" data-n="${c.n}">
-    <header class="card-head">${c.icon ? `<span class="card-icon">${c.icon}</span>` : ''}<h3 class="card-title">${rich(c.title)}</h3>${c.tag ? `<span class="card-tag">${esc(c.tag)}</span>` : ''}</header>
-    ${c.party && (c.party.length || (c.diff && c.diff.gone && c.diff.gone.length)) ? partyRow(c.party, c.diff) : ''}
-    ${c.text ? `<p class="card-text">${rich(c.text)}</p>` : ''}
+  const battleBtn = c.battle && live && pending.type === 'battle' ? `<button class="btn battle-go slant" data-battle="1"><span class="un">${icon('swords')}开始战斗</span></button>` : '';
+  const hasParty = c.party && (c.party.length || (c.diff && c.diff.gone && c.diff.gone.length));
+  return `<article class="card k-${esc(c.kind)}" data-n="${c.n}" style="${tone}">
+    <header class="card-head"><span class="card-tab">${icon(ic)}</span><h3 class="card-title">${rich(c.title)}</h3>${c.tag ? `<span class="card-tag">${esc(c.tag)}</span>` : ''}</header>
+    ${hasParty ? partyRow(c.party, c.diff) : ''}
+    ${c.text ? `<p class="story">${rich(c.text)}</p>` : ''}
     ${choices}${battleBtn}
   </article>`;
 }
@@ -66,5 +101,7 @@ export function hpColor(f) {
 
 export function bondHearts(b) {
   const n = b >= 90 ? 5 : b >= 70 ? 4 : b >= 50 ? 3 : b >= 30 ? 2 : b >= 10 ? 1 : 0;
-  return `<span class="hearts" title="羁绊 ${b}">${'♥'.repeat(n)}<s>${'♥'.repeat(5 - n)}</s></span>`;
+  let h = '';
+  for (let i = 0; i < 5; i++) h += `<span class="${i < n ? 'on' : 'off'}">${icon('heart')}</span>`;
+  return `<span class="bond" title="羁绊 ${b}">${h}</span>`;
 }

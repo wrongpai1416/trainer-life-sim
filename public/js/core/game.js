@@ -324,6 +324,8 @@ function pushCard(run, spec, ctx) {
     party,
     diff: diffParty(lastParty(run), party),
   };
+  if (spec.tone) card.tone = spec.tone;
+  if (spec.meta) card.meta = spec.meta;
   if (spec.choices) {
     card.choices = spec.choices
       .filter((c) => c && !c.hidden)
@@ -338,14 +340,14 @@ function chapterCard(run) {
   const R = REGIONS[run.region];
   const c = run.badges;
   const seg = R.map[c];
-  const title = c >= 8 ? '最终章 · 冠军之路' : `第 ${c + 1} 章 · ${seg.route}`;
+  const title = c >= 8 ? '最终章：冠军之路' : `第${c + 1}章：${seg.route}`;
   const text =
     c >= 8
       ? `八枚徽章在徽章盒里闪闪发亮。穿过冠军之路，就是${R.short}联盟。`
       : c === 0
         ? `从${R.home}出发，穿过${seg.place}，第一站是${seg.town}。`
         : `下一站：${seg.town}。路上要经过${seg.place}。`;
-  pushCard(run, { kind: 'chapter', title, text });
+  pushCard(run, { kind: 'chapter', title, text, meta: { no: c >= 8 ? '终' : c + 1, route: seg.route, place: seg.place, town: seg.town } });
 }
 
 // ───────────────── 蛋 ─────────────────
@@ -359,7 +361,7 @@ function hatchEggs(run) {
   markCaught(run, egg.sp);
   pushCard(run, {
     kind: 'story',
-    icon: '🥚',
+    icon: 'egg',
     title: `蛋孵化了！是${SPECIES[egg.sp].name}！`,
     text: pick([
       `半夜里，蛋壳「咔嚓」一声裂开了。一只${ctx.nm(egg.sp)}探出脑袋，第一眼就看见了你。`,
@@ -508,7 +510,7 @@ export class Ctx {
   bondAll(n) { for (const m of this.alive) this.bond(m, n); }
 
   nm(sp) { return `【${SPECIES[sp].name}】`; }
-  mn(mon) { return mon ? `【${mon.shiny ? '✨' : ''}${monName(mon)}】` : '你'; }
+  mn(mon) { return mon ? `【${mon.shiny ? '闪光' : ''}${monName(mon)}】` : '你'; }
   sp(id) { return SPECIES[id]; }
 
   /** 加入队伍；满 6 只时送去博士那里 */
@@ -640,7 +642,7 @@ export class Ctx {
       const b = SPECIES[to].name;
       this.say({
         kind: 'evolve',
-        icon: '✨',
+        icon: 'sparkle',
         title: pick([`${a}进化成了${b}！`, `咦？${a}的样子……`, `${a}长大了，变成了${b}`, `恭喜！${a}进化了！`]),
         text: pick([
           `${a}的身体突然发出耀眼的白光——光芒散去后，站在那里的是【${b}】！`,
@@ -656,10 +658,10 @@ export class Ctx {
       const fresh = now.filter((mid) => !oldMoves[m.uid].includes(mid));
       if (fresh.length) lines.push(`【${SPECIES[m.sp].name}】学会了${fresh.map((x) => `「${MOVES_NAME(x)}」`).join('、')}`);
     }
-    if (lines.length) this.say({ kind: 'story', icon: '📖', title: '队伍学会了新招式', text: lines.join('\n') });
+    if (lines.length) this.say({ kind: 'story', icon: 'book', title: '队伍学会了新招式', text: lines.join('\n') });
     if (run.mods.train) {
       this.train(run.mods.train);
-      this.say({ kind: 'story', icon: '💪', title: '训练狂魔的加练时间', text: '别人庆祝的时候，你带着全队跑了二十圈。大家都变强了一点。' });
+      this.say({ kind: 'story', icon: 'dumbbell', title: '训练狂魔的加练时间', text: '别人庆祝的时候，你带着全队跑了二十圈。大家都变强了一点。' });
     }
   }
 
@@ -685,12 +687,12 @@ export function swapMember(run, partyIdx, boxIdx) {
       run.box[boxIdx] = b;
       return false;
     }
-    pushCard(run, { kind: 'manage', icon: '🔄', title: `让${monName(a)}休息，换${monName(b)}上场`, text: `${ctx.mn(a)}被送到了${ctx.R.prof}那里，${ctx.mn(b)}回到了队伍。` }, ctx);
+    pushCard(run, { kind: 'manage', icon: 'swap', title: `让${monName(a)}休息，换${monName(b)}上场`, text: `${ctx.mn(a)}被送到了${ctx.R.prof}那里，${ctx.mn(b)}回到了队伍。` }, ctx);
   } else {
     if (run.party.length >= PARTY_MAX) return false;
     run.box.splice(boxIdx, 1);
     run.party.push(b);
-    pushCard(run, { kind: 'manage', icon: '🔄', title: `${monName(b)}归队了`, text: `${ctx.mn(b)}从${ctx.R.prof}那里回到了队伍。` }, ctx);
+    pushCard(run, { kind: 'manage', icon: 'swap', title: `${monName(b)}归队了`, text: `${ctx.mn(b)}从${ctx.R.prof}那里回到了队伍。` }, ctx);
   }
   return true;
 }
@@ -702,7 +704,7 @@ export function depositMember(run, partyIdx) {
   run.party.splice(partyIdx, 1);
   run.box.push(a);
   const ctx = new Ctx(run);
-  pushCard(run, { kind: 'manage', icon: '📦', title: `${monName(a)}去博士那里休息了`, text: `${ctx.mn(a)}被暂时寄放在${ctx.R.prof}那里。` }, ctx);
+  pushCard(run, { kind: 'manage', icon: 'swap', title: `${monName(a)}去博士那里休息了`, text: `${ctx.mn(a)}被暂时寄放在${ctx.R.prof}那里。` }, ctx);
   return true;
 }
 
@@ -728,7 +730,7 @@ export function useItemOutside(run, itemId, monUid) {
   if (it.sell) {
     run.bag[itemId]--;
     run.money += it.sell;
-    pushCard(run, { kind: 'story', icon: '💰', title: `卖掉了${it.name}`, text: `在路边的商店卖掉了【${it.name}】，换来了 ${it.sell} 金币。` }, ctx);
+    pushCard(run, { kind: 'story', icon: 'coin', title: `卖掉了${it.name}`, text: `在路边的商店卖掉了【${it.name}】，换来了 ${it.sell} 金币。` }, ctx);
     return { ok: true };
   }
   if (it.evo) {
@@ -738,7 +740,7 @@ export function useItemOutside(run, itemId, monUid) {
     if (!e) return { ok: false, msg: '好像没有反应……' };
     run.bag[itemId]--;
     const from = ctx.evolve(mon, e.to);
-    pushCard(run, { kind: 'evolve', icon: '✨', title: `${SPECIES[from].name}进化成了${SPECIES[e.to].name}！`, text: `【${it.name}】发出了光芒，${SPECIES[from].name}的身体随之变化——它进化成了【${SPECIES[e.to].name}】！` }, ctx);
+    pushCard(run, { kind: 'evolve', icon: 'sparkle', title: `${SPECIES[from].name}进化成了${SPECIES[e.to].name}！`, text: `【${it.name}】发出了光芒，${SPECIES[from].name}的身体随之变化——它进化成了【${SPECIES[e.to].name}】！` }, ctx);
     return { ok: true };
   }
   return { ok: false };

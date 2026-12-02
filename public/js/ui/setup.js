@@ -1,35 +1,53 @@
-// 开局：名字 + 地区 → 天赋十连抽 → 分配属性 / 选择传承
-import { REGION_LIST, REGIONS } from '../data/regions.js';
+// 开局：名字 + 出生地区 → 天赋十连抽 → 分配属性 / 选择前世伙伴
+import { REGION_LIST } from '../data/regions.js';
 import { TALENTS, GRADE_NAMES, GRADE_WEIGHTS, ATTRS } from '../data/talents.js';
 import { SPECIES } from '../data/species.js';
 import { newRun } from '../core/game.js';
 import { saveRun } from '../core/store.js';
 import { buildNpcPool } from '../core/api.js';
 import { spriteImg } from './sprite.js';
-import { typeBadges } from './cards.js';
+import { stamp } from './cards.js';
+import { icon } from './icons.js';
+import { ballArt, regionArt } from './art.js';
 import { esc, toast } from './dom.js';
 import { app, go, register } from './app.js';
 
 const NAMES = ['阿杰', '小鱼', '团子', '阿星', '小满', '十一', '阿木', '林檎', '小葵', '夏天', '橘子', '一一', '小白', '阿乐', '青柠', '可可', '阿远', '南风', '小七', '豆包'];
 const POINTS = 20;
+const ATTR_KEYS = ['courage', 'wisdom', 'charm', 'luck'];
 
 function drawTalents(hasLegacy2) {
   const pool = TALENTS.filter((t) => !t.requires || (t.requires === 'legacy2' && hasLegacy2));
   const out = [];
   let guard = 0;
+  const total = GRADE_WEIGHTS.reduce((a, b) => a + b, 0);
   while (out.length < 10 && guard++ < 500) {
-    const r = Math.random() * GRADE_WEIGHTS.reduce((a, b) => a + b, 0);
-    let acc = 0;
+    let r = Math.random() * total;
     let g = 0;
-    for (; g < GRADE_WEIGHTS.length; g++) {
-      acc += GRADE_WEIGHTS[g];
-      if (r < acc) break;
-    }
+    while (g < GRADE_WEIGHTS.length - 1 && r >= GRADE_WEIGHTS[g]) r -= GRADE_WEIGHTS[g++];
     const cand = pool.filter((t) => t.grade === g && !out.includes(t));
-    if (!cand.length) continue;
-    out.push(cand[Math.floor(Math.random() * cand.length)]);
+    if (cand.length) out.push(cand[Math.floor(Math.random() * cand.length)]);
   }
   return out;
+}
+
+/** 四项属性的菱形雷达图 */
+function quadChart(a) {
+  const c = 100;
+  const R = 70;
+  const dirs = [[0, -1], [1, 0], [0, 1], [-1, 0]];
+  const pts = (k) => dirs.map(([x, y]) => `${c + x * R * k},${c + y * R * k}`).join(' ');
+  const v = ATTR_KEYS.map((key, i) => {
+    const k = Math.min(1, (a[key] || 0) / 10);
+    const [x, y] = dirs[i];
+    return `${c + x * R * k},${c + y * R * k}`;
+  }).join(' ');
+  const lab = [[c, 20, 'middle'], [182, c + 5, 'end'], [c, 192, 'middle'], [18, c + 5, 'start']];
+  return `<svg class="radar" viewBox="0 0 200 200" aria-hidden="true">
+    <g fill="none" stroke="#1D2342" stroke-opacity=".16" stroke-width="1.5"><polygon points="${pts(1)}"/><polygon points="${pts(0.75)}"/><polygon points="${pts(0.5)}"/><polygon points="${pts(0.25)}"/><path d="M${c} ${c - R}V${c + R}M${c - R} ${c}H${c + R}"/></g>
+    <polygon points="${v}" fill="rgba(255,210,31,.75)" stroke="#1D2342" stroke-width="3" stroke-linejoin="round"/>
+    <g font-family="Smiley Sans Oblique, sans-serif" font-size="15" fill="#1D2342">${ATTR_KEYS.map((k, i) => `<text x="${lab[i][0]}" y="${lab[i][1]}" text-anchor="${lab[i][2]}">${ATTRS[k].name} ${a[k]}</text>`).join('')}</g>
+  </svg>`;
 }
 
 register('setup', (root) => {
@@ -46,18 +64,10 @@ register('setup', (root) => {
     legacy: [],
   };
 
-  function render() {
-    if (st.step === 1) step1();
-    else if (st.step === 2) step2();
-    else step3();
-  }
-
-  function shell(title, body, footer) {
-    root.innerHTML = `<div class="setup">
-      <header class="topbar"><button class="icon-btn" data-back>‹</button><h2>${title}</h2><span class="step">${st.step}/3</span></header>
+  function shell(title, body, cta) {
+    root.innerHTML = `<header class="topbar"><button class="icon-btn inv" data-back aria-label="返回">${icon('back')}</button><h2>${title}</h2><span class="steps" aria-label="第${st.step}步，共3步">${[1, 2, 3].map((i) => `<i class="${i <= st.step ? 'on' : ''}"></i>`).join('')}</span></header>
       <section class="setup-body">${body}</section>
-      <footer class="setup-foot">${footer}</footer>
-    </div>`;
+      <footer class="foot-cta">${cta}</footer>`;
     root.querySelector('[data-back]').onclick = () => {
       if (st.step === 1) go('title');
       else {
@@ -67,21 +77,31 @@ register('setup', (root) => {
     };
   }
 
-  // ───── 第一步：名字和地区 ─────
+  function render() {
+    if (st.step === 1) step1();
+    else if (st.step === 2) step2();
+    else step3();
+  }
+
+  // ── 第一步：名字和地区 ──
   function step1() {
     shell(
       '新的人生',
-      `<label class="field-label">你的名字</label>
-      <div class="name-row"><input class="input" id="nm" maxlength="8" value="${esc(st.name)}" placeholder="最多8个字"><button class="icon-btn dice" data-dice title="随机名字">🎲</button></div>
-      <label class="field-label">出生的地区</label>
-      <div class="region-grid">${REGION_LIST.map(
-        (r) => `<button class="region-card ${st.region === r.id ? 'on' : ''}" data-r="${r.id}" style="--rc:${r.color}">
-          <div class="rc-head"><b>${esc(r.name)}</b><span>${esc(r.home)}出身</span></div>
-          <div class="rc-starters">${r.starters.map((sp) => spriteImg(sp)).join('')}</div>
-          <p>${esc(r.desc)}</p>
+      `<label class="field" for="nm">训练家的名字<small>最多 8 个字</small></label>
+      <div class="name-row"><input class="input" id="nm" maxlength="8" value="${esc(st.name)}" autocomplete="off"><button class="icon-btn" data-dice aria-label="换一个名字">${icon('refresh')}</button></div>
+      <p class="field">出生在哪个地区</p>
+      <div class="posters">${REGION_LIST.map(
+        (r) => `<button class="poster ${st.region === r.id ? 'on' : ''}" data-r="${r.id}" style="--rc:${r.color}" aria-pressed="${st.region === r.id}">
+          ${regionArt(r.id)}
+          <div class="poster-body">
+            <div class="poster-name">${esc(r.name)}</div><span class="poster-home">${esc(r.home)}</span>
+            <p class="poster-desc story">${esc(r.desc)}</p>
+            <div class="poster-mons">${r.starters.map((sp) => `<span>${spriteImg(sp)}</span>`).join('')}</div>
+          </div>
+          ${stamp('', '就这里', 'big s-pick pick-stamp')}
         </button>`,
       ).join('')}</div>`,
-      '<button class="btn red big" data-next>下一步：抽取天赋</button>',
+      `<button class="btn primary slant" data-next><span class="un">下一步：抽天赋${icon('arrow')}</span></button>`,
     );
     const nm = root.querySelector('#nm');
     nm.oninput = () => (st.name = nm.value.trim());
@@ -92,7 +112,10 @@ register('setup', (root) => {
     root.querySelectorAll('[data-r]').forEach((b) =>
       (b.onclick = () => {
         st.region = b.dataset.r;
-        root.querySelectorAll('[data-r]').forEach((x) => x.classList.toggle('on', x === b));
+        root.querySelectorAll('[data-r]').forEach((x) => {
+          x.classList.toggle('on', x === b);
+          x.setAttribute('aria-pressed', String(x === b));
+        });
       }),
     );
     root.querySelector('[data-next]').onclick = () => {
@@ -102,42 +125,38 @@ register('setup', (root) => {
     };
   }
 
-  // ───── 第二步：天赋 ─────
+  // ── 第二步：天赋 ──
   function step2() {
     const hasL2 = meta.legacy.length >= 2;
     const body = !st.talents
-      ? `<div class="gacha-intro"><div class="gacha-ball"></div><p>每一段人生都有不同的天赋。<br>从十个天赋里选三个带走吧。</p><button class="btn red big" data-draw>天赋十连抽</button></div>`
-      : `<p class="tip">已选 <b>${st.picked.length}</b> / 3</p>
-        <div class="talent-grid">${st.talents
-          .map((t, i) => `<button class="talent g${t.grade} ${st.fresh ? 'anim' : ''} ${st.picked.includes(t.id) ? 'on' : ''}" data-t="${t.id}" style="animation-delay:${i * 60}ms"><b>${esc(t.name)}</b><em>${GRADE_NAMES[t.grade]}</em><span>${esc(t.desc)}</span></button>`)
+      ? `<div class="gacha">${ballArt('masterball')}<p class="story">每一世的天赋都不一样。从十个里挑三个带走。</p><button class="btn primary slant" data-draw><span class="un">${icon('sparkle')}天赋十连抽</span></button></div>`
+      : `<div class="pick-count"><span>挑三个带走</span><span><b>${st.picked.length}</b> / 3</span></div>
+        <div class="talents">${st.talents
+          .map((t, i) => {
+            const on = st.picked.includes(t.id);
+            return `<button class="talent g${t.grade} ${st.fresh ? 'flip' : ''} ${on ? 'on' : ''}" data-t="${t.id}" style="animation-delay:${i * 70}ms" aria-pressed="${on}"><span class="grade">${GRADE_NAMES[t.grade]}</span><b>${esc(t.name)}</b><span>${esc(t.desc)}</span>${on ? stamp('', '带走', 's-new') : ''}</button>`;
+          })
           .join('')}</div>
-        ${st.redraws > 0 ? '<button class="btn ghost small" data-redraw>不满意？再抽一次（仅一次）</button>' : ''}`;
-    shell('天赋', body, `<button class="btn red big" data-next ${st.talents && st.picked.length === 3 ? '' : 'disabled'}>下一步：分配属性</button>`);
-    const draw = root.querySelector('[data-draw]');
-    if (draw)
-      draw.onclick = () => {
-        st.talents = drawTalents(hasL2);
-        st.picked = [];
-        st.fresh = true;
-        render();
-        st.fresh = false;
-      };
-    const redraw = root.querySelector('[data-redraw]');
-    if (redraw)
-      redraw.onclick = () => {
-        st.redraws--;
-        st.talents = drawTalents(hasL2);
-        st.picked = [];
-        st.fresh = true;
-        render();
-        st.fresh = false;
-      };
+        ${st.redraws > 0 ? `<p style="margin:16px 0 0"><button class="btn small" data-redraw>${icon('refresh')}不满意，重抽一次</button></p>` : ''}`;
+    shell('天赋', body, `<button class="btn primary slant" data-next ${st.talents && st.picked.length === 3 ? '' : 'disabled'}><span class="un">下一步：分配属性${icon('arrow')}</span></button>`);
+    const draw = () => {
+      st.talents = drawTalents(hasL2);
+      st.picked = [];
+      st.fresh = true;
+      render();
+      st.fresh = false;
+    };
+    root.querySelector('[data-draw]')?.addEventListener('click', draw);
+    root.querySelector('[data-redraw]')?.addEventListener('click', () => {
+      st.redraws--;
+      draw();
+    });
     root.querySelectorAll('[data-t]').forEach((b) =>
       (b.onclick = () => {
         const id = b.dataset.t;
         if (st.picked.includes(id)) st.picked = st.picked.filter((x) => x !== id);
         else if (st.picked.length < 3) st.picked.push(id);
-        else toast('只能选三个天赋');
+        else return toast('最多带走三个天赋', 'lock');
         render();
       }),
     );
@@ -148,48 +167,47 @@ register('setup', (root) => {
     };
   }
 
-  // ───── 第三步：属性 + 传承 ─────
+  // ── 第三步：属性 + 前世伙伴 ──
   function step3() {
     const used = Object.values(st.attrs).reduce((a, b) => a + b, 0);
     const left = POINTS - used;
     const maxLegacy = st.picked.includes('reborn') ? 2 : 1;
     const legacyHtml = meta.legacy.length
-      ? `<label class="field-label">前世的伙伴 <small>（可选，最多 ${maxLegacy} 只，会以幼年形态陪你出发）</small></label>
-        <div class="legacy-grid">${meta.legacy
+      ? `<p class="field">前世的伙伴<small>可选，最多 ${maxLegacy} 只，会以幼年形态陪你出发</small></p>
+        <div class="legacy-row">${meta.legacy
           .filter((sp) => SPECIES[sp])
-          .map((sp) => `<button class="legacy ${st.legacy.includes(sp) ? 'on' : ''}" data-l="${sp}">${spriteImg(sp)}<span>${esc(SPECIES[sp].name)}</span></button>`)
+          .map((sp) => `<button class="legacy ${st.legacy.includes(sp) ? 'on' : ''}" data-l="${sp}" aria-pressed="${st.legacy.includes(sp)}">${spriteImg(sp)}<span>${esc(SPECIES[sp].name)}</span>${st.legacy.includes(sp) ? stamp('', '同行', 's-new') : ''}</button>`)
           .join('')}</div>`
-      : '<p class="tip muted">成为冠军后，队伍里有进化形态的精灵会解锁为「前世的伙伴」，下一世可以带着它的幼年形态出发。</p>';
+      : `<p class="field">前世的伙伴</p><p class="empty-note">当上冠军以后，队伍里有进化形态的精灵会记住你。下一世可以带着它的幼年形态出发。</p>`;
     shell(
       '属性',
-      `<p class="tip">剩余点数：<b class="${left ? 'warn' : ''}">${left}</b> / ${POINTS}</p>
-      <div class="attr-list">${Object.entries(ATTRS)
-        .map(
-          ([k, a]) => `<div class="attr-row"><div class="attr-name"><b>${a.name}</b><small>${a.desc}</small></div>
-          <div class="attr-ctl"><button class="icon-btn" data-a="${k}" data-d="-1">−</button><span class="attr-v">${st.attrs[k]}</span><button class="icon-btn" data-a="${k}" data-d="1">+</button></div></div>`,
-        )
-        .join('')}</div>
-      <button class="btn ghost small" data-rand>随机分配</button>
+      `<div class="attr-wrap">
+        ${quadChart(st.attrs)}
+        <div class="points">还能分配<b class="${left ? 'left' : ''}">${left}</b>点</div>
+        ${ATTR_KEYS.map(
+          (k) => `<div class="attr"><div><b>${ATTRS[k].name}</b><small>${ATTRS[k].desc}</small></div>
+          <div class="stepper"><button class="icon-btn" data-a="${k}" data-d="-1" aria-label="减少${ATTRS[k].name}">${icon('minus')}</button><output>${st.attrs[k]}</output><button class="icon-btn" data-a="${k}" data-d="1" aria-label="增加${ATTRS[k].name}">${icon('plus')}</button></div></div>`,
+        ).join('')}
+        <p><button class="btn small" data-rand>${icon('refresh')}随机分配</button></p>
+      </div>
       ${legacyHtml}`,
-      `<button class="btn red big" data-go ${left === 0 ? '' : 'disabled'}>开始新的人生！</button>`,
+      `<button class="btn primary slant" data-go ${left === 0 ? '' : 'disabled'}><span class="un">${left === 0 ? `${icon('play')}开始新的人生` : `还有 ${left} 点没分配`}</span></button>`,
     );
     root.querySelectorAll('[data-a]').forEach((b) =>
       (b.onclick = () => {
         const k = b.dataset.a;
         const d = Number(b.dataset.d);
         const v = st.attrs[k] + d;
-        if (v < 0 || v > 10) return;
-        if (d > 0 && left <= 0) return;
+        if (v < 0 || v > 10 || (d > 0 && left <= 0)) return;
         st.attrs[k] = v;
         render();
       }),
     );
     root.querySelector('[data-rand]').onclick = () => {
       const a = { courage: 0, wisdom: 0, charm: 0, luck: 0 };
-      const ks = Object.keys(a);
       let n = POINTS;
       while (n > 0) {
-        const k = ks[Math.floor(Math.random() * 4)];
+        const k = ATTR_KEYS[Math.floor(Math.random() * 4)];
         if (a[k] < 10) {
           a[k]++;
           n--;
@@ -208,8 +226,10 @@ register('setup', (root) => {
       }),
     );
     root.querySelector('[data-go]').onclick = async (e) => {
-      e.target.disabled = true;
-      e.target.textContent = '正在投胎……';
+      const btn = e.currentTarget;
+      if (left !== 0) return;
+      btn.disabled = true;
+      btn.querySelector('.un').textContent = '正在投胎……';
       const npcPool = await buildNpcPool();
       const run = newRun({ name: st.name, region: st.region, talents: st.picked, attrs: st.attrs, legacy: st.legacy, npcPool, pastSelves: meta.pastSelves || [] });
       app.run = run;
@@ -220,5 +240,3 @@ register('setup', (root) => {
 
   render();
 });
-
-export { REGIONS };

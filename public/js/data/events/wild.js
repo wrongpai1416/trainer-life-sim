@@ -119,7 +119,7 @@ export const WILD_EVENTS = [
         ctx.vars.w = ctx.nm(ctx.data.sp);
         if (ctx.chance(Math.min(0.95, ctx.catchP(ctx.data.sp, b) * 1.6))) {
           const r = ctx.addMon(ctx.data.sp, { shiny: ctx.data.shiny });
-          return { icon: '🎉', title: '{w}在睡梦中被收服了', text: `灵球轻轻碰到它，它连眼睛都没睁开就被吸了进去。等它醒来，已经是你的伙伴了。${r.text ? '\n' + r.text : ''}` };
+          return { icon: 'sparkle', title: '{w}在睡梦中被收服了', text: `灵球轻轻碰到它，它连眼睛都没睁开就被吸了进去。等它醒来，已经是你的伙伴了。${r.text ? '\n' + r.text : ''}` };
         }
         return { title: '{w}被吵醒了', text: '你一脚踩断了一根树枝。{w}一个激灵跳起来，瞪了你一眼就跑了。' };
       },
@@ -155,7 +155,7 @@ export const WILD_EVENTS = [
       take(ctx) {
         const r = ctx.addMon(ctx.data.sp, { shiny: ctx.data.shiny, bond: 45 });
         ctx.vars.w = ctx.nm(ctx.data.sp);
-        return { icon: '💞', title: '{w}加入了队伍', text: `它高兴地叫了一声，自己钻进了你递过去的灵球。${r.text ? '\n' + r.text : ''}` };
+        return { icon: 'heart', title: '{w}加入了队伍', text: `它高兴地叫了一声，自己钻进了你递过去的灵球。${r.text ? '\n' + r.text : ''}` };
       },
       shoo(ctx) {
         ctx.vars.w = ctx.nm(ctx.data.sp);
@@ -178,7 +178,7 @@ export const WILD_EVENTS = [
       const heal = ['superpotion', 'potion', 'berry'].find((k) => ctx.has(k));
       ctx.data.heal = heal;
       return {
-        icon: '🩹',
+        icon: 'cross',
         title: '路边有一只受伤的{w}',
         text: ctx.pick(['一只{w}倒在路边，腿上有一道伤口，正发出微弱的叫声。', '{w}缩在石头后面瑟瑟发抖，身上的伤看起来是被别的精灵咬的。']),
         choices: [
@@ -195,7 +195,7 @@ export const WILD_EVENTS = [
         ctx.vars.w = ctx.nm(ctx.data.sp);
         if (ctx.chance(0.7)) {
           const r = ctx.addMon(ctx.data.sp, { bond: 60 });
-          return { icon: '💞', title: '被救的{w}成了伙伴', text: `伤口包扎好以后，{w}舔了舔你的手。你起身要走，它一瘸一拐地跟了上来。${r.text ? '\n' + r.text : ''}` };
+          return { icon: 'heart', title: '被救的{w}成了伙伴', text: `伤口包扎好以后，{w}舔了舔你的手。你起身要走，它一瘸一拐地跟了上来。${r.text ? '\n' + r.text : ''}` };
         }
         return { title: '{w}恢复了精神', text: '{w}很快就能站起来了。它冲你叫了两声，跑回了森林。你的心里暖暖的。' };
       },
@@ -254,14 +254,14 @@ export const WILD_EVENTS = [
     run(ctx) {
       const fisher = ctx.tflag('fisher');
       if (!fisher && ctx.chance(0.25)) {
-        return { icon: '🎣', title: '钓了一下午的鱼，空军了', text: ctx.pick(['浮漂一动不动。旁边的老爷爷钓上来三条，冲你笑了笑。', '你钓上来一只旧靴子、两个易拉罐，还有一团水草。']) };
+        return { icon: 'rod', title: '钓了一下午的鱼，空军了', text: ctx.pick(['浮漂一动不动。旁边的老爷爷钓上来三条，冲你笑了笑。', '你钓上来一只旧靴子、两个易拉罐，还有一团水草。']) };
       }
       const sp = ctx.chance(0.25) ? '118' : ctx.wild({ habitat: ['water', 'sea'], types: ['water'] });
       ctx.data.sp = sp;
       ctx.data.shiny = ctx.shinyRoll();
-      ctx.vars.w = `【${ctx.data.shiny ? '✨' : ''}${SPECIES[sp].name}】`;
+      ctx.vars.w = `【${ctx.data.shiny ? '闪光' : ''}${SPECIES[sp].name}】`;
       return {
-        icon: '🎣',
+        icon: 'rod',
         title: '钓上来一只{w}！',
         text: ctx.pick(['浮漂猛地一沉！你用力一拉——钓上来的是{w}！', '钓竿弯成了一张弓。拉上来一看，{w}正咬着鱼钩不放。', '「上钩了！」{w}被拉出了水面，在半空中扑腾着。']) + (sp === '118' ? '\n……它只会扑腾。' : ''),
         choices: wildChoices(ctx),
@@ -295,7 +295,7 @@ export const WILD_EVENTS = [
         ctx.vars.w = ctx.nm(ctx.data.sp);
         if (ctx.attr('charm') >= 6 || ctx.chance(0.35)) {
           const r = ctx.addMon(ctx.data.sp, { bond: 50 });
-          return { icon: '💞', title: '{w}的妈妈把它托付给了你', text: `小{w}跑过来闻了闻你的手。它的妈妈看了你很久，最后轻轻把它往你这边推了推。${r.text ? '\n' + r.text : ''}` };
+          return { icon: 'heart', title: '{w}的妈妈把它托付给了你', text: `小{w}跑过来闻了闻你的手。它的妈妈看了你很久，最后轻轻把它往你这边推了推。${r.text ? '\n' + r.text : ''}` };
         }
         return { title: '{w}躲回了妈妈身后', text: '它的妈妈低吼了一声。你赶紧把手缩了回来。' };
       },
@@ -340,7 +340,7 @@ export const WILD_EVENTS = [
       helped(ctx) {
         ctx.vars.a = ctx.nm(ctx.data.a);
         const r = ctx.addMon(ctx.data.a, { bond: 55 });
-        return { icon: '💞', title: '{a}想报答你', text: `{b}被赶跑了。浑身是伤的{a}一瘸一拐地走过来，把头靠在了你的腿上。它决定跟着你。${r.text ? '\n' + r.text : ''}` };
+        return { icon: 'heart', title: '{a}想报答你', text: `{b}被赶跑了。浑身是伤的{a}一瘸一拐地走过来，把头靠在了你的腿上。它决定跟着你。${r.text ? '\n' + r.text : ''}` };
       },
       stop(ctx) {
         ctx.vars.a = ctx.nm(ctx.data.a);
@@ -372,7 +372,7 @@ export const WILD_EVENTS = [
       for (let i = 0; i < 5 && !SPECIES[sp].evo; i++) sp = ctx.wild();
       ctx.data.sp = sp;
       return {
-        icon: '🥚',
+        icon: 'egg',
         title: '鸟窝里有一颗蛋',
         text: '路边的树下有一个被风吹落的鸟窝，里面躺着一颗完好的精灵蛋。附近好像没有它的爸爸妈妈。',
         choices: [
@@ -384,7 +384,7 @@ export const WILD_EVENTS = [
     on: {
       take(ctx) {
         const r = ctx.addMon(ctx.data.sp, { origin: 'egg', egg: 3, bond: 50 });
-        return { icon: '🥚', title: '队伍里多了一颗蛋', text: `你用围巾把蛋包好放进了背包。它偶尔会轻轻地动一下。${r.text ? '\n' + r.text : ''}` };
+        return { icon: 'egg', title: '队伍里多了一颗蛋', text: `你用围巾把蛋包好放进了背包。它偶尔会轻轻地动一下。${r.text ? '\n' + r.text : ''}` };
       },
       back(ctx) {
         ctx.attrUp('charm');
@@ -440,7 +440,7 @@ export const WILD_EVENTS = [
       invite(ctx) {
         const r = ctx.addMon(ctx.data.sp, { shiny: ctx.data.shiny, bond: 60 });
         ctx.vars.w = ctx.nm(ctx.data.sp);
-        return { icon: '💞', title: '{w}答应了', text: `「嗯！」它跳进了你的怀里。${r.text ? '\n' + r.text : ''}` };
+        return { icon: 'heart', title: '{w}答应了', text: `「嗯！」它跳进了你的怀里。${r.text ? '\n' + r.text : ''}` };
       },
     },
   }),
