@@ -9,7 +9,7 @@ import { TYPES } from '../data/types.js';
 import { ITEMS } from '../data/items.js';
 import { learnset, evoList, baseOf, prevOf } from '../core/monster.js';
 import { partyForExport } from '../core/game.js';
-import { saveMeta, clearRun, saveRun } from '../core/store.js';
+import { saveMeta, clearRun, saveRun, recordEnding } from '../core/store.js';
 import { submitChampion, fetchRecent, fetchByIds } from '../core/api.js';
 import { spriteImg, hasCustomSprite } from './sprite.js';
 import { partyRow, typeBadges, typeBadge } from './cards.js';
@@ -17,6 +17,7 @@ import { esc, rich, plain, modal, toast, confirmBox } from './dom.js';
 import { app, go, register } from './app.js';
 
 const REGION_SHORT = { qinglan: '青岚', jinsui: '金穗', shanhu: '珊瑚', shuangyuan: '霜原' };
+const GALLERY_WORDS = { player: '你', lead: '伙伴', region: '这片土地', home: '家乡', rival: '劲敌', prof: '博士' };
 const STAT_LABELS = ['HP', '攻击', '防御', '特攻', '特防', '速度'];
 
 // ───────────── 标题 ─────────────
@@ -71,6 +72,13 @@ function shareText(run) {
 register('ending', (root) => {
   const run = app.run;
   if (!run || !run.ending) return go('title');
+  if (!run.recorded) {
+    const res = recordEnding(run);
+    app.meta = res.meta;
+    run._newEndings = res.newEndings;
+    run._newLegacy = res.newLegacy;
+    saveRun(run);
+  }
   const E = ENDINGS[run.ending.id];
   const extra = (run.ending.extra || []).filter((id) => ENDINGS[id]);
   const s = run.stats;
@@ -163,7 +171,7 @@ register('endings', (root, opts = {}) => {
     <div class="end-grid">${list
       .map(([id, e]) =>
         got[id]
-          ? `<div class="end-tile g${e.grade}"><span class="et-icon">${e.icon}</span><b>${esc(e.name)}</b><em>${GRADE_NAMES[e.grade]} · 达成${got[id]}次</em><p>${esc(e.text.replace(/\{\w+\}/g, '你'))}</p></div>`
+          ? `<div class="end-tile g${e.grade}"><span class="et-icon">${e.icon}</span><b>${esc(e.name)}</b><em>${GRADE_NAMES[e.grade]} · 达成${got[id]}次</em><p>${esc(e.text.replace(/\{(\w+)\}/g, (m, k) => GALLERY_WORDS[k] || '你'))}</p></div>`
           : `<div class="end-tile locked g${e.grade}"><span class="et-icon">❔</span><b>？？？</b><em>${GRADE_NAMES[e.grade]}</em><p>尚未达成</p></div>`,
       )
       .join('')}</div>

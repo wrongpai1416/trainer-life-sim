@@ -41,6 +41,7 @@ register('setup', (root) => {
     talents: null,
     picked: [],
     redraws: 1,
+    fresh: false,
     attrs: { courage: 5, wisdom: 5, charm: 5, luck: 5 },
     legacy: [],
   };
@@ -108,7 +109,7 @@ register('setup', (root) => {
       ? `<div class="gacha-intro"><div class="gacha-ball"></div><p>每一段人生都有不同的天赋。<br>从十个天赋里选三个带走吧。</p><button class="btn red big" data-draw>天赋十连抽</button></div>`
       : `<p class="tip">已选 <b>${st.picked.length}</b> / 3</p>
         <div class="talent-grid">${st.talents
-          .map((t, i) => `<button class="talent g${t.grade} ${st.picked.includes(t.id) ? 'on' : ''}" data-t="${t.id}" style="animation-delay:${i * 60}ms"><b>${esc(t.name)}</b><em>${GRADE_NAMES[t.grade]}</em><span>${esc(t.desc)}</span></button>`)
+          .map((t, i) => `<button class="talent g${t.grade} ${st.fresh ? 'anim' : ''} ${st.picked.includes(t.id) ? 'on' : ''}" data-t="${t.id}" style="animation-delay:${i * 60}ms"><b>${esc(t.name)}</b><em>${GRADE_NAMES[t.grade]}</em><span>${esc(t.desc)}</span></button>`)
           .join('')}</div>
         ${st.redraws > 0 ? '<button class="btn ghost small" data-redraw>不满意？再抽一次（仅一次）</button>' : ''}`;
     shell('天赋', body, `<button class="btn red big" data-next ${st.talents && st.picked.length === 3 ? '' : 'disabled'}>下一步：分配属性</button>`);
@@ -117,7 +118,9 @@ register('setup', (root) => {
       draw.onclick = () => {
         st.talents = drawTalents(hasL2);
         st.picked = [];
+        st.fresh = true;
         render();
+        st.fresh = false;
       };
     const redraw = root.querySelector('[data-redraw]');
     if (redraw)
@@ -125,7 +128,9 @@ register('setup', (root) => {
         st.redraws--;
         st.talents = drawTalents(hasL2);
         st.picked = [];
+        st.fresh = true;
         render();
+        st.fresh = false;
       };
     root.querySelectorAll('[data-t]').forEach((b) =>
       (b.onclick = () => {
