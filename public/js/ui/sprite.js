@@ -136,7 +136,8 @@ export function spriteImg(sp, opts = {}) {
   const id = opts.egg ? 'egg' : sp;
   const name = opts.egg ? '精灵蛋' : SPECIES[sp] ? SPECIES[sp].name : '';
   const cls = ['sprite', opts.cls || '', opts.shiny && !opts.egg ? 'shiny' : '', opts.back ? 'back' : ''].join(' ');
-  return `<img class="${cls}" data-sp="${id}" src="${spriteSrc(id)}" alt="${name}" title="${name}" draggable="false">`;
+  // loading="lazy"：屏幕外的图（比如图鉴下面几百只）滚动到附近才下载
+  return `<img class="${cls}" data-sp="${id}" src="${spriteSrc(id)}" alt="${name}" title="${name}" loading="lazy" decoding="async" draggable="false">`;
 }
 
 /** 有没有自定义图片（图鉴里用来提示「占位图」） */

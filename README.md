@@ -81,6 +81,9 @@ npm run dev        # 打开 http://localhost:8787
 | 加打赏链接 / 收款码 | `public/js/config.js` 的 `donate`；收款码图片放进 `public/img/` |
 | 换精灵图片 | 把 `编号.png` 放进 `public/sprites/`，详见 [public/sprites/README.md](public/sprites/README.md) |
 | 改精灵名字、描述、种族值 | `public/js/data/species.js` |
+| 改道具的名字、价格、效果 | `public/js/data/items.js` |
+| 改道具图标 | `public/js/ui/art.js` 里的 `itemArt`（代码画的，目前不能直接放图片替换） |
+| 改招式打中时的特效 | 形状在 `public/js/ui/battle-ui.js` 的 `BURST`，动画在 `public/css/style.css` 的 `burst`、`hit`，颜色跟着招式属性走 |
 | 改道馆馆主、台词、队伍 | `public/js/data/regions.js` |
 | 加新事件 / 新文本 | `public/js/data/events/`，写法见 [docs/写事件指南.md](docs/写事件指南.md) |
 | 调整难度 | `public/js/data/events/story.js` 里的 `GYM_ACE`（道馆等级）、四天王和冠军的等级 |
