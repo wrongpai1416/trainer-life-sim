@@ -15,6 +15,19 @@ import { icon } from './icons.js';
 import { badgeArt, itemArt, typeGlyph } from './art.js';
 import { $, esc, sheet, confirmBox, toast } from './dom.js';
 import { app, go, register, addTimer } from './app.js';
+import { sfx, soundOn, setSound } from './sound.js';
+
+/** 新卡片落下时的声音：拍卡声 + 印章声（和 style.css 里 slap / thump 动画的落点对齐） */
+function cardSfx(cards) {
+  const real = cards.filter((c) => c.kind !== 'chapter');
+  real.slice(0, 3).forEach((c, i) => sfx('card', 0.06 + i * 0.09));
+  const n = (k) => real.reduce((s, c) => s + ((c.diff && c.diff[k]) || []).length, 0);
+  if (n('evo') || n('hatch')) sfx('evolve', 0.42);
+  else if (n('gone')) sfx('gone', 0.42);
+  else if (n('add')) sfx('stamp', 0.42);
+  if (real.some((c) => c.kind === 'badge')) sfx('badge', 0.2);
+  else if (real.some((c) => c.kind === 'legend')) sfx('rare', 0.2);
+}
 
 register('journey', (root, opts = {}) => {
   const run = app.run;
@@ -87,6 +100,7 @@ register('journey', (root, opts = {}) => {
           node.style.animationDelay = `${i * 90}ms`;
         }
       });
+      if (fresh.length) cardSfx(fresh);
     }
     lastN = run.log.length ? run.log[run.log.length - 1].n : 0;
     pendingN = run.pending ? run.pending.card : null;
@@ -118,7 +132,10 @@ register('journey', (root, opts = {}) => {
   }
 
   function step() {
-    if (run.ending) return go('ending');
+    if (run.ending) {
+      sfx(run.ending.champion ? 'fanfare' : 'chime');
+      return go('ending');
+    }
     const p = run.pending;
     if (p && p.type === 'battle') return startBattle();
     if (p) return;
@@ -195,17 +212,26 @@ function menuSheet(run) {
   const m = sheet('菜单', `<div class="menu-list">
       <button class="btn" data-m="title">${icon('home')}回到标题（进度已自动保存）</button>
       <button class="btn" data-m="dex">${icon('book')}精灵图鉴</button>
-      <button class="btn" data-m="donate">${icon('heart')}支持作者</button>
+      <button class="btn" data-m="sound" data-sfx="none" aria-pressed="${soundOn()}"></button>
       <button class="btn danger" data-m="abandon">${icon('refresh')}放弃这一世，重新投胎</button>
     </div>
     <p class="fine">这一世的编号：${esc(run.id)}</p>`);
+  const soundBtn = m.root.querySelector('[data-m="sound"]');
+  const paintSound = () => {
+    soundBtn.innerHTML = `${icon(soundOn() ? 'sound' : 'mute')}音效：${soundOn() ? '开' : '关'}`;
+    soundBtn.setAttribute('aria-pressed', String(soundOn()));
+  };
+  paintSound();
   m.root.querySelectorAll('[data-m]').forEach((b) =>
     (b.onclick = async () => {
       const k = b.dataset.m;
+      if (k === 'sound') {
+        setSound(!soundOn());
+        return paintSound();
+      }
       m.close();
       if (k === 'title') go('title');
       else if (k === 'dex') go('dex', { back: 'journey' });
-      else if (k === 'donate') go('donate', { back: 'journey' });
       else if (k === 'abandon' && (await confirmBox('放弃以后，这一世的进度会被清除。', '放弃', '再想想'))) {
         clearRun();
         app.run = null;

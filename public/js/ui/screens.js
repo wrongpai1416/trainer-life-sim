@@ -1,4 +1,4 @@
-// 标题页、结局、结局图鉴、精灵图鉴、名人堂、支持作者
+// 标题页、结局、结局图鉴、精灵图鉴、名人堂
 import { CONFIG } from '../config.js';
 import { SPECIES, SPECIES_LIST } from '../data/species.js';
 import { ENDINGS } from '../data/endings.js';
@@ -17,6 +17,7 @@ import { icon, hasIcon } from './icons.js';
 import { ballArt, typeChip, typeGlyph } from './art.js';
 import { esc, rich, plain, sheet, toast, confirmBox } from './dom.js';
 import { app, go, register } from './app.js';
+import { soundOn, setSound } from './sound.js';
 
 const REGION_SHORT = { qinglan: '青岚', jinsui: '金穗', shanhu: '珊瑚', shuangyuan: '霜原' };
 const GALLERY_WORDS = { player: '你', lead: '伙伴', region: '这片土地', home: '家乡', rival: '劲敌', prof: '博士' };
@@ -40,6 +41,7 @@ register('title', (root) => {
       ? `<button class="btn cont" data-go="ending">回看上一世<small>${esc(ENDINGS[run.ending.id].name)}</small></button>`
       : '';
   root.innerHTML = `<div class="title-screen">
+    <button class="sound-btn" data-sound data-sfx="none" aria-label="音效" aria-pressed="${soundOn()}">${icon(soundOn() ? 'sound' : 'mute')}</button>
     <div class="title-ball">${ballArt('ball')}</div>
     <h1 class="logo">${l1 ? `<span class="l1">${esc(l1)}</span>` : ''}<span class="l2">${esc(l2)}</span></h1>
     <p class="subtitle">${esc(CONFIG.subtitle)}</p>
@@ -50,12 +52,17 @@ register('title', (root) => {
         <button class="tile-btn" data-go="endings">${icon('scroll')}<span><b>结局图鉴</b><small>已解锁 ${unlocked} / ${total}</small></span></button>
         <button class="tile-btn" data-go="dex">${icon('book')}<span><b>精灵图鉴</b><small>收服过 ${meta.dexCaught.length} / ${SPECIES_LIST.length}</small></span></button>
         <button class="tile-btn" data-go="hall">${icon('trophy')}<span><b>名人堂</b><small>${meta.champions ? `当过 ${meta.champions} 次冠军` : '其他玩家的冠军'}</small></span></button>
-        <button class="tile-btn" data-go="donate">${icon('heart')}<span><b>支持作者</b><small>请杯奶茶</small></span></button>
       </div>
     </div>
     <p class="title-stats">已经轮回 <b>${meta.runs}</b> 次，成为冠军 <b>${meta.champions}</b> 次</p>
     <footer class="foot">${esc(CONFIG.footer)}</footer>
   </div>`;
+  const sb = root.querySelector('[data-sound]');
+  sb.onclick = () => {
+    setSound(!soundOn());
+    sb.innerHTML = icon(soundOn() ? 'sound' : 'mute');
+    sb.setAttribute('aria-pressed', String(soundOn()));
+  };
   root.querySelectorAll('[data-go]').forEach((b) =>
     (b.onclick = async () => {
       const k = b.dataset.go;
@@ -300,20 +307,6 @@ register('hall', (root, opts = {}) => {
   fetchRecent()
     .then((list) => (recentEl.innerHTML = list.length ? list.map((c) => champCard(c)).join('') : '<p class="empty-note">还没有人派出队伍。当上冠军后，你可以做第一个。</p>'))
     .catch(() => (recentEl.innerHTML = '<p class="empty-note">名人堂需要联网，部署到 Cloudflare 以后就能看到。</p>'));
-});
-
-// ───────────── 支持作者 ─────────────
-register('donate', (root, opts = {}) => {
-  const d = CONFIG.donate;
-  root.innerHTML = `${bar('支持作者')}
-  <div class="page"><div class="panel">
-    <p class="story">${esc(d.text)}</p>
-    ${d.links.length ? `<div class="donate-links">${d.links.map((l) => `<a class="btn primary block" href="${esc(l.url)}" target="_blank" rel="noopener">${icon('heart')}${esc(l.label)}</a>`).join('')}</div>` : ''}
-    ${d.qrcodes.length ? `<div class="qr-grid">${d.qrcodes.map((q) => `<figure><img src="${esc(q.img)}" alt="${esc(q.label)}收款码"><figcaption>${esc(q.label)}</figcaption></figure>`).join('')}</div>` : ''}
-    ${!d.links.length && !d.qrcodes.length ? '<p class="empty-note">作者还没有填写收款方式（在 public/js/config.js 里设置）。</p>' : ''}
-    <p class="fine">把游戏分享给朋友，也是一种支持。</p>
-  </div></div>`;
-  root.querySelector('[data-back]').onclick = () => go(opts.back || 'title');
 });
 
 export { clearRun };

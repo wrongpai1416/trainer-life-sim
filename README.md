@@ -12,6 +12,8 @@
 - **前世的伙伴**：通关队伍里有进化形态的精灵（单形态和神兽除外），下一世可以带着它的幼年形态出发
 - 没有图片的精灵会自动画占位小怪物，换图只要把 PNG 放进文件夹
 - 界面里的图标、徽章、灵球、地区插画、战斗场景都是用代码画的（SVG + CSS），不用 emoji，在什么手机上看都一样；字体也随项目一起部署，不依赖谷歌字体
+- 音效也是代码现场合成的（按钮、拍卡、盖章、抽天赋、对战里的出招 / 打中 / 克制 / 倒下 / 收服 / 胜负），没有音频文件；标题页右上角、旅途菜单、对战顶栏都能关掉
+- 免费游戏，没有打赏，部署在 Cloudflare 免费版上不花钱（见下面「费用」）
 
 ## 目录
 
@@ -20,10 +22,10 @@ public/                 游戏本体（纯 HTML/CSS/JS，不需要打包）
   index.html
   css/style.css         样式（开头的 :root 里是全部配色）
   fonts/                自带字体：得意黑（标题、按钮）、霞鹜文楷（剧情正文）
-  img/                  网站图标、收款码图片放这里
+  img/                  网站图标
   sprites/              精灵图片放这里（看里面的 README.md）
   js/
-    config.js           ★ 标题、打赏链接、收款码——最常改的文件
+    config.js           ★ 标题、副标题、页脚——最常改的文件
     data/               ★ 所有游戏内容
       species.js        精灵
       moves.js          招式
@@ -37,6 +39,7 @@ public/                 游戏本体（纯 HTML/CSS/JS，不需要打包）
     ui/                 界面
       icons.js          所有小图标（SVG）
       art.js            灵球、属性标志、徽章、地区插画、战斗场景、道具图
+      sound.js          所有音效（代码合成，没有音频文件）
 docs/                   写事件指南、前端设计说明
 src/worker.js           Cloudflare Worker：保存和分发玩家派出的冠军队伍
 wrangler.jsonc          Cloudflare 部署配置
@@ -78,12 +81,12 @@ npm run dev        # 打开 http://localhost:8787
 | 想做的事 | 改哪里 |
 | --- | --- |
 | 改游戏名、副标题、页脚 | `public/js/config.js` |
-| 加打赏链接 / 收款码 | `public/js/config.js` 的 `donate`；收款码图片放进 `public/img/` |
 | 换精灵图片 | 把 `编号.png` 放进 `public/sprites/`，详见 [public/sprites/README.md](public/sprites/README.md) |
 | 改精灵名字、描述、种族值 | `public/js/data/species.js` |
 | 改道具的名字、价格、效果 | `public/js/data/items.js` |
 | 改道具图标 | `public/js/ui/art.js` 里的 `itemArt`（代码画的，目前不能直接放图片替换） |
 | 改招式打中时的特效 | 形状在 `public/js/ui/battle-ui.js` 的 `BURST`，动画在 `public/css/style.css` 的 `burst`、`hit`，颜色跟着招式属性走 |
+| 改音效 | `public/js/ui/sound.js` 里的 `SOUNDS`，每个声音几行，文件开头写了每个参数是什么意思 |
 | 改道馆馆主、台词、队伍 | `public/js/data/regions.js` |
 | 加新事件 / 新文本 | `public/js/data/events/`，写法见 [docs/写事件指南.md](docs/写事件指南.md) |
 | 调整难度 | `public/js/data/events/story.js` 里的 `GYM_ACE`（道馆等级）、四天王和冠军的等级 |
@@ -112,12 +115,14 @@ npm run check
   编号在名人堂里能看到（`#123` 这样）。被删除的记录不会再出现在任何玩家的游戏里。
 - 同一个 IP 两分钟内只能派出一次。
 
-## 费用
+## 费用：用免费版就是 0 元
 
-- 游戏页面、图片这些静态文件的访问**免费且不限量**。
+- **只要不主动升级到付费版（Workers Paid），Cloudflare 不会扣钱**，用量超了也不会。
+- 游戏页面、图片、字体这些静态文件的访问**免费且不限量**，不占下面的额度。
 - 只有 `/api/*` 算 Worker 请求。每局游戏大约 1～4 次（开局拉取冠军列表、对战后上报、派出队伍），冠军列表在浏览器里缓存 15 分钟。
-- 免费额度：Worker 每天 10 万次请求；D1 每天 500 万行读取、10 万行写入。人多了以后开 Workers Paid（每月 5 美元，含每月 1000 万次请求）基本就够用。
-- 后端挂了或超额时，游戏会自动改用内置的冠军数据，不影响游玩。
+- 免费额度：Worker 每天 10 万次请求；D1 每天 500 万行读取、10 万行写入。按每局 4 次算，一天能撑大约 2.5 万局。
+- 超出额度的那天，`/api/*` 会返回错误：派出队伍和名人堂暂停，到北京时间早上 8 点（UTC 0 点）自动恢复。游戏本身照常能玩，对战里会自动换成内置的冠军数据。
+- 唯一可能花钱的是域名（见上面「国内玩家访问」），不买也能用，只是国内部分网络打不开 `workers.dev`。
 
 ## 玩法规则速览（改平衡时参考）
 

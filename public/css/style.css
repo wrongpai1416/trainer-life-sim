@@ -126,6 +126,8 @@ img { max-width: 100%; }
   pointer-events: none;
 }
 .title-screen > * { position: relative; z-index: 1; }
+.title-screen > .sound-btn { position: absolute; top: calc(12px + env(safe-area-inset-top)); right: 12px; z-index: 2; display: grid; place-items: center; width: 42px; height: 42px; font-size: 20px; color: #fff; background: rgba(255, 255, 255, 0.07); border: 2px solid rgba(255, 255, 255, 0.28); border-radius: 12px; }
+.title-screen > .sound-btn[aria-pressed='false'] { color: rgba(255, 255, 255, 0.45); }
 .title-ball { width: 128px; height: 128px; margin-top: 12px; filter: drop-shadow(0 10px 0 rgba(0, 0, 0, 0.35)); animation: drop 0.8s var(--pop) both; }
 .title-ball .art-ball { width: 100%; height: 100%; animation: wobble 3.4s 1.4s ease-in-out infinite; }
 .logo { margin: 22px 0 0; font-weight: 400; line-height: 0.98; animation: slam 0.55s 0.35s var(--pop) both; }
@@ -144,11 +146,11 @@ img { max-width: 100%; }
 .title-menu .btn.primary { min-height: 62px; font-size: 22px; }
 .title-menu .btn.cont { flex-direction: column; gap: 2px; min-height: 58px; }
 .title-menu .btn.cont small { font-size: 13px; color: var(--ink-3); }
-.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.tile-btn { display: flex; align-items: center; gap: 10px; min-height: 58px; padding: 10px 12px; text-align: left; color: #fff; background: #283059; border: 2.5px solid rgba(255, 255, 255, 0.18); border-radius: 14px; }
-.tile-btn .ico { font-size: 24px; color: var(--volt); }
+.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.tile-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 92px; padding: 12px 6px 10px; text-align: center; color: #fff; background: #283059; border: 2.5px solid rgba(255, 255, 255, 0.18); border-radius: 14px; }
+.tile-btn .ico { font-size: 26px; color: var(--volt); }
 .tile-btn b { display: block; font-size: 16px; font-weight: 400; }
-.tile-btn small { display: block; font-size: 12px; color: rgba(255, 255, 255, 0.6); }
+.tile-btn small { display: block; margin-top: 2px; font-size: 12px; line-height: 1.3; color: rgba(255, 255, 255, 0.6); text-wrap: balance; }
 .tile-btn:active { background: #323b6b; }
 .title-stats { margin-top: 26px; font-family: var(--f-story); font-size: 14px; color: rgba(255, 255, 255, 0.62); animation: rise 0.5s 1.05s both; }
 .title-stats b { font-family: var(--f-display); font-size: 18px; font-weight: 400; color: var(--volt); }
@@ -483,12 +485,6 @@ img { max-width: 100%; }
 .champ .party { padding: 10px 2px 2px; }
 .champ-rec { display: flex; gap: 14px; padding: 6px 6px 0; font-size: 13px; color: var(--ink-2); }
 .champ-rec b { font-weight: 400; color: var(--red); }
-
-/* 支持 */
-.donate-links { display: grid; gap: 12px; margin: 16px 0; }
-.qr-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 16px 0; }
-.qr-grid figure { margin: 0; padding: 10px; text-align: center; background: var(--paper); border: 2.5px solid var(--ink); border-radius: 14px; box-shadow: var(--sh-s); }
-.qr-grid figcaption { margin-top: 6px; font-size: 14px; }
 
 /* ══════════ 对战 ══════════ */
 .battle-mask { position: fixed; inset: 0; z-index: 50; display: flex; justify-content: center; background: #0e1226; opacity: 0; transition: opacity 0.2s; }
