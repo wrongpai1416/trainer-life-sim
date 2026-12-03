@@ -75,6 +75,7 @@ export function newRun(setup) {
     id: uid('r'),
     startedAt: Date.now(),
     player: setup.name || '小智',
+    gender: setup.gender || 'male',
     region: setup.region,
     talents: setup.talents.slice(),
     attrs,

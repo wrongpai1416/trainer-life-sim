@@ -264,7 +264,9 @@ export function runBattleUI(b, { hint = false, onEnd, playerName = '你' }) {
     sp.classList.add('sendin');
     setTimeout(() => sp.classList.remove('sendin'), 460);
     plate[side].classList.remove('hidden');
-    plate[side].querySelector('.nm').textContent = (m.shiny ? '闪光' : '') + m.name;
+    plate[side].querySelector('.nm').innerHTML =
+      (m.shiny ? '闪光' : '') + esc(m.name) +
+      (m.gender === 'male' || m.gender === 'female' ? `<span class="g ${m.gender}">${icon(m.gender)}</span>` : '');
     setHp(side, m.hp, m.maxHp, false);
     setStatus(side, m.status);
     pips(side);

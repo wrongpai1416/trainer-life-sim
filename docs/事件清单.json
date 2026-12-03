@@ -2132,5 +2132,181 @@
     "region": "",
     "title": "95% 的招式打空了五次",
     "file": "memes.js"
+  },
+  {
+    "id": "evo_moment",
+    "type": "beat",
+    "group": "",
+    "weight": "",
+    "repeat": false,
+    "maxt": "",
+    "region": "",
+    "title": "进化取消了",
+    "file": "evolution.js"
+  },
+  {
+    "id": "romance_first",
+    "type": "travel",
+    "group": "romance",
+    "weight": "14",
+    "repeat": false,
+    "maxt": "",
+    "region": "",
+    "title": "它好像有点不对劲",
+    "file": "romance.js"
+  },
+  {
+    "id": "romance_jealous",
+    "type": "travel",
+    "group": "romance",
+    "weight": "14",
+    "repeat": false,
+    "maxt": "",
+    "region": "",
+    "title": "它今天不太高兴",
+    "file": "romance.js"
+  },
+  {
+    "id": "romance_cave",
+    "type": "travel",
+    "group": "romance",
+    "weight": "14",
+    "repeat": false,
+    "maxt": "",
+    "region": "",
+    "title": "雨太大了，只能躲进山洞",
+    "file": "romance.js"
+  },
+  {
+    "id": "romance_life",
+    "type": "travel",
+    "group": "romance",
+    "weight": "18",
+    "repeat": false,
+    "maxt": "",
+    "region": "",
+    "title": "领奖台下，它在等你",
+    "file": "romance.js"
+  },
+  {
+    "id": "cozy_onzen",
+    "type": "travel",
+    "group": "romance",
+    "weight": "9",
+    "repeat": false,
+    "maxt": "",
+    "region": "",
+    "title": "山里有股温泉的味儿",
+    "file": "romance.js"
+  },
+  {
+    "id": "cozy_cold",
+    "type": "travel",
+    "group": "romance",
+    "weight": "9",
+    "repeat": false,
+    "maxt": "",
+    "region": "",
+    "title": "今晚冷得不讲道理",
+    "file": "romance.js"
+  },
+  {
+    "id": "cozy_wound",
+    "type": "travel",
+    "group": "romance",
+    "weight": "8",
+    "repeat": false,
+    "maxt": "",
+    "region": "",
+    "title": "它把腿藏起来了",
+    "file": "romance.js"
+  },
+  {
+    "id": "dark_missing1",
+    "type": "travel",
+    "group": "romance",
+    "weight": "12",
+    "repeat": false,
+    "maxt": "",
+    "region": "",
+    "title": "今天，精灵球空了一个",
+    "file": "romance.js"
+  },
+  {
+    "id": "dark_missing2",
+    "type": "travel",
+    "group": "romance",
+    "weight": "12",
+    "repeat": false,
+    "maxt": "",
+    "region": "",
+    "title": "又一只不见了",
+    "file": "romance.js"
+  },
+  {
+    "id": "dark_onlyus",
+    "type": "travel",
+    "group": "romance",
+    "weight": "14",
+    "repeat": false,
+    "maxt": "",
+    "region": "",
+    "title": "现在，只剩我们两个了",
+    "file": "romance.js"
+  },
+  {
+    "id": "body_eyebags",
+    "type": "travel",
+    "group": "romance",
+    "weight": "10",
+    "repeat": false,
+    "maxt": "",
+    "region": "",
+    "title": "你最近照过镜子吗",
+    "file": "romance.js"
+  },
+  {
+    "id": "body_climb",
+    "type": "travel",
+    "group": "romance",
+    "weight": "10",
+    "repeat": false,
+    "maxt": "",
+    "region": "",
+    "title": "这条路以前没这么长",
+    "file": "romance.js"
+  },
+  {
+    "id": "body_last",
+    "type": "travel",
+    "group": "romance",
+    "weight": "12",
+    "repeat": false,
+    "maxt": "",
+    "region": "",
+    "title": "它把你的联盟门票叼走了",
+    "file": "romance.js"
+  },
+  {
+    "id": "dark_count",
+    "type": "travel",
+    "group": "romance",
+    "weight": "10",
+    "repeat": false,
+    "maxt": "",
+    "region": "",
+    "title": "半夜，它在数精灵球",
+    "file": "romance.js"
+  },
+  {
+    "id": "body_shades",
+    "type": "travel",
+    "group": "romance",
+    "weight": "10",
+    "repeat": false,
+    "maxt": "",
+    "region": "",
+    "title": "它从杂货铺叼回来一副墨镜",
+    "file": "romance.js"
   }
 ]

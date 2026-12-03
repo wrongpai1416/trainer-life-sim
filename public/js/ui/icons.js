@@ -22,6 +22,8 @@ const P = {
   arrow: '<path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5"/>',
   copy: '<rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5v-2a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/>',
   user: '<circle cx="12" cy="8.5" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/>',
+  male: '<circle cx="10.5" cy="13.5" r="5"/><path d="M14.6 9.4 20 4M15.2 4H20v4.8"/>',
+  female: '<circle cx="12" cy="12.5" r="5"/><path d="M12 17.5v4.5M9.4 20.2h5.2"/>',
   list: '<path d="M9 6.5h11M9 12h11M9 17.5h11"/><circle class="f" cx="4.6" cy="6.5" r="1.4"/><circle class="f" cx="4.6" cy="12" r="1.4"/><circle class="f" cx="4.6" cy="17.5" r="1.4"/>',
   dash: '<path d="M3 8h8M2 12h9M4 16h7M14 6.5 19.5 12 14 17.5"/>',
 

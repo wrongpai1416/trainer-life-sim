@@ -9,7 +9,7 @@ import { MOVES, STATUS_NAMES, STAT_NAMES } from '../data/moves.js';
 import { METRONOME_POOL } from '../data/move-fixes.js';
 import { ITEMS } from '../data/items.js';
 import { effectiveness } from '../data/types.js';
-import { calcStats, autoMoves } from './monster.js';
+import { calcStats, autoMoves, rollGender } from './monster.js';
 import { rand, chance, ri } from './rng.js';
 
 const STAGE = (s) => (s >= 0 ? (2 + s) / 2 : 2 / (2 - s));
@@ -47,6 +47,7 @@ export function makeBM(sp, lvl, tier, extra = {}) {
     sleep: extra.status === 'slp' ? ri(1, 2) : 0,
     moves: given.length ? given : autoMoves(sp, tier),
     shiny: !!extra.shiny,
+    gender: extra.gender || extra.ref?.gender || rollGender(sp),
     bond: extra.bond || 0,
     endured: false,
     rarity: s.rarity,

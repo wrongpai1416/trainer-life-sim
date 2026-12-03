@@ -184,18 +184,28 @@ export function hasCustomSprite(sp) {
   return !missing.has(sp);
 }
 
-// 图片加载失败时换成占位图
+// 图片加载失败时先重试一次，还失败才换成占位图。
+// 为什么要重试：弱网、切后台、滚动时懒加载被中断、或者浏览器缓存了一次 404，
+// 都可能让图片「假失败」；直接标成 missing 的话，这张图本次会话里就永远是占位图了。
 if (typeof document !== 'undefined') {
   document.addEventListener(
     'error',
     (e) => {
       const t = e.target;
-      if (t && t.tagName === 'IMG' && t.dataset && t.dataset.sp && !t.dataset.ph) {
-        missing.add(t.dataset.sp);
-        t.dataset.ph = '1';
-        t.classList.add('placeholder');
-        t.src = placeholderUrl(t.dataset.sp);
+      if (!(t && t.tagName === 'IMG' && t.dataset && t.dataset.sp && !t.dataset.ph)) return;
+      const sp = t.dataset.sp;
+      if (!t.dataset.retry) {
+        t.dataset.retry = '1';
+        setTimeout(() => {
+          if (!t.isConnected) return;
+          t.src = `sprites/${sp}.png?retry=${Date.now()}`;
+        }, 700);
+        return;
       }
+      missing.add(sp);
+      t.dataset.ph = '1';
+      t.classList.add('placeholder');
+      t.src = placeholderUrl(sp);
     },
     true,
   );

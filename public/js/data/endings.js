@@ -111,6 +111,13 @@ export const ENDINGS = {
     text: '{player}八十岁那年，还是每天和{lead}去同一条河边坐着。\n邻居家的小孩问：「你最好的朋友是谁？」{player}还没开口，{lead}先举起了手。' },
   bond_life: { name: '人与宝可梦曾经结婚', grade: 3, icon: 'heart', hidden: true,
     text: '二十八岁那年，{player}在一本旧书里读到：很久以前，人和宝可梦曾经结婚，那时候这很平常。\n第二天，{player}带着{lead}去了镇公所。窗口的阿姨看了很久，最后盖了一个「宠物登记」的章，又在旁边手写了两个字：恭喜。' },
+  // ── 情感线 ──
+  romance_life: { name: '幸福生活', grade: 2, icon: 'heart',
+    text: '{player}和{lead}搬进了海边的小屋。每天醒来，枕边都多一只毛茸茸的家伙。\n邻居问婚后生活怎么样，{player}说：白天遛弯，晚上……睡觉。说完脸红了，{lead}在旁边一脸得意。\n后来每年春天，小屋门口都会多出一窝蛋。镇上的人都说：可喜可贺，可口可乐。' },
+  romance_cave: { name: '山洞里的余生', grade: 3, icon: 'mountain',
+    text: '那天下过雨，山洞里只有两个人的呼吸声。{lead}没有松口，{player}就跟着走了进去。\n后来镇上的人再也没有见过{player}。偶尔有训练家说，在很深很深的洞里，看见过一点跳动的火光，还有一对并排坐着的影子。\n{player}再也没有回过镇上。' },
+  romance_only: { name: '只剩我们两个', grade: 3, icon: 'heartbreak',
+    text: '队伍里的精灵球一只一只空掉，{player}数了很多遍，最后只剩{lead}。\n{player}没有问，{lead}也没有说。之后的旅途上只有两串脚印，一大一小，永远并排。\n路上偶尔有人问起{player}以前的伙伴，{player}想了想，说：它们大概都回家了吧。' },
 };
 
 // 冠军结局优先级（满足多个时全部解锁，第一个作为主结局展示）

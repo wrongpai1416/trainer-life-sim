@@ -186,6 +186,8 @@ for (const r of speciesRows) {
     habitat: hab,
     gameHabitat: HABITAT_GAME[hab] || [],
     captureRate: Number(r.capture_rate) || 0,
+    // -1 无性别；0 只有雄性；8 只有雌性；其余为雌性占 1/8~7/8
+    genderRate: r.gender_rate === '' ? -1 : Number(r.gender_rate),
     evo,
     // 游戏里直接用的稀有度：5 传说/幻兽，4 准神，3 稀有，1~2 普通
     rarity: r.is_legendary === '1' || r.is_mythical === '1' ? 5 : bst >= 580 ? 4 : Number(r.capture_rate) <= 45 ? 3 : Number(r.capture_rate) <= 120 ? 2 : 1,

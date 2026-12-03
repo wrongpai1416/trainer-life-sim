@@ -289,18 +289,34 @@ export function autoMoves(id, tier) {
   return picks.slice(0, 4);
 }
 
+/** 按全国图鉴的性别比例决定一只宝可梦的性别：-1 无性别、0 只有雄性、8 只有雌性，其余按比例 */
+export function rollGender(sp) {
+  const rate = SPECIES[sp]?.genderRate;
+  if (rate === undefined || rate < 0) return 'none';
+  if (rate === 0) return 'male';
+  if (rate >= 8) return 'female';
+  return Math.random() < rate / 8 ? 'female' : 'male';
+}
+
 /** 创建一只精灵（队伍里保存的数据） */
 export function makeMon(sp, opts = {}) {
   return {
     uid: uid('m'),
     sp,
     shiny: !!opts.shiny,
+    gender: opts.gender || rollGender(sp),
     bond: opts.bond ?? 20,
     origin: opts.origin || 'wild',
     met: opts.met || '',
     metCh: opts.metCh ?? 0,
     egg: opts.egg || 0,
   };
+}
+
+/** 名字后面的性别符号（没有性别的宝可梦不加） */
+export function genderMark(mon) {
+  if (!mon || mon.gender === 'none' || !mon.gender) return '';
+  return mon.gender === 'female' ? '♀' : '♂';
 }
 
 export function monName(mon) {

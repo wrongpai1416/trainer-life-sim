@@ -58,6 +58,7 @@ register('setup', (root) => {
   const st = {
     step: 1,
     name: meta.lastName || NAMES[Math.floor(Math.random() * NAMES.length)],
+    gender: 'male',
     region: REGION_LIST[0].id,
     talents: null,
     picked: [],
@@ -86,24 +87,43 @@ register('setup', (root) => {
     else step3();
   }
 
-  // ── 第一步：名字和地区 ──
+  // ── 第一步：名字、性别和地区 ──
+  // 地区地图存在 public/maps/<地区>.png（帕底亚是 jpg）
+  const MAP_EXT = { paldea: 'jpg' };
+  const mapSrc = (id) => `maps/${id}.${MAP_EXT[id] || 'png'}`;
+
   function step1() {
+    const r = REGION_LIST.find((x) => x.id === st.region) || REGION_LIST[0];
+    const idx = REGION_LIST.indexOf(r);
+    const shift = (d) => {
+      st.region = REGION_LIST[(idx + d + REGION_LIST.length) % REGION_LIST.length].id;
+      sfx('tap');
+      render();
+    };
     shell(
       '新的人生',
       `<label class="field" for="nm">训练家的名字<small>最多 8 个字</small></label>
       <div class="name-row"><input class="input" id="nm" maxlength="8" value="${esc(st.name)}" autocomplete="off"><button class="icon-btn" data-dice aria-label="换一个名字">${icon('refresh')}</button></div>
-      <p class="field">出生在哪个地区</p>
-      <div class="posters">${REGION_LIST.map(
-        (r) => `<button class="poster ${st.region === r.id ? 'on' : ''}" data-r="${r.id}" data-sfx="none" style="--rc:${r.color}" aria-pressed="${st.region === r.id}">
-          ${regionArt(r.id)}
-          <div class="poster-body">
-            <div class="poster-name">${esc(r.name)}</div><span class="poster-home">${esc(r.home)}</span>
-            <p class="poster-desc story">${esc(r.desc)}</p>
-            <div class="poster-mons">${r.starters.map((sp) => `<span>${spriteImg(sp)}</span>`).join('')}</div>
-          </div>
-          ${stamp('', '就这里', 'big s-pick pick-stamp')}
-        </button>`,
-      ).join('')}</div>`,
+      <p class="field">性别<small>有些剧情会看这个</small></p>
+      <div class="gender-row">
+        <button class="gender-pick ${st.gender === 'male' ? 'on' : ''}" data-g="male" aria-pressed="${st.gender === 'male'}">${icon('male')}<span>男</span></button>
+        <button class="gender-pick ${st.gender === 'female' ? 'on' : ''}" data-g="female" aria-pressed="${st.gender === 'female'}">${icon('female')}<span>女</span></button>
+      </div>
+      <p class="field">出生在哪个地区<small>左右切换</small></p>
+      <div class="map-carousel">
+        <button class="icon-btn map-nav" data-prev aria-label="上一个地区">${icon('back')}</button>
+        <div class="map-stage" style="--rc:${r.color}">
+          <img class="map-img" src="${mapSrc(r.id)}" alt="${esc(r.name)}的地图">
+          <span class="map-badge">${esc(r.name)}</span>
+        </div>
+        <button class="icon-btn map-nav" data-next aria-label="下一个地区">${icon('arrow')}</button>
+      </div>
+      <div class="region-info story" style="--rc:${r.color}">
+        <div class="region-title"><b>${esc(r.name)}</b><span class="poster-home">${esc(r.home)}</span></div>
+        <p class="poster-desc">${esc(r.desc)}</p>
+        <div class="poster-mons">${r.starters.map((sp) => `<span>${spriteImg(sp)}</span>`).join('')}</div>
+        <div class="map-dots">${REGION_LIST.map((x) => `<i class="${x.id === r.id ? 'on' : ''}"></i>`).join('')}</div>
+      </div>`,
       `<button class="btn primary slant" data-next><span class="un">下一步：抽天赋${icon('arrow')}</span></button>`,
     );
     const nm = root.querySelector('#nm');
@@ -112,17 +132,16 @@ register('setup', (root) => {
       st.name = NAMES[Math.floor(Math.random() * NAMES.length)];
       nm.value = st.name;
     };
-    root.querySelectorAll('[data-r]').forEach((b) =>
+    root.querySelectorAll('[data-g]').forEach((b) =>
       (b.onclick = () => {
-        sfx(st.region === b.dataset.r ? 'tap' : 'stamp');
-        st.region = b.dataset.r;
-        root.querySelectorAll('[data-r]').forEach((x) => {
-          x.classList.toggle('on', x === b);
-          x.setAttribute('aria-pressed', String(x === b));
-        });
+        st.gender = b.dataset.g;
+        sfx('stamp');
+        render();
       }),
     );
-    root.querySelector('[data-next]').onclick = () => {
+    root.querySelector('[data-prev]').onclick = () => shift(-1);
+    root.querySelector('.map-carousel [data-next]').onclick = () => shift(1);
+    root.querySelector('.foot-cta [data-next]').onclick = () => {
       st.name = (nm.value || '').trim().slice(0, 8) || NAMES[0];
       st.step = 2;
       render();
@@ -249,7 +268,7 @@ register('setup', (root) => {
       btn.disabled = true;
       btn.querySelector('.un').textContent = '正在投胎……';
       const npcPool = await buildNpcPool();
-      const run = newRun({ name: st.name, region: st.region, talents: st.picked, attrs: st.attrs, legacy: st.legacy, npcPool, pastSelves: meta.pastSelves || [] });
+      const run = newRun({ name: st.name, gender: st.gender, region: st.region, talents: st.picked, attrs: st.attrs, legacy: st.legacy, npcPool, pastSelves: meta.pastSelves || [] });
       app.run = run;
       saveRun(run);
       go('journey', { fresh: true });

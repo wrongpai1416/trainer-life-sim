@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const DIR = 'public/js/data/events';
-const FILES = ['story.js', 'wild.js', 'travel.js', 'party.js', 'paths.js', 'regional.js', 'memes.js'];
+const FILES = ['story.js', 'wild.js', 'travel.js', 'party.js', 'paths.js', 'regional.js', 'memes.js', 'evolution.js', 'romance.js'];
 
 function grab(block, key) {
   const m = block.match(new RegExp(`\\b${key}:\\s*(['"\`])((?:\\\\.|(?!\\1)[\\s\\S])*?)\\1`));
@@ -103,7 +103,7 @@ const md = `# 事件清单（自动生成，共 ${all.length} 个）
 |---|---|---|
 ${FILES.map((f) => {
   const n = all.filter((e) => e.file === f).length;
-  return `| \`${f}\` | ${n} | ${f === 'story.js' ? '主线剧情' : f === 'travel.js' ? '路上随机事件' : f === 'wild.js' ? '野外/收服' : f === 'party.js' ? '队伍/伙伴' : f === 'paths.js' ? '支线与结局' : f === 'regional.js' ? '地区专属' : '玩梗'} |`;
+  return `| \`${f}\` | ${n} | ${f === 'story.js' ? '主线剧情' : f === 'travel.js' ? '路上随机事件' : f === 'wild.js' ? '野外/收服' : f === 'party.js' ? '队伍/伙伴' : f === 'paths.js' ? '支线与结局' : f === 'regional.js' ? '地区专属' : f === 'evolution.js' ? '进化' : f === 'romance.js' ? '情感线' : '玩梗'} |`;
 }).join('\n')}
 
 - 旅行随机事件（type: travel）：**${travel.length}** 个

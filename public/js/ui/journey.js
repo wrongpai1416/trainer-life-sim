@@ -258,6 +258,12 @@ function menuSheet(run) {
 }
 
 // ───────────── 队伍 ─────────────
+// 名字旁边的性别图标（无性别的宝可梦不显示）
+const genderTag = (mon) =>
+  mon && mon.gender && mon.gender !== 'none'
+    ? `<span class="g ${mon.gender}" title="${mon.gender === 'female' ? '雌性' : '雄性'}">${icon(mon.gender === 'female' ? 'female' : 'male')}</span>`
+    : '';
+
 export function partySheet(run, onChange) {
   let swapFrom = null;
   const m = sheet('队伍');
@@ -275,7 +281,7 @@ export function partySheet(run, onChange) {
     return `<div class="mon-card ${swapFrom !== null ? 'pick' : ''}">
       <div class="mon-img" style="--bg:${monBg(mon.sp)}">${spriteImg(mon.sp, { shiny: mon.shiny })}</div>
       <div>
-        <div class="mon-head"><b>${mon.shiny ? '闪光' : ''}${esc(s.name)}</b><span class="no">No.${mon.sp}</span>${i === 0 ? '<em class="tagm lead">首发</em>' : ''}${mon.uid === run.starterUid ? '<em class="tagm">初始伙伴</em>' : ''}${mon.origin === 'legacy' ? '<em class="tagm legacy">前世</em>' : ''}${mon.noEvo && canEvo ? '<em class="tagm">不进化</em>' : ''}</div>
+        <div class="mon-head"><b>${mon.shiny ? '闪光' : ''}${esc(s.name)}</b>${genderTag(mon)}<span class="no">No.${mon.sp}</span>${i === 0 ? '<em class="tagm lead">首发</em>' : ''}${mon.uid === run.starterUid ? '<em class="tagm">初始伙伴</em>' : ''}${mon.origin === 'legacy' ? '<em class="tagm legacy">前世</em>' : ''}${mon.noEvo && canEvo ? '<em class="tagm">不进化</em>' : ''}</div>
         <div class="mon-types">${typeBadges(mon.sp)}${bondHearts(mon.bond || 0)}</div>
         <div class="moves-row">${moves.map((mid) => `<span class="mv" style="--tc:${TYPES[MOVES[mid].type].color}" title="${esc(moveDesc(MOVES[mid]))}"><span class="dot">${typeGlyph(MOVES[mid].type)}</span>${esc(MOVES[mid].name)}</span>`).join('')}</div>
         <p class="mon-desc story">${esc(s.desc)}</p>
@@ -298,7 +304,7 @@ export function partySheet(run, onChange) {
         box.length
           ? `<div class="box-grid">${box
               .map(
-                (mon, j) => `<div class="box-cell ${swapFrom === j ? 'on' : ''}">${spriteImg(mon.sp, { shiny: mon.shiny, egg: mon.isEgg })}<span>${esc(mon.isEgg ? '蛋' : SPECIES[mon.sp].name)}</span>${inBattle ? '' : `<button class="btn small" data-pick="${j}">${run.party.length < PARTY_MAX ? '加入队伍' : '换进队伍'}</button>`}</div>`,
+                (mon, j) => `<div class="box-cell ${swapFrom === j ? 'on' : ''}">${spriteImg(mon.sp, { shiny: mon.shiny, egg: mon.isEgg })}<span>${esc(mon.isEgg ? '蛋' : SPECIES[mon.sp].name)}${mon.isEgg ? '' : genderTag(mon)}</span>${inBattle ? '' : `<button class="btn small" data-pick="${j}">${run.party.length < PARTY_MAX ? '加入队伍' : '换进队伍'}</button>`}</div>`,
               )
               .join('')}</div>`
           : '<p class="empty-note">还没有寄放的宝可梦。队伍满 6 只以后，新收服的宝可梦会自动送到这里。</p>'

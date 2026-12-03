@@ -7,8 +7,9 @@ import { PATH_EVENTS } from './paths.js';
 import { REGIONAL_EVENTS } from './regional.js';
 import { MEME_EVENTS } from './memes.js';
 import { EVOLUTION_EVENTS } from './evolution.js';
+import { ROMANCE_EVENTS } from './romance.js';
 
-const ALL = [...STORY_EVENTS, ...WILD_EVENTS, ...TRAVEL, ...PARTY_EVENTS, ...PATH_EVENTS, ...REGIONAL_EVENTS, ...MEME_EVENTS, ...EVOLUTION_EVENTS];
+const ALL = [...STORY_EVENTS, ...WILD_EVENTS, ...TRAVEL, ...PARTY_EVENTS, ...PATH_EVENTS, ...REGIONAL_EVENTS, ...MEME_EVENTS, ...EVOLUTION_EVENTS, ...ROMANCE_EVENTS];
 
 export const EVENT_MAP = {};
 for (const ev of ALL) {

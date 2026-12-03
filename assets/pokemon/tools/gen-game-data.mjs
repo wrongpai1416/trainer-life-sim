@@ -34,6 +34,7 @@ const speciesLines = species.map((s) => {
     `habitats: ${JSON.stringify(s.gameHabitat || [])}`,
     `regions: ${regions}`,
     `rarity: ${s.rarity}`,
+    `genderRate: ${s.genderRate ?? -1}`,
   ];
   if (s.legendary || s.mythical) bits.push('legendary: true');
   bits.push(`desc: ${q(s.genus || '')}`);
