@@ -12,5 +12,5 @@ export const CONFIG = {
   apiBase: '',
 
   // 页脚声明
-  footer: '为爱发电的免费小游戏，精灵、地区与角色均为原创。',
+  footer: '非官方同人作品，宝可梦相关名称与形象版权归任天堂、Game Freak 与 The Pokémon Company 所有。',
 };

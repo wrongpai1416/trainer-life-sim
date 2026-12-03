@@ -1,9 +1,9 @@
-// 插画：灵球、属性符号、徽章、地区风景、对战场景、道具图——全部用 SVG 画
+// 插画：精灵球、属性符号、徽章、地区风景、对战场景、道具图——全部用 SVG 画
 import { TYPES } from '../data/types.js';
 
 const INK = '#1D2342';
 
-// ───────────── 灵球 ─────────────
+// ───────────── 精灵球 ─────────────
 const BALL_TOP = { ball: '#EF3E2E', greatball: '#2F7FE0', ultraball: '#1D2342', masterball: '#7B45D6', empty: '#C9CFDD' };
 export function ballArt(kind = 'ball', cls = '') {
   const top = BALL_TOP[kind] || BALL_TOP.ball;
@@ -79,7 +79,7 @@ export const SVG_DEFS = `<svg width="0" height="0" style="position:absolute" ari
 // ───────────── 地区风景（海报用） ─────────────
 export function regionArt(id) {
   const A = {
-    qinglan: `
+    kanto: `
       <rect width="320" height="120" fill="#CDEFE0"/>
       <circle cx="250" cy="34" r="18" fill="#FFE98A"/>
       <path d="M0 78c40-22 80-26 120-12s76 10 110-6 64-16 90-4v64H0z" fill="#9AD8B4"/>
@@ -87,7 +87,7 @@ export function regionArt(id) {
       <path d="M0 96c50-18 110-20 170-6s110 10 150-4v34H0z" fill="#2FA36B" stroke="${INK}" stroke-width="2"/>
       <g transform="translate(78 44)"><path d="M0 46 4 6h6l4 40z" fill="#fff" stroke="${INK}" stroke-width="2"/><g transform="translate(7 8)" stroke="${INK}" stroke-width="2" fill="#FFD21F"><path d="M0 0l-2-24 6 1z"/><path d="M0 0l24-2-1 6z"/><path d="M0 0l2 24-6-1z"/><path d="M0 0l-24 2 1-6z"/></g><circle cx="7" cy="8" r="3" fill="${INK}"/></g>
       <path d="M150 120c10-14 26-22 44-24" fill="none" stroke="#F5F0D8" stroke-width="7" stroke-linecap="round"/>`,
-    jinsui: `
+    johto: `
       <rect width="320" height="120" fill="#FFE3A3"/>
       <circle cx="96" cy="56" r="30" fill="#FFB347"/>
       <g fill="#E0A20E"><path d="M0 84h320v36H0z"/></g>
@@ -98,7 +98,7 @@ export function regionArt(id) {
         <path d="M20 20v-8h12v8z" fill="#D2483A"/><path d="M12 13h28l-6-7H18z" fill="#3B2E2A"/><path d="M26 6V0" stroke-width="2.5"/>
       </g>
       <g fill="none" stroke="${INK}" stroke-width="1.6" stroke-linecap="round"><path d="M40 24l5 3 5-3"/><path d="M58 16l4 2.5 4-2.5"/></g>`,
-    shanhu: `
+    hoenn: `
       <rect width="320" height="120" fill="#BDEEFF"/>
       <circle cx="60" cy="28" r="16" fill="#FFE98A"/>
       <path d="M170 70 206 22h18l38 48z" fill="#8C4A3A" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>
@@ -108,7 +108,7 @@ export function regionArt(id) {
       <g fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".8"><path d="M10 86c10-5 20-5 30 0M70 96c10-5 20-5 30 0M150 88c10-5 20-5 30 0M240 100c10-5 20-5 30 0"/></g>
       <path d="M0 108c40-10 80-10 120 0v12H0z" fill="#FFE2A8" stroke="${INK}" stroke-width="2"/>
       <g transform="translate(40 40)" stroke="${INK}" stroke-width="2" stroke-linejoin="round"><path d="M14 70c-2-22 0-40 6-56" fill="none" stroke="#7A4A2A" stroke-width="5"/><path d="M20 14C10 6 0 8-6 16c10-2 18 0 26-2zM20 14c4-10 14-14 24-10-8 2-16 6-24 10zM20 14c10-2 20 4 22 14-6-6-14-10-22-14zM20 14C14 22 6 26-2 26c6-6 14-10 22-12z" fill="#3BB273"/></g>`,
-    shuangyuan: `
+    alola: `
       <rect width="320" height="120" fill="#24407E"/>
       <path d="M-10 40C40 10 90 50 140 24s90 10 140-8 60 10 60 10" fill="none" stroke="#5CF2C1" stroke-width="10" opacity=".45" stroke-linecap="round"/>
       <path d="M-10 54C50 28 100 60 160 36s100 4 170-10" fill="none" stroke="#7FD4FF" stroke-width="6" opacity=".4" stroke-linecap="round"/>
@@ -119,7 +119,7 @@ export function regionArt(id) {
       <g fill="#2E6B5A" stroke="${INK}" stroke-width="1.8" stroke-linejoin="round"><path d="M20 112l12-26 12 26z"/><path d="M40 114l9-20 9 20z"/><path d="M286 114l10-22 10 22z"/></g>
       <path d="M0 112h320v8H0z" fill="#fff"/>`,
   };
-  return `<svg class="art-region" viewBox="0 0 320 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${A[id] || A.qinglan}</svg>`;
+  return `<svg class="art-region" viewBox="0 0 320 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${(A[id] || A.kanto)}</svg>`;
 }
 
 // ───────────── 对战场景 ─────────────

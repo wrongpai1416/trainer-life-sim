@@ -268,7 +268,7 @@ export const PATH_EVENTS = [
       return {
         icon: 'chartup',
         title: '有人找你谈生意',
-        text: `一个西装革履的人找上门来：「我听说你很有钱。我们公司正在开发新型灵球，你愿意投资吗？」\n你的存款：${ctx.run.money} 金币。`,
+        text: `一个西装革履的人找上门来：「我听说你很有钱。我们公司正在开发新型精灵球，你愿意投资吗？」\n你的存款：${ctx.run.money} 金币。`,
         choices: [
           { key: 'all', label: '全部投进去！' },
           { key: 'no', label: '天上不会掉馅饼' },
@@ -283,7 +283,7 @@ export const PATH_EVENTS = [
           return {
             icon: 'coin',
             title: '投资大成功！',
-            text: `新型灵球卖爆了。你的存款变成了 ${ctx.run.money} 金币！西装男毕恭毕敬地说：「董事长，公司需要您。」`,
+            text: `新型精灵球卖爆了。你的存款变成了 ${ctx.run.money} 金币！西装男毕恭毕敬地说：「董事长，公司需要您。」`,
             choices: [
               { key: 'ceo', label: '去当董事长（结束旅程）', tag: '结局' },
               { key: 'keep', label: '拿着钱继续旅行' },
@@ -363,13 +363,13 @@ export const PATH_EVENTS = [
       },
       fight(ctx) {
         ctx.battle(
-          { kind: 'legend', tier: 8, canRun: false, canCatch: true, countLoss: false, foe: { name: SPECIES['123'].name, team: [{ sp: '123', lvl: ctx.lvl + 2 }], ai: 'basic' } },
+          { kind: 'legend', tier: 8, canRun: false, canCatch: true, countLoss: false, foe: { name: SPECIES['385'].name, team: [{ sp: '385', lvl: ctx.lvl + 2 }], ai: 'basic' } },
           { win: 'gone', lose: 'gone', caught: 'caught' },
         );
-        return { icon: 'star', title: `${SPECIES['123'].name}眨了眨眼`, text: '「嘻嘻，那你得先抓到我才行！」' };
+        return { icon: 'star', title: `${SPECIES['385'].name}眨了眨眼`, text: '「嘻嘻，那你得先抓到我才行！」' };
       },
       caught(ctx) {
-        return { icon: 'star', title: `收服了${SPECIES['123'].name}！`, text: `星之精灵在灵球里打了个哈欠，看起来一点也不介意。${ctx.caught && ctx.caught.text ? '\n' + ctx.caught.text : ''}` };
+        return { icon: 'star', title: `收服了${SPECIES['385'].name}！`, text: `星之精灵在精灵球里打了个哈欠，看起来一点也不介意。${ctx.caught && ctx.caught.text ? '\n' + ctx.caught.text : ''}` };
       },
       gone: () => ({ icon: 'comet', title: '星之精灵回到了天上', text: '「玩得很开心！下一个千年见！」它化作一道光，消失在星空里。' }),
       sleep(ctx) {

@@ -12,7 +12,7 @@
 //   flag      给剧情事件判断用的标记
 
 export const TALENTS = [
-  { id: 'rich', name: '富二代', grade: 1, desc: '初始金币×5，还带了3个高级灵球。', money: 5, items: { greatball: 3 } },
+  { id: 'rich', name: '富二代', grade: 1, desc: '初始金币×5，还带了3个超级球。', money: 5, items: { greatball: 3 } },
   { id: 'poor', name: '穷小子', grade: 0, desc: '初始金币减半，但捡东西的眼神特别好。', money: 0.5, flag: 'finder' },
   { id: 'chosen', name: '天选之人', grade: 3, desc: '运气+3，传说精灵更容易注意到你。', attrs: { luck: 3 }, legend: 2.5 },
   { id: 'dragonblood', name: '龙之血脉', grade: 2, desc: '龙系精灵遭遇率大幅提升。', typeBoost: { dragon: 8 } },

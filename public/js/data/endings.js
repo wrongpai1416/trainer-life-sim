@@ -51,7 +51,7 @@ export const ENDINGS = {
   home: { name: '回家', grade: 0, icon: 'home',
     text: '{player}回到了{home}。妈妈做了一大桌菜，{lead}趴在窗台上晒太阳。旅途很好，家也很好。' },
   rich: { name: '商业大亨', grade: 1, icon: 'coin',
-    text: '{player}把旅途中赚到的钱投进了精灵用品生意。现在，{region}一半的灵球上都印着{player}公司的标志。' },
+    text: '{player}把旅途中赚到的钱投进了精灵用品生意。现在，{region}一半的精灵球上都印着{player}公司的标志。' },
   wish: { name: '愿望成真', grade: 3, icon: 'comet',
     text: '流星划过的夜晚，{player}向星之精灵许下了一个愿望。至于那个愿望是什么——{player}从来没有告诉过任何人。' },
   traveler: { name: '远方', grade: 1, icon: 'boat',

@@ -296,7 +296,7 @@ export const STORY_EVENTS = [
       return {
         kind: 'choice',
         icon: 'ball',
-        title: '{prof}的桌上放着三颗灵球',
+        title: '{prof}的桌上放着三颗精灵球',
         text: `${ctx.flag('labkid') ? '「哟，是当年那个扫地的小鬼啊！」' : ''}{prof}推了推眼镜：「欢迎！这三只精灵里，你可以选一只作为你的第一个伙伴。」\n${st.map((id) => `【${SPECIES[id].name}】${SPECIES[id].desc}`).join('\n')}`,
         choices: labels.map((l, i) => ({ key: `s${i}`, label: `选择${l}` })),
       };
@@ -314,7 +314,7 @@ export const STORY_EVENTS = [
         icon: 'bolt',
         tag: '劲敌',
         title: '劲敌{rival}登场',
-        text: `${ctx.talent('childhood') ? '从小一起长大的' : '邻居家的'}{rival}冲进研究所，一把抓起了另一颗灵球——是${ctx.nm(sp)}！\n「${rivalLine(ctx, 'r1', 'intro')}」`,
+        text: `${ctx.talent('childhood') ? '从小一起长大的' : '邻居家的'}{rival}冲进研究所，一把抓起了另一颗精灵球——是${ctx.nm(sp)}！\n「${rivalLine(ctx, 'r1', 'intro')}」`,
       };
     },
     on: {
@@ -596,7 +596,7 @@ export const STORY_EVENTS = [
           text: `${ctx.R.villain.boss}倒下的瞬间，祭坛裂开了。一道光冲上天空——是传说中的${L.title}，${ctx.nm(sp)}！\n它低头看着你，眼神里没有愤怒，只有好奇。${back}`,
           choices: [
             { key: 'l_fight', label: '和它对战，试着收服', tag: '战斗' },
-            ctx.has('masterball') ? { key: 'l_master', label: '扔出大师灵球' } : null,
+            ctx.has('masterball') ? { key: 'l_master', label: '扔出大师球' } : null,
             { key: 'l_watch', label: '目送它离开' },
             canFollow ? { key: 'l_follow', label: '跟随它离开（结束旅程）', tag: '结局' } : null,
           ],
@@ -619,11 +619,11 @@ export const STORY_EVENTS = [
         ctx.take('masterball');
         const r = ctx.addMon(ctx.data.legend, { origin: 'legend', bond: 30 });
         ctx.set('legendCaught');
-        return { kind: 'legend', icon: 'ball', title: `收服了${SPECIES[ctx.data.legend].name}！`, text: `大师灵球划出一道紫色的弧线。没有挣扎，没有摇晃——传说，就这样成为了你的伙伴。${r.text ? '\n' + r.text : ''}` };
+        return { kind: 'legend', icon: 'ball', title: `收服了${SPECIES[ctx.data.legend].name}！`, text: `大师球划出一道紫色的弧线。没有挣扎，没有摇晃——传说，就这样成为了你的伙伴。${r.text ? '\n' + r.text : ''}` };
       },
       l_caught(ctx) {
         ctx.set('legendCaught');
-        return { kind: 'legend', icon: 'star', title: `收服了${SPECIES[ctx.data.legend].name}！`, text: `灵球剧烈地晃动着……一下、两下、三下。\n「咔哒。」\n你跪坐在地上，半天说不出话来。${ctx.caught && ctx.caught.text ? '\n' + ctx.caught.text : ''}` };
+        return { kind: 'legend', icon: 'star', title: `收服了${SPECIES[ctx.data.legend].name}！`, text: `精灵球剧烈地晃动着……一下、两下、三下。\n「咔哒。」\n你跪坐在地上，半天说不出话来。${ctx.caught && ctx.caught.text ? '\n' + ctx.caught.text : ''}` };
       },
       l_win(ctx) {
         ctx.set('legendGone');
@@ -670,7 +670,7 @@ export const STORY_EVENTS = [
         shiny: !!m.shiny,
       }));
       ctx.data.team = team;
-      const regionName = { qinglan: '青岚', jinsui: '金穗', shanhu: '珊瑚', shuangyuan: '霜原' }[c.region] || '某个';
+      const regionName = { kanto: '关东', johto: '城都', hoenn: '丰缘', sinnoh: '神奥', unova: '合众', kalos: '卡洛斯', alola: '阿罗拉', galar: '伽勒尔', paldea: '帕底亚' }[c.region] || '某个';
       return {
         kind: 'npc',
         icon: past ? 'infinity' : 'portal',
@@ -876,7 +876,7 @@ function pickStarter(ctx, i) {
     kind: 'starter',
     icon: 'sparkle',
     title: `你选择了${s.name}！`,
-    text: `${ctx.nm(sp)}从灵球里蹦了出来，${ctx.pick(['歪着头打量你', '一头撞进了你怀里', '围着你转了好几圈', '有点害羞地躲到了桌子后面'])}。\n{prof}：「很好的选择！它是${s.types.map(T).join('/')}属性的，好好相处吧。」\n你还得到了精灵图鉴和 5 个灵球。`,
+    text: `${ctx.nm(sp)}从精灵球里蹦了出来，${ctx.pick(['歪着头打量你', '一头撞进了你怀里', '围着你转了好几圈', '有点害羞地躲到了桌子后面'])}。\n{prof}：「很好的选择！它是${s.types.map(T).join('/')}属性的，好好相处吧。」\n你还得到了精灵图鉴和 5 个精灵球。`,
   });
   // 传承
   for (const lsp of ctx.run.legacy) {

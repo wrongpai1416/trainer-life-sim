@@ -91,7 +91,7 @@ export const PARTY_EVENTS = [
         ctx.attrUp('luck');
         ctx.set('kindHeart');
         ctx.vars.m = ctx.nm(m.sp);
-        return { icon: 'heart', title: '{m}留在了小女孩身边', text: `你把{m}的灵球放在了小女孩的手心里。{m}跳上病床，蜷在她身边。\n走出医院的时候，小女孩的妈妈追出来，塞给你${ctx.give('ultraball', 2)}。你没有回头，怕自己会哭。` };
+        return { icon: 'heart', title: '{m}留在了小女孩身边', text: `你把{m}的精灵球放在了小女孩的手心里。{m}跳上病床，蜷在她身边。\n走出医院的时候，小女孩的妈妈追出来，塞给你${ctx.give('ultraball', 2)}。你没有回头，怕自己会哭。` };
       },
       visit(ctx) {
         const m = byUid(ctx, ctx.data.uid);
@@ -174,14 +174,14 @@ export const PARTY_EVENTS = [
       both(ctx) {
         const r = ctx.addMon(ctx.data.mate, { bond: 40 });
         ctx.vars.m = ctx.nm(ctx.data.mate);
-        return { icon: 'heart', title: '队伍里多了一对小情侣', text: `野生的{m}开心地钻进了灵球。从此你的队伍里有了两只{m}，走路都是挨着的。${r.text ? '\n' + r.text : ''}` };
+        return { icon: 'heart', title: '队伍里多了一对小情侣', text: `野生的{m}开心地钻进了精灵球。从此你的队伍里有了两只{m}，走路都是挨着的。${r.text ? '\n' + r.text : ''}` };
       },
       stay(ctx) {
         const m = byUid(ctx, ctx.data.uid);
         ctx.removeMon(m, '找到了另一半');
         ctx.attrUp('charm');
         ctx.vars.m = ctx.nm(m.sp);
-        return { icon: 'flower', title: '{m}找到了属于它的地方', text: '你把{m}的灵球打开，放在了那片草地上。两只{m}并排站着，目送你离开。' };
+        return { icon: 'flower', title: '{m}找到了属于它的地方', text: '你把{m}的精灵球打开，放在了那片草地上。两只{m}并排站着，目送你离开。' };
       },
       away(ctx) {
         const m = byUid(ctx, ctx.data.uid);
@@ -205,7 +205,7 @@ export const PARTY_EVENTS = [
       ctx.run.gone.pop();
       ctx.set('runaway', m);
       ctx.vars.m = ctx.nm(m.sp);
-      return { icon: 'wind', title: '{m}离家出走了', text: '早上醒来，{m}的灵球空空的。地上留着一串小小的脚印，通向你们来时的路。\n你是不是太久没有好好陪它了？' };
+      return { icon: 'wind', title: '{m}离家出走了', text: '早上醒来，{m}的精灵球空空的。地上留着一串小小的脚印，通向你们来时的路。\n你是不是太久没有好好陪它了？' };
     },
   },
   {
@@ -367,7 +367,7 @@ export const PARTY_EVENTS = [
       return {
         icon: 'cap',
         title: '小孩想用{b}换{a}',
-        text: '一个小男孩眼巴巴地看着你的{a}：「我好喜欢{a}！我用我的{b}跟你换好不好？」\n他身后的大人拼命摇头，但小男孩已经把灵球递过来了。',
+        text: '一个小男孩眼巴巴地看着你的{a}：「我好喜欢{a}！我用我的{b}跟你换好不好？」\n他身后的大人拼命摇头，但小男孩已经把精灵球递过来了。',
         choices: [
           { key: 'yes', label: '换吧' },
           { key: 'gift', label: '换什么换，{a}直接送你', note: '' },

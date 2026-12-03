@@ -286,7 +286,7 @@ export class Battle {
     }
 
     ev.push({ t: 'msg', text: `${me.name}使用了${mv.name}！` });
-    ev.push({ t: 'anim', side: s, kind: 'attack', type: mv.type });
+    ev.push({ t: 'anim', side: s, kind: 'attack', type: mv.type, key: mid });
 
     const targetSelf = mv.cat === 'status' && (mv.who === 'self' || mv.heal);
     if (!targetSelf && mv.acc > 0 && rand() * 100 >= mv.acc) {

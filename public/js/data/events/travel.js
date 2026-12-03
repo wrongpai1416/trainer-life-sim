@@ -217,7 +217,7 @@ export const TRAVEL = [
       return {
         icon: 'ticket',
         title: '街边的抽奖摊',
-        text: '「来来来！抽一次 500 金币！一等奖是传说中的大师灵球！」',
+        text: '「来来来！抽一次 500 金币！一等奖是传说中的大师球！」',
         choices: [
           { key: 'draw', label: '抽一次（500金币）', disabled: ctx.run.money < 500 },
           { key: 'no', label: '肯定有猫腻，不抽' },
@@ -736,7 +736,7 @@ export const TRAVEL = [
       },
       no(ctx) {
         ctx.attrUp('wisdom');
-        return { title: '你忍住了', text: '后来你在图鉴上查到了那种蘑菇：「吃了会看见小人跳舞」。还好没吃。' };
+        return { title: '你忍住了', text: '后来村口卖草药的老婆婆听你描述完，摇了摇头：「那种我见过，吃了会看见小人跳舞的。」\n还好没吃。' };
       },
     },
   },
@@ -961,13 +961,13 @@ export const TRAVEL = [
     weight: (ctx) => (ctx.tflag('airhead') ? 9 : 0.5),
     run(ctx) {
       const [title, text] = ctx.pick([
-        ['对着石头扔了灵球', '你看到一块长得很像精灵的石头，激动地扔出了灵球。石头没有反应。你又扔了一个。'],
+        ['对着石头扔了精灵球', '你看到一块长得很像精灵的石头，激动地扔出了精灵球。石头没有反应。你又扔了一个。'],
         ['走反了方向', `你走了一整天，发现自己回到了昨天出发的地方。{lead}看着你，欲言又止。`],
         ['把伤药当饮料喝了', '你口渴，拿起一瓶东西就喝了。……原来是伤药。你感觉自己的伤口愈合了（虽然本来就没有伤口）。'],
         ['和稻草人聊了半天', '你向一个人问路，聊了半天才发现那是个稻草人。稻草人好像对你眨了眨眼。'],
         ['把地图拿反了', '你一直觉得这张地图画错了，直到一个小孩帮你把它转了过来。'],
       ]);
-      if (title.includes('灵球')) ctx.take('ball', 2);
+      if (title.includes('精灵球')) ctx.take('ball', 2);
       if (title.includes('伤药')) ctx.take('potion');
       return { icon: 'swirl', title, text };
     },
@@ -1104,7 +1104,7 @@ export const TRAVEL = [
       return {
         icon: 'heart',
         title: `和${SPECIES[s.sp].name}的回忆`,
-        text: `晚上，${ctx.mn(s)}翻出了一样东西——是你们在研究所第一次见面时的那颗灵球。\n你突然想起，那时候它才那么小。`,
+        text: `晚上，${ctx.mn(s)}翻出了一样东西——是你们在研究所第一次见面时的那颗精灵球。\n你突然想起，那时候它才那么小。`,
       };
     },
   },

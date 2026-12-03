@@ -1,0 +1,7514 @@
+[
+  {
+    "file": "story.js",
+    "id": "pro_birth",
+    "type": "beat",
+    "group": "",
+    "weight": "",
+    "repeat": false,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "你出生在{home}",
+    "lines": [
+      {
+        "role": "文案",
+        "text": "那是一个下着小雨的春天早晨。"
+      },
+      {
+        "role": "文案",
+        "text": "那天的晚霞红得像火一样。"
+      },
+      {
+        "role": "文案",
+        "text": "那天正好是{festival}，全镇都在放烟花。"
+      },
+      {
+        "role": "文案",
+        "text": "那是一个普普通通的星期二。"
+      },
+      {
+        "role": "文案",
+        "text": "那天夜里，镇上所有的精灵都安静得出奇。"
+      },
+      {
+        "role": "文案",
+        "text": "家里的保姆比镇上的精灵还多，你的摇篮是金子做的。"
+      },
+      {
+        "role": "文案",
+        "text": "家里的墙上贴满了旧报纸，但妈妈的怀抱很暖和。"
+      },
+      {
+        "role": "文案",
+        "text": "爸爸在产房外急得来回踱步，把走廊都踩出了印子。"
+      },
+      {
+        "role": "文案",
+        "text": "妈妈说你出生的时候一声没哭，只是瞪着眼睛到处看。"
+      },
+      {
+        "role": "文案",
+        "text": "爷爷抱着你说：「这孩子，将来一定能走得很远。」"
+      },
+      {
+        "role": "文案",
+        "text": "你家祖上三代都是道馆馆主，墙上挂满了徽章。"
+      },
+      {
+        "role": "文案",
+        "text": "奶奶说，你的曾祖母曾经和一条龙签订过契约。"
+      },
+      {
+        "role": "文案",
+        "text": "那天夜里，有人看见一颗流星落在了后山。"
+      },
+      {
+        "role": "文案",
+        "text": "据说你出生的那一刻，天边出现了一道彩虹。"
+      },
+      {
+        "role": "文案",
+        "text": "护士说，你出生的时候，窗外一直有一只精灵在往里张望。"
+      },
+      {
+        "role": "标题",
+        "text": "你出生在{home}"
+      }
+    ]
+  },
+  {
+    "file": "story.js",
+    "id": "pro_child",
+    "type": "beat",
+    "group": "",
+    "weight": "",
+    "repeat": false,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "五岁那年，${t1}",
+    "lines": [
+      {
+        "role": "文案",
+        "text": "被精灵追着跑了三条街"
+      },
+      {
+        "role": "文案",
+        "text": "你被一只${w()}追着跑了整整三条街。从那以后，你跑得比谁都快。"
+      },
+      {
+        "role": "文案",
+        "text": "捡到了一颗会发光的石头"
+      },
+      {
+        "role": "文案",
+        "text": "你在后山捡到一颗会发光的石头，被妈妈当成宝贝收了起来。"
+      },
+      {
+        "role": "文案",
+        "text": "第一次看到冠军赛"
+      },
+      {
+        "role": "文案",
+        "text": "电视上在直播冠军赛。你激动得一夜没睡，第二天在作文里写下了「我要成为冠军」。"
+      },
+      {
+        "role": "文案",
+        "text": "偷偷溜进研究所"
+      },
+      {
+        "role": "文案",
+        "text": "你偷偷溜进{prof}的研究所，被发现后罚扫了一个月的地。博士却说：「这孩子挺有意思。」"
+      },
+      {
+        "role": "文案",
+        "text": "和邻居家的小孩打了一架"
+      },
+      {
+        "role": "文案",
+        "text": "你和邻居家的{rival}为了最后一根冰棍打了一架。最后谁也没吃到，冰棍化了。"
+      },
+      {
+        "role": "文案",
+        "text": "在河边救了一只精灵"
+      },
+      {
+        "role": "文案",
+        "text": "你在河边救下一只受伤的${ctx.nm(ctx.flag('savedmon'))}。它伤好以后，每年都会回来看你。"
+      },
+      {
+        "role": "文案",
+        "text": "迷上了精灵图鉴"
+      },
+      {
+        "role": "文案",
+        "text": "你迷上了看图鉴，能背出一百多种精灵的名字和习性。"
+      },
+      {
+        "role": "文案",
+        "text": "被抢走了冰淇淋"
+      },
+      {
+        "role": "文案",
+        "text": "一只${w()}抢走了你的冰淇淋。你哭了整整一下午，至今仍对它耿耿于怀。"
+      },
+      {
+        "role": "文案",
+        "text": "雷雨夜里的巨大影子"
+      },
+      {
+        "role": "文案",
+        "text": "一个雷雨夜，你看见天空中有一道巨大的影子一闪而过。大人们都说你看错了。"
+      },
+      {
+        "role": "文案",
+        "text": "精灵知识竞赛第一名"
+      },
+      {
+        "role": "文案",
+        "text": "你参加了镇上的精灵知识竞赛，拿了第一名。奖品是一本厚厚的笔记本。"
+      },
+      {
+        "role": "文案",
+        "text": "学会了给精灵梳毛"
+      },
+      {
+        "role": "文案",
+        "text": "你帮奶奶照顾她的精灵，学会了怎么给精灵梳毛。附近的精灵都喜欢往你身上蹭。"
+      },
+      {
+        "role": "文案",
+        "text": "抽中了一等奖"
+      },
+      {
+        "role": "文案",
+        "text": "你在镇上的抽奖活动中抽中了一等奖——一整年的免费冰淇淋。"
+      },
+      {
+        "role": "文案",
+        "text": "你掉进了池塘，被一只${w()}拖了上来。从那以后，你再也不怕水了。"
+      },
+      {
+        "role": "文案",
+        "text": "拆了家里的电饭煲"
+      },
+      {
+        "role": "文案",
+        "text": "你把家里的电饭煲拆了，说要研究它的原理。装回去以后多了三颗螺丝。"
+      },
+      {
+        "role": "文案",
+        "text": "摔倒了也要跑完"
+      },
+      {
+        "role": "文案",
+        "text": "学校运动会上你摔了一跤，膝盖流着血，还是一瘸一拐地跑完了全程。"
+      },
+      {
+        "role": "文案",
+        "text": "第一次看道馆战"
+      },
+      {
+        "role": "文案",
+        "text": "爸爸带你去看了一场道馆战。你记住了馆主说的一句话：「永远不要放弃。」"
+      },
+      {
+        "role": "文案",
+        "text": "床底下的旧地图"
+      },
+      {
+        "role": "文案",
+        "text": "你在床底下发现了爷爷留下的旧地图，上面画着一个奇怪的标记。"
+      },
+      {
+        "role": "文案",
+        "text": "每天早起看日出"
+      },
+      {
+        "role": "文案",
+        "text": "你每天早上都去镇子东边看日出。镇上的老人说，早起的孩子运气都不会差。"
+      },
+      {
+        "role": "文案",
+        "text": "学会了吹口哨"
+      },
+      {
+        "role": "文案",
+        "text": "你学会了吹口哨，附近的鸟精灵听到声音都会飞过来。"
+      },
+      {
+        "role": "文案",
+        "text": "你当上了班长。虽然主要工作是擦黑板，但你干得很认真。"
+      },
+      {
+        "role": "标题",
+        "text": "五岁那年，${t1}"
+      },
+      {
+        "role": "标题",
+        "text": "八岁那年，${t2}"
+      }
+    ]
+  },
+  {
+    "file": "story.js",
+    "id": "pro_depart",
+    "type": "beat",
+    "group": "",
+    "weight": "",
+    "repeat": false,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "十岁生日，出发的日子",
+    "lines": [
+      {
+        "role": "文案",
+        "text": "妈妈从抽屉里拿出你小时候捡的那颗发光的石头：「带上吧，说不定用得上。」"
+      },
+      {
+        "role": "文案",
+        "text": "你把爷爷的旧地图也塞进了背包。"
+      },
+      {
+        "role": "文案",
+        "text": "爸爸塞给你一张金卡：「钱不够就刷。」"
+      },
+      {
+        "role": "标题",
+        "text": "十岁生日，出发的日子"
+      },
+      {
+        "role": "正文",
+        "text": "今天是你的十岁生日，也是可以成为训练家的日子。妈妈一大早就帮你收拾好了背包，塞进了${gifts.join('、')}。${extra}\n「去吧，{player}。累了就回家。」"
+      }
+    ]
+  },
+  {
+    "file": "story.js",
+    "id": "pro_starter",
+    "type": "beat",
+    "group": "",
+    "weight": "",
+    "repeat": false,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "{prof}的桌上放着三颗精灵球",
+    "lines": [
+      {
+        "role": "标题",
+        "text": "{prof}的桌上放着三颗精灵球"
+      },
+      {
+        "role": "正文",
+        "text": "${ctx.flag('labkid') ? '「哟，是当年那个扫地的小鬼啊！」' : ''}{prof}推了推眼镜：「欢迎！这三只精灵里，你可以选一只作为你的第一个伙伴。」\n${st.map((id) =>"
+      },
+      {
+        "role": "文案",
+        "text": "「哟，是当年那个扫地的小鬼啊！」"
+      },
+      {
+        "role": "选项",
+        "text": "选择${l}"
+      }
+    ]
+  },
+  {
+    "file": "story.js",
+    "id": "rival_1",
+    "type": "beat",
+    "group": "",
+    "weight": "",
+    "repeat": false,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "劲敌{rival}登场",
+    "lines": [
+      {
+        "role": "标签",
+        "text": "劲敌"
+      },
+      {
+        "role": "标题",
+        "text": "劲敌{rival}登场"
+      },
+      {
+        "role": "正文",
+        "text": "${ctx.talent('childhood') ? '从小一起长大的' : '邻居家的'}{rival}冲进研究所，一把抓起了另一颗精灵球——是${ctx.nm(sp)}！\n「${rivalLine(ctx, 'r1', 'intro')}」"
+      },
+      {
+        "role": "文案",
+        "text": "从小一起长大的"
+      },
+      {
+        "role": "标题",
+        "text": "第一场对战，赢了！"
+      },
+      {
+        "role": "正文",
+        "text": "{rival}：「${rivalLine(ctx, 'r1', 'win')}」\n{prof}笑着说：「不错不错。去吧，外面的世界很大。」"
+      },
+      {
+        "role": "标题",
+        "text": "第一场对战，输了……"
+      },
+      {
+        "role": "正文",
+        "text": "{rival}：「${rivalLine(ctx, 'r1', 'lose')}」\n{prof}拍拍你的肩膀：「第一场而已，别在意。精灵和人一样，是会成长的。」"
+      }
+    ]
+  },
+  {
+    "file": "story.js",
+    "id": "prof_call",
+    "type": "beat",
+    "group": "",
+    "weight": "",
+    "repeat": false,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "{prof}打来了电话",
+    "lines": [
+      {
+        "role": "标题",
+        "text": "{prof}打来了电话"
+      },
+      {
+        "role": "正文",
+        "text": "「{player}，旅途还顺利吗？我给你寄了点东西。」\n你收到了${g}。\n「对了，最近有人说看到了传说中的${ctx.R.legend.title}……不知道是不是真的。你路上留意一下。」"
+      }
+    ]
+  },
+  {
+    "file": "story.js",
+    "id": "rival_2",
+    "type": "beat",
+    "group": "",
+    "weight": "",
+    "repeat": false,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "在{place}遇到了{rival}",
+    "lines": [
+      {
+        "role": "标签",
+        "text": "劲敌"
+      },
+      {
+        "role": "标题",
+        "text": "在{place}遇到了{rival}"
+      },
+      {
+        "role": "正文",
+        "text": "「${rivalLine(ctx, 'r2', 'intro')}」"
+      },
+      {
+        "role": "标题",
+        "text": "又赢了{rival}"
+      },
+      {
+        "role": "正文",
+        "text": "「${rivalLine(ctx, 'r2', 'win')}」\n{rival}塞给你一瓶好伤药就跑了。"
+      },
+      {
+        "role": "标题",
+        "text": "输给了{rival}"
+      },
+      {
+        "role": "正文",
+        "text": "「${rivalLine(ctx, 'r2', 'lose')}」${ctx.lostMoney ?"
+      }
+    ]
+  },
+  {
+    "file": "story.js",
+    "id": "rival_3",
+    "type": "beat",
+    "group": "",
+    "weight": "",
+    "repeat": false,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "{rival}在路口等你",
+    "lines": [
+      {
+        "role": "标签",
+        "text": "劲敌"
+      },
+      {
+        "role": "标题",
+        "text": "{rival}在路口等你"
+      },
+      {
+        "role": "正文",
+        "text": "{rival}的队伍明显变强了。\n「${rivalLine(ctx, 'r3', 'intro')}」"
+      },
+      {
+        "role": "标题",
+        "text": "{rival}心服口服"
+      },
+      {
+        "role": "正文",
+        "text": "「${rivalLine(ctx, 'r3', 'win')}」"
+      },
+      {
+        "role": "标题",
+        "text": "{rival}赢了这一局"
+      },
+      {
+        "role": "正文",
+        "text": "「${rivalLine(ctx, 'r3', 'lose')}」"
+      }
+    ]
+  },
+  {
+    "file": "story.js",
+    "id": "rival_final",
+    "type": "beat",
+    "group": "",
+    "weight": "",
+    "repeat": false,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "冠军之路的尽头，{rival}在等你",
+    "lines": [
+      {
+        "role": "标签",
+        "text": "宿命之战"
+      },
+      {
+        "role": "标题",
+        "text": "冠军之路的尽头，{rival}在等你"
+      },
+      {
+        "role": "正文",
+        "text": "你们之间的战绩是 ${rec.losses} 胜 ${rec.wins} 负。\n「${rivalLine(ctx, 'final', 'intro')}」"
+      },
+      {
+        "role": "标题",
+        "text": "和{rival}的最后一战"
+      },
+      {
+        "role": "正文",
+        "text": "「${rivalLine(ctx, 'final', 'win')}」"
+      },
+      {
+        "role": "标题",
+        "text": "{rival}赢了，但路还没走完"
+      },
+      {
+        "role": "正文",
+        "text": "「${rivalLine(ctx, 'final', 'lose')}」\n{rival}把一瓶好伤药塞进你手里：「去联盟吧，别让我白赢。」"
+      }
+    ]
+  },
+  {
+    "file": "story.js",
+    "id": "villain_1",
+    "type": "beat",
+    "group": "",
+    "weight": "",
+    "repeat": false,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "穿黑衣服的人在抢精灵",
+    "lines": [
+      {
+        "role": "标题",
+        "text": "穿黑衣服的人在抢精灵"
+      },
+      {
+        "role": "正文",
+        "text": "{place}的小路上，两个${V.grunt}正围着一个哭泣的小孩，想抢走他怀里的精灵。\n「小鬼，乖乖交出来！我们${V.name}看上的东西，还没有得不到的！」"
+      },
+      {
+        "role": "选项",
+        "text": "冲上去阻止他们"
+      },
+      {
+        "role": "标签",
+        "text": "战斗"
+      },
+      {
+        "role": "选项",
+        "text": "悄悄去叫警察"
+      },
+      {
+        "role": "选项",
+        "text": "假装没看见"
+      },
+      {
+        "role": "选项",
+        "text": "问问${V.name}还招不招人"
+      },
+      {
+        "role": "标签",
+        "text": "暗面"
+      },
+      {
+        "role": "文案",
+        "text": "哪来的小鬼？找打！"
+      },
+      {
+        "role": "文案",
+        "text": "可恶……你给我记住！"
+      },
+      {
+        "role": "文案",
+        "text": "哈哈，不自量力！"
+      },
+      {
+        "role": "标题",
+        "text": "挡在了小孩前面"
+      },
+      {
+        "role": "正文",
+        "text": "「放开他！」你和{lead}挡在了小孩前面。"
+      },
+      {
+        "role": "标题",
+        "text": "赶跑了${ctx.R.villain.name}"
+      },
+      {
+        "role": "正文",
+        "text": "${ctx.R.villain.grunt}灰溜溜地逃走了。小孩抽抽搭搭地向你道谢，还把口袋里的${ctx.give(randomItem(ctx))}送给了你。\n逃跑的时候，他们好像说了一句「${ctx.R.villain.facility}」……"
+      },
+      {
+        "role": "文案",
+        "text": "更糟糕的是——他们顺手抢走了你的${ctx.mn(victim)}！"
+      },
+      {
+        "role": "文案",
+        "text": "他们还抢走了你 ${m} 金币。"
+      },
+      {
+        "role": "标题",
+        "text": "被${ctx.R.villain.name}打败了"
+      },
+      {
+        "role": "正文",
+        "text": "你被打倒在地，${ctx.R.villain.grunt}抢走了小孩的精灵扬长而去。${t}\n「${ctx.R.villain.name}……我记住你们了。」"
+      },
+      {
+        "role": "标题",
+        "text": "警察及时赶到了"
+      },
+      {
+        "role": "正文",
+        "text": "你悄悄跑去报了警。警察赶到时，${ctx.R.villain.grunt}吓得四散逃走。小孩的妈妈非要塞给你${ctx.give('potion', 2)}。"
+      },
+      {
+        "role": "标题",
+        "text": "警察来晚了一步"
+      },
+      {
+        "role": "正文",
+        "text": "等你带着警察回来，${ctx.R.villain.grunt}已经带着精灵跑了。小孩哭着说他们往${ctx.R.villain.facility}的方向去了。"
+      },
+      {
+        "role": "标题",
+        "text": "你低着头走了过去"
+      },
+      {
+        "role": "正文",
+        "text": "背后传来小孩的哭声。{lead}一直回头看，你却加快了脚步。\n那天晚上，你很久都没有睡着。"
+      },
+      {
+        "role": "标题",
+        "text": "加入了${ctx.R.villain.name}"
+      },
+      {
+        "role": "正文",
+        "text": "${ctx.R.villain.grunt}愣了一下，随即大笑起来：「有意思！小鬼，明天去${ctx.R.villain.facility}附近报到。」\n他们放走了那个小孩——今天，算是给你的见面礼。你领到了一套黑色的制服。"
+      }
+    ]
+  },
+  {
+    "file": "story.js",
+    "id": "villain_2",
+    "type": "beat",
+    "group": "",
+    "weight": "",
+    "repeat": false,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "${V.admins[0]}交给你一个任务",
+    "lines": [
+      {
+        "role": "标题",
+        "text": "${V.admins[0]}交给你一个任务"
+      },
+      {
+        "role": "正文",
+        "text": "干部${V.admins[0]}把一张图纸拍在桌上：「今晚行动，目标${V.facility}。你负责引开守卫。」\n你看着图纸，手心全是汗。"
+      },
+      {
+        "role": "选项",
+        "text": "执行任务"
+      },
+      {
+        "role": "标签",
+        "text": "暗面"
+      },
+      {
+        "role": "选项",
+        "text": "偷偷向警察通风报信"
+      },
+      {
+        "role": "选项",
+        "text": "摊牌：我不干了！"
+      },
+      {
+        "role": "标签",
+        "text": "战斗"
+      },
+      {
+        "role": "标题",
+        "text": "${V.name}占领了${V.facility}"
+      },
+      {
+        "role": "正文",
+        "text": "${V.facility}外面围满了人。听说${V.name}闯了进去，把所有研究员都关了起来。${ctx.flag('stolenMon') ?"
+      },
+      {
+        "role": "选项",
+        "text": "从后门溜进去"
+      },
+      {
+        "role": "选项",
+        "text": "在外面等警察"
+      },
+      {
+        "role": "文案",
+        "text": "${V.name}干部 ${V.admins[0]}"
+      },
+      {
+        "role": "文案",
+        "text": "又是你这个碍事的小鬼！"
+      },
+      {
+        "role": "文案",
+        "text": "哼……今天就到这里。真正的计划，你们根本想象不到。"
+      },
+      {
+        "role": "文案",
+        "text": "这就是和我们作对的下场！"
+      },
+      {
+        "role": "标题",
+        "text": "潜入${ctx.R.villain.facility}"
+      },
+      {
+        "role": "正文",
+        "text": "你沿着通风管道爬了进去，正好撞上了干部${ctx.R.villain.admins[0]}。"
+      },
+      {
+        "role": "标题",
+        "text": "把${ctx.R.villain.name}赶出了${ctx.R.villain.facility}"
+      },
+      {
+        "role": "正文",
+        "text": "研究员们被救了出来，所长激动地握着你的手，送给你${ctx.give('candy')}和${ctx.give('ultraball')}。${back}\n临走前，你听到干部的对讲机里传出一句：「……${ctx.R.legend.place}的准备已经完成了。」"
+      },
+      {
+        "role": "标题",
+        "text": "被干部打了出来"
+      },
+      {
+        "role": "正文",
+        "text": "你被${ctx.R.villain.admins[0]}打败，扔出了大门。警察赶到时，他们已经带着资料撤走了。"
+      },
+      {
+        "role": "标题",
+        "text": "警察包围了大楼"
+      },
+      {
+        "role": "正文",
+        "text": "等了一下午，警察终于冲了进去——但里面只剩下翻得乱七八糟的资料柜。${ctx.R.villain.name}拿走了关于${ctx.R.legend.title}的研究资料。"
+      },
+      {
+        "role": "标题",
+        "text": "任务完成了"
+      },
+      {
+        "role": "正文",
+        "text": "守卫被你引开，${ctx.R.villain.name}顺利拿到了关于${ctx.R.legend.title}的资料。干部丢给你一个装着 3000 金币的信封：「干得不错，新人。」\n{lead}看着你，眼神有点陌生。"
+      },
+      {
+        "role": "标题",
+        "text": "你成了卧底"
+      },
+      {
+        "role": "正文",
+        "text": "你在厕所里偷偷给警察发了短信。行动失败了，${ctx.R.villain.name}到处找内鬼——还好，没人怀疑到你头上。"
+      },
+      {
+        "role": "文案",
+        "text": "想走？没那么容易！"
+      },
+      {
+        "role": "文案",
+        "text": "……随你吧。叛徒是不会有好下场的。"
+      },
+      {
+        "role": "文案",
+        "text": "乖乖回去干活吧！"
+      },
+      {
+        "role": "标题",
+        "text": "你把制服扔在了地上"
+      },
+      {
+        "role": "正文",
+        "text": "「我不干了。」\n干部${V.admins[0]}的脸沉了下来。"
+      },
+      {
+        "role": "标题",
+        "text": "脱离了${ctx.R.villain.name}"
+      },
+      {
+        "role": "正文",
+        "text": "你头也不回地走出了基地。外面的阳光有点刺眼，{lead}却高兴地蹦了起来。"
+      },
+      {
+        "role": "标题",
+        "text": "没能离开"
+      },
+      {
+        "role": "正文",
+        "text": "你被打倒了。干部冷冷地说：「这次就当没听见。下次再说这种话，后果自负。」"
+      }
+    ]
+  },
+  {
+    "file": "story.js",
+    "id": "villain_3",
+    "type": "beat",
+    "group": "",
+    "weight": "",
+    "repeat": false,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "${L.place}：首领${V.boss}的计划",
+    "lines": [
+      {
+        "role": "标签",
+        "text": "决战"
+      },
+      {
+        "role": "标题",
+        "text": "${L.place}：首领${V.boss}的计划"
+      },
+      {
+        "role": "正文",
+        "text": "${L.omen}。\n首领${V.boss}站在祭坛中央：「${V.goal}——今天，就是这个梦想实现的日子。」\n他回头看了你一眼：「守好入口。不许任何人进来。」"
+      },
+      {
+        "role": "选项",
+        "text": "守在入口（结束旅程）"
+      },
+      {
+        "role": "标签",
+        "text": "结局"
+      },
+      {
+        "role": "选项",
+        "text": "转身冲向首领"
+      },
+      {
+        "role": "标签",
+        "text": "战斗"
+      },
+      {
+        "role": "标题",
+        "text": "${L.place}上空乌云密布"
+      },
+      {
+        "role": "正文",
+        "text": "${L.omen}。\n你赶到${L.place}时，${V.name}首领${V.boss}正在祭坛前念着什么。\n「${V.goal}……没有人能阻止我。」"
+      },
+      {
+        "role": "选项",
+        "text": "阻止${V.boss}"
+      },
+      {
+        "role": "文案",
+        "text": "又是你。……也好，就让你亲眼见证新世界的诞生。"
+      },
+      {
+        "role": "文案",
+        "text": "怎么可能……我的计划……"
+      },
+      {
+        "role": "文案",
+        "text": "看吧，这就是力量的差距。"
+      },
+      {
+        "role": "标题",
+        "text": "与${ctx.R.villain.boss}决战"
+      },
+      {
+        "role": "正文",
+        "text": "「到此为止了！」你和{lead}挡在了祭坛前。"
+      },
+      {
+        "role": "标题",
+        "text": "你守住了入口"
+      },
+      {
+        "role": "正文",
+        "text": "身后传来震天的轰鸣。${ctx.R.legend.title}的咆哮回荡在整个${ctx.R.name}上空。\n你没有回头。"
+      },
+      {
+        "role": "标签",
+        "text": "传说"
+      },
+      {
+        "role": "标题",
+        "text": "${SPECIES[sp].name}苏醒了"
+      },
+      {
+        "role": "正文",
+        "text": "${ctx.R.villain.boss}倒下的瞬间，祭坛裂开了。一道光冲上天空——是传说中的${L.title}，${ctx.nm(sp)}！\n它低头看着你，眼神里没有愤怒，只有好奇。${back}"
+      },
+      {
+        "role": "选项",
+        "text": "和它对战，试着收服"
+      },
+      {
+        "role": "选项",
+        "text": "扔出大师球"
+      },
+      {
+        "role": "选项",
+        "text": "目送它离开"
+      },
+      {
+        "role": "选项",
+        "text": "跟随它离开（结束旅程）"
+      },
+      {
+        "role": "标题",
+        "text": "${ctx.R.legend.title}挣脱了束缚"
+      },
+      {
+        "role": "正文",
+        "text": "你倒下了。${ctx.R.villain.boss}狂笑着启动了装置——但${ctx.nm(L.id)}的力量远超他的想象。它挣断锁链，冲破云层消失了。\n${ctx.R.villain.name}的计划失败了，你也失去了见到它的机会。"
+      },
+      {
+        "role": "标题",
+        "text": "${SPECIES[sp].name}接受了你的挑战"
+      },
+      {
+        "role": "正文",
+        "text": "它发出一声长鸣，整片天空都在震动。"
+      },
+      {
+        "role": "标题",
+        "text": "收服了${SPECIES[ctx.data.legend].name}！"
+      },
+      {
+        "role": "正文",
+        "text": "大师球划出一道紫色的弧线。没有挣扎，没有摇晃——传说，就这样成为了你的伙伴。${r.text ? '\n' + r.text : ''}"
+      },
+      {
+        "role": "正文",
+        "text": "精灵球剧烈地晃动着……一下、两下、三下。\n「咔哒。」\n你跪坐在地上，半天说不出话来。${ctx.caught && ctx.caught.text ? '\n' + ctx.caught.text : ''}"
+      },
+      {
+        "role": "标题",
+        "text": "${SPECIES[ctx.data.legend].name}化作光芒离开了"
+      },
+      {
+        "role": "正文",
+        "text": "它似乎认可了你的力量，在空中盘旋了三圈，然后消失在云层里。"
+      },
+      {
+        "role": "标题",
+        "text": "${SPECIES[ctx.data.legend].name}飞走了"
+      },
+      {
+        "role": "正文",
+        "text": "你的精灵们都倒下了。它看了你最后一眼，转身飞向了远方。"
+      },
+      {
+        "role": "标题",
+        "text": "目送${SPECIES[ctx.data.legend].name}离开"
+      },
+      {
+        "role": "正文",
+        "text": "有些存在，不属于任何人。它在你头顶盘旋了一圈，留下一根闪着光的羽毛，然后消失了。\n你觉得运气好像变好了。"
+      },
+      {
+        "role": "标题",
+        "text": "跟着${SPECIES[ctx.data.legend].name}走进了云海"
+      },
+      {
+        "role": "正文",
+        "text": "它在你面前低下了头。你回头看了一眼来时的路，然后爬上了它的背。"
+      }
+    ]
+  },
+  {
+    "file": "story.js",
+    "id": "npc_champ",
+    "type": "beat",
+    "group": "",
+    "weight": "",
+    "repeat": false,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "有人在远处看着你",
+    "lines": [
+      {
+        "role": "标题",
+        "text": "有人在远处看着你"
+      },
+      {
+        "role": "正文",
+        "text": "一个披着冠军披风的身影站在山坡上，远远地看了你一会儿，转身消失了。"
+      },
+      {
+        "role": "文案",
+        "text": "你遇见了前世的自己"
+      },
+      {
+        "role": "文案",
+        "text": "来自其他世界线的冠军「${c.name}」"
+      },
+      {
+        "role": "文案",
+        "text": "一个和你长得一模一样的训练家站在路中间，身后跟着的精灵们你好像都认识。\n「我叫${c.name}。在那条世界线上，我成了${regionName}的冠军。」\n他的宣言：「${c.motto || '……'}」"
+      },
+      {
+        "role": "文案",
+        "text": "一个披着冠军披风的训练家拦住了你。\n「我叫${c.name}。在我的世界里，我已经是${regionName}的冠军了。」\n冠军宣言：「${c.motto || '……'}」"
+      },
+      {
+        "role": "选项",
+        "text": "接受挑战"
+      },
+      {
+        "role": "标签",
+        "text": "战斗"
+      },
+      {
+        "role": "选项",
+        "text": "还不是时候"
+      },
+      {
+        "role": "文案",
+        "text": "冠军 ${c.name}"
+      },
+      {
+        "role": "文案",
+        "text": "……原来在这条世界线上，冠军会是你。"
+      },
+      {
+        "role": "文案",
+        "text": "我的世界线，可没那么容易被超越。"
+      },
+      {
+        "role": "标题",
+        "text": "和冠军${c.name}对战"
+      },
+      {
+        "role": "正文",
+        "text": "空气中好像有什么东西在扭曲。两条世界线，在这一刻交汇了。"
+      },
+      {
+        "role": "标题",
+        "text": "战胜了其他世界线的冠军${c.name}"
+      },
+      {
+        "role": "正文",
+        "text": "${c.name}笑着摘下帽子：「不错。我在我的世界等你。」\n他留下了${gift}，身影慢慢变得透明，消失了。"
+      },
+      {
+        "role": "标题",
+        "text": "输给了冠军${c.name}"
+      },
+      {
+        "role": "正文",
+        "text": "「你还差一点。不过，我能感觉到——你会走到我这一步的。」\n${c.name}消失了。你握紧了拳头。"
+      },
+      {
+        "role": "标题",
+        "text": "你婉拒了挑战"
+      },
+      {
+        "role": "正文",
+        "text": "${c.name}点点头：「也好。等你成为冠军，我们再见。」"
+      }
+    ]
+  },
+  {
+    "file": "story.js",
+    "id": "gym",
+    "type": "beat",
+    "group": "",
+    "weight": "",
+    "repeat": false,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "获得了${g.badge}！",
+    "lines": [
+      {
+        "role": "标签",
+        "text": "第${ctx.tier + 1}座道馆"
+      },
+      {
+        "role": "文案",
+        "text": "再次挑战${g.name}"
+      },
+      {
+        "role": "文案",
+        "text": "抵达${g.town}，挑战${g.name}"
+      },
+      {
+        "role": "文案",
+        "text": "「哦？你又来了。这次准备好了吗？」\n${g.title}${g.name}已经在场地中央等着你了。"
+      },
+      {
+        "role": "文案",
+        "text": "${GYM_FLAVOR[g.type]}\n${g.title}${g.name}擅长${T(g.type)}属性。${ctx.tflag('gymfamily') ?"
+      },
+      {
+        "role": "标签",
+        "text": "徽章 ${ctx.run.badges}/8"
+      },
+      {
+        "role": "标题",
+        "text": "获得了${g.badge}！"
+      },
+      {
+        "role": "正文",
+        "text": "${g.name}：「${g.lines.win}」\n你获得了 ${1000 * ctx.run.badges} 金币的奖金。"
+      },
+      {
+        "role": "标题",
+        "text": "${g.name}想把道馆交给你"
+      },
+      {
+        "role": "正文",
+        "text": "比赛结束后，${g.name}叫住了你：「我年纪大了……不，我是认真的。你愿不愿意留下来，接手这座道馆？」"
+      },
+      {
+        "role": "选项",
+        "text": "接手道馆（结束旅程）"
+      },
+      {
+        "role": "标签",
+        "text": "结局"
+      },
+      {
+        "role": "选项",
+        "text": "我还想继续走下去"
+      },
+      {
+        "role": "标题",
+        "text": "输给了${g.name}"
+      },
+      {
+        "role": "正文",
+        "text": "「${g.lines.lose}」\n你在精灵驿站醒来，${ctx.lostMoney ?"
+      },
+      {
+        "role": "文案",
+        "text": ": ''}你带着大家在${g.town}郊外特训了三天三夜——全队变强了一点。"
+      },
+      {
+        "role": "标题",
+        "text": "你接过了道馆的钥匙"
+      },
+      {
+        "role": "正文",
+        "text": "老馆主拍了拍你的肩膀，转身离开了。道馆的牌匾上，多了一个新的名字。"
+      },
+      {
+        "role": "标题",
+        "text": "你婉拒了邀请"
+      },
+      {
+        "role": "正文",
+        "text": "${ctx.R.gyms[ctx.tier - 1].name}哈哈大笑：「好！我就喜欢有野心的年轻人。等你当上冠军，再回来看我。」"
+      }
+    ]
+  },
+  {
+    "file": "story.js",
+    "id": "vr_enter",
+    "type": "beat",
+    "group": "",
+    "weight": "",
+    "repeat": false,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "踏上冠军之路",
+    "lines": [
+      {
+        "role": "标题",
+        "text": "踏上冠军之路"
+      },
+      {
+        "role": "正文",
+        "text": "守门人检查了你的八枚徽章，点了点头：「进去吧。能走出这条路的，才有资格站在联盟门口。」\n洞窟里回荡着精灵的低吼。${ctx.lead() ? '{lead}紧紧贴着你的腿。' : ''}"
+      },
+      {
+        "role": "文案",
+        "text": "{lead}紧紧贴着你的腿。"
+      }
+    ]
+  },
+  {
+    "file": "story.js",
+    "id": "league_gate",
+    "type": "beat",
+    "group": "",
+    "weight": "",
+    "repeat": false,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "{rshort}联盟",
+    "lines": [
+      {
+        "role": "标签",
+        "text": "联盟"
+      },
+      {
+        "role": "标题",
+        "text": "{rshort}联盟"
+      },
+      {
+        "role": "正文",
+        "text": "巨大的大门上刻着历代冠军的名字。四天王和冠军就在里面。\n「一旦进去，就要连续战斗，中途只能稍作休息。准备好了吗？」"
+      },
+      {
+        "role": "选项",
+        "text": "推开大门"
+      },
+      {
+        "role": "选项",
+        "text": "先去联盟商店补给"
+      },
+      {
+        "role": "标题",
+        "text": "大门在身后关上了"
+      },
+      {
+        "role": "正文",
+        "text": "没有退路了。"
+      },
+      {
+        "role": "标题",
+        "text": "联盟商店"
+      },
+      {
+        "role": "正文",
+        "text": "「祝你武运昌隆。」店员把货架上的东西擦得锃亮。"
+      },
+      {
+        "role": "选项",
+        "text": "买好了，去推门"
+      },
+      {
+        "role": "标题",
+        "text": "推开了联盟的大门"
+      },
+      {
+        "role": "正文",
+        "text": "大门在身后缓缓关上。没有退路了。"
+      }
+    ]
+  },
+  {
+    "file": "story.js",
+    "id": "champ",
+    "type": "beat",
+    "group": "",
+    "weight": "",
+    "repeat": false,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "冠军${c.name}",
+    "lines": [
+      {
+        "role": "标签",
+        "text": "冠军战"
+      },
+      {
+        "role": "标题",
+        "text": "冠军${c.name}"
+      },
+      {
+        "role": "正文",
+        "text": "长长的走廊尽头，${c.title}${c.name}背对着你站在窗前。\n「${c.lines.intro}」"
+      },
+      {
+        "role": "标题",
+        "text": "你成为了冠军！"
+      },
+      {
+        "role": "正文",
+        "text": "${ctx.R.champion.name}：「${ctx.R.champion.lines.win}」\n名人堂的机器亮了起来，记录下了你和伙伴们的名字。"
+      },
+      {
+        "role": "标题",
+        "text": "败给了冠军${ctx.R.champion.name}"
+      },
+      {
+        "role": "正文",
+        "text": "「${ctx.R.champion.lines.lose}」"
+      },
+      {
+        "role": "标题",
+        "text": "你选择了${s.name}！"
+      },
+      {
+        "role": "正文",
+        "text": "${ctx.nm(sp)}从精灵球里蹦了出来，${ctx.pick(['歪着头打量你', '一头撞进了你怀里', '围着你转了好几圈', '有点害羞地躲到了桌子后面'])}。\n{prof}：「很好的选择！它是${s.types.map(T).join('/')}属性的，好好相处吧。」\n你还得到了精灵图鉴和 5 个精灵球。"
+      },
+      {
+        "role": "文案",
+        "text": "歪着头打量你"
+      },
+      {
+        "role": "文案",
+        "text": "一头撞进了你怀里"
+      },
+      {
+        "role": "文案",
+        "text": "围着你转了好几圈"
+      },
+      {
+        "role": "文案",
+        "text": "有点害羞地躲到了桌子后面"
+      },
+      {
+        "role": "标签",
+        "text": "传承"
+      },
+      {
+        "role": "标题",
+        "text": "一只${SPECIES[lsp].name}跟在你身后"
+      },
+      {
+        "role": "正文",
+        "text": "离开研究所时，一只${ctx.nm(lsp)}从草丛里钻出来，蹭了蹭你的腿。\n它看你的眼神，像是认识了你很久很久。"
+      },
+      {
+        "role": "标题",
+        "text": "博士偷偷塞给你一颗蛋"
+      },
+      {
+        "role": "正文",
+        "text": "「别告诉别人哦，这是我托人从外地带回来的。」\n蛋摸起来暖暖的，好像在轻轻动。"
+      },
+      {
+        "role": "标题",
+        "text": "后山的流星：${SPECIES[rsp].name}"
+      },
+      {
+        "role": "正文",
+        "text": "出门的时候，一只${ctx.nm(rsp)}从后山跑了下来，熟门熟路地钻进了你的背包。\n镇上的人都说，它就是那天夜里跟着流星一起来的。"
+      },
+      {
+        "role": "标题",
+        "text": "小时候救的${SPECIES[ssp].name}来送行了"
+      },
+      {
+        "role": "正文",
+        "text": "镇口，那只你小时候救下的${ctx.nm(ssp)}已经等在那里了。它不肯走，非要跟着你。"
+      }
+    ]
+  },
+  {
+    "file": "wild.js",
+    "id": "wild_basic",
+    "type": "travel",
+    "group": "",
+    "weight": "",
+    "repeat": false,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "（动态生成）",
+    "lines": [
+      {
+        "role": "说明",
+        "text": "开场白按栖息地随机生成，见本文件末尾「野外遭遇通用开场白」。"
+      }
+    ]
+  },
+  {
+    "file": "wild.js",
+    "id": "wild_basic2",
+    "type": "travel",
+    "group": "",
+    "weight": "",
+    "repeat": false,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "（动态生成）",
+    "lines": [
+      {
+        "role": "说明",
+        "text": "开场白按栖息地随机生成，见本文件末尾「野外遭遇通用开场白」。"
+      }
+    ]
+  },
+  {
+    "file": "wild.js",
+    "id": "wild_sleepy",
+    "type": "travel",
+    "group": "",
+    "weight": "",
+    "repeat": false,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "{w}在睡梦中被收服了",
+    "lines": [
+      {
+        "role": "文案",
+        "text": "{w}在打瞌睡"
+      },
+      {
+        "role": "文案",
+        "text": "一只{w}缩成一团，睡得正香，还在打呼噜。"
+      },
+      {
+        "role": "文案",
+        "text": "一只睡着的{w}"
+      },
+      {
+        "role": "文案",
+        "text": "树荫下，一只{w}四脚朝天地睡着了，肚子一起一伏。"
+      },
+      {
+        "role": "选项",
+        "text": "趁它睡着，蹑手蹑脚地扔球"
+      },
+      {
+        "role": "标题",
+        "text": "{w}在睡梦中被收服了"
+      },
+      {
+        "role": "正文",
+        "text": "精灵球轻轻碰到它，它连眼睛都没睁开就被吸了进去。等它醒来，已经是你的伙伴了。${r.text ? '\n' + r.text : ''}"
+      },
+      {
+        "role": "标题",
+        "text": "{w}被吵醒了"
+      },
+      {
+        "role": "正文",
+        "text": "你一脚踩断了一根树枝。{w}一个激灵跳起来，瞪了你一眼就跑了。"
+      }
+    ]
+  },
+  {
+    "file": "wild.js",
+    "id": "wild_follower",
+    "type": "travel",
+    "group": "wild",
+    "weight": "",
+    "repeat": true,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "{w}一直跟着你",
+    "lines": [
+      {
+        "role": "标题",
+        "text": "{w}一直跟着你"
+      },
+      {
+        "role": "文案",
+        "text": "你走它也走，你停它也停。回头一看，一只{w}正假装看风景。"
+      },
+      {
+        "role": "文案",
+        "text": "从早上开始就有一只{w}跟在后面。你分给它半个饭团，它吃完了还是不走。"
+      },
+      {
+        "role": "文案",
+        "text": "{w}远远地跟了你一路。{lead}好像已经和它成了朋友。"
+      },
+      {
+        "role": "选项",
+        "text": "「要一起走吗？」"
+      },
+      {
+        "role": "选项",
+        "text": "轻轻把它赶回去"
+      },
+      {
+        "role": "标题",
+        "text": "{w}加入了队伍"
+      },
+      {
+        "role": "正文",
+        "text": "它高兴地叫了一声，自己钻进了你递过去的精灵球。${r.text ? '\n' + r.text : ''}"
+      },
+      {
+        "role": "标题",
+        "text": "和{w}告别"
+      },
+      {
+        "role": "正文",
+        "text": "「回家去吧。」它在原地站了很久，直到你走远了才离开。"
+      }
+    ]
+  },
+  {
+    "file": "wild.js",
+    "id": "wild_injured",
+    "type": "travel",
+    "group": "wild",
+    "weight": "",
+    "repeat": true,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "路边有一只受伤的{w}",
+    "lines": [
+      {
+        "role": "标题",
+        "text": "路边有一只受伤的{w}"
+      },
+      {
+        "role": "文案",
+        "text": "一只{w}倒在路边，腿上有一道伤口，正发出微弱的叫声。"
+      },
+      {
+        "role": "文案",
+        "text": "{w}缩在石头后面瑟瑟发抖，身上的伤看起来是被别的精灵咬的。"
+      },
+      {
+        "role": "选项",
+        "text": "用伤药给它治疗"
+      },
+      {
+        "role": "备注",
+        "text": "背包里没有回复道具"
+      },
+      {
+        "role": "选项",
+        "text": "抱着它去精灵驿站"
+      },
+      {
+        "role": "选项",
+        "text": "狠下心走开"
+      },
+      {
+        "role": "标题",
+        "text": "被救的{w}成了伙伴"
+      },
+      {
+        "role": "正文",
+        "text": "伤口包扎好以后，{w}舔了舔你的手。你起身要走，它一瘸一拐地跟了上来。${r.text ? '\n' + r.text : ''}"
+      },
+      {
+        "role": "标题",
+        "text": "{w}恢复了精神"
+      },
+      {
+        "role": "正文",
+        "text": "{w}很快就能站起来了。它冲你叫了两声，跑回了森林。你的心里暖暖的。"
+      },
+      {
+        "role": "标题",
+        "text": "把{w}送到了精灵驿站"
+      },
+      {
+        "role": "正文",
+        "text": "护士小姐接过{w}：「放心吧，交给我们。」\n你多走了两个小时的路，但{lead}一路上都在蹭你的手。"
+      },
+      {
+        "role": "标题",
+        "text": "你走开了"
+      },
+      {
+        "role": "正文",
+        "text": "{w}的叫声在身后越来越小。{lead}停下来回头看了好几次。"
+      }
+    ]
+  },
+  {
+    "file": "wild.js",
+    "id": "wild_thief",
+    "type": "travel",
+    "group": "",
+    "weight": "",
+    "repeat": false,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "{w}抢走了你的午饭",
+    "lines": [
+      {
+        "role": "文案",
+        "text": "{w}抢走了你的午饭"
+      },
+      {
+        "role": "文案",
+        "text": "你刚打开饭盒，一只{w}就冲过来叼走了你的饭团！"
+      },
+      {
+        "role": "文案",
+        "text": "便当被{w}偷吃了"
+      },
+      {
+        "role": "文案",
+        "text": "休息的时候一转身，便当盒已经空了。罪魁祸首{w}正舔着嘴巴看着你。"
+      }
+    ]
+  },
+  {
+    "file": "wild.js",
+    "id": "wild_rare",
+    "type": "travel",
+    "group": "",
+    "weight": "",
+    "repeat": false,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "发现了稀有的{w}！",
+    "lines": [
+      {
+        "role": "文案",
+        "text": "发现了稀有的{w}！"
+      },
+      {
+        "role": "文案",
+        "text": "你揉了揉眼睛——没看错，那是一只很少见的{w}！"
+      },
+      {
+        "role": "文案",
+        "text": "传说中很少见的{w}"
+      },
+      {
+        "role": "文案",
+        "text": "路过的训练家压低声音说：「快看那边！是{w}！我找了它三年了！」"
+      },
+      {
+        "role": "文案",
+        "text": "{w}出现了！"
+      },
+      {
+        "role": "文案",
+        "text": "图鉴发出了「嘀嘀」的提示音——附近有稀有的精灵！一只{w}正站在不远处。"
+      }
+    ]
+  },
+  {
+    "file": "wild.js",
+    "id": "wild_night",
+    "type": "travel",
+    "group": "",
+    "weight": "",
+    "repeat": false,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "（动态生成）",
+    "lines": [
+      {
+        "role": "说明",
+        "text": "开场白按栖息地随机生成，见本文件末尾「野外遭遇通用开场白」。"
+      }
+    ]
+  },
+  {
+    "file": "wild.js",
+    "id": "wild_fishing",
+    "type": "travel",
+    "group": "wild",
+    "weight": "",
+    "repeat": true,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "钓了一下午的鱼，空军了",
+    "lines": [
+      {
+        "role": "标题",
+        "text": "钓了一下午的鱼，空军了"
+      },
+      {
+        "role": "文案",
+        "text": "浮漂一动不动。旁边的老爷爷钓上来三条，冲你笑了笑。"
+      },
+      {
+        "role": "文案",
+        "text": "你钓上来一只旧靴子、两个易拉罐，还有一团水草。"
+      },
+      {
+        "role": "文案",
+        "text": "【${ctx.data.shiny ? '闪光' : ''}${SPECIES[sp].name}】"
+      },
+      {
+        "role": "标题",
+        "text": "钓上来一只{w}！"
+      },
+      {
+        "role": "文案",
+        "text": "浮漂猛地一沉！你用力一拉——钓上来的是{w}！"
+      },
+      {
+        "role": "文案",
+        "text": "钓竿弯成了一张弓。拉上来一看，{w}正咬着鱼钩不放。"
+      },
+      {
+        "role": "文案",
+        "text": "「上钩了！」{w}被拉出了水面，在半空中扑腾着。"
+      },
+      {
+        "role": "文案",
+        "text": "……它只会扑腾。"
+      }
+    ]
+  },
+  {
+    "file": "wild.js",
+    "id": "wild_family",
+    "type": "travel",
+    "group": "wild",
+    "weight": "",
+    "repeat": false,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "{w}和它的妈妈",
+    "lines": [
+      {
+        "role": "标题",
+        "text": "{w}和它的妈妈"
+      },
+      {
+        "role": "正文",
+        "text": "一只小小的{w}跟在妈妈身后，走两步就回头看你一眼。看起来它对你很好奇。"
+      },
+      {
+        "role": "选项",
+        "text": "蹲下来，向它伸出手"
+      },
+      {
+        "role": "选项",
+        "text": "不要拆散它们"
+      },
+      {
+        "role": "标题",
+        "text": "{w}的妈妈把它托付给了你"
+      },
+      {
+        "role": "正文",
+        "text": "小{w}跑过来闻了闻你的手。它的妈妈看了你很久，最后轻轻把它往你这边推了推。${r.text ? '\n' + r.text : ''}"
+      },
+      {
+        "role": "标题",
+        "text": "{w}躲回了妈妈身后"
+      },
+      {
+        "role": "正文",
+        "text": "它的妈妈低吼了一声。你赶紧把手缩了回来。"
+      },
+      {
+        "role": "标题",
+        "text": "目送{w}一家离开"
+      },
+      {
+        "role": "正文",
+        "text": "母子俩慢慢走远了。小{w}回头冲你叫了一声，像是在说再见。"
+      }
+    ]
+  },
+  {
+    "file": "wild.js",
+    "id": "wild_brawl",
+    "type": "travel",
+    "group": "wild",
+    "weight": "",
+    "repeat": false,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "{a}和{b}打起来了",
+    "lines": [
+      {
+        "role": "标题",
+        "text": "{a}和{b}打起来了"
+      },
+      {
+        "role": "正文",
+        "text": "路中间，一只{a}和一只{b}扭打成一团，谁也不让谁。{a}明显快撑不住了。"
+      },
+      {
+        "role": "选项",
+        "text": "帮{a}一把"
+      },
+      {
+        "role": "标签",
+        "text": "战斗"
+      },
+      {
+        "role": "选项",
+        "text": "拿出树果分给它们"
+      },
+      {
+        "role": "选项",
+        "text": "在旁边看热闹"
+      },
+      {
+        "role": "标题",
+        "text": "你挡在了{b}面前"
+      },
+      {
+        "role": "正文",
+        "text": "「住手！」{lead}冲了上去。"
+      },
+      {
+        "role": "标题",
+        "text": "{a}想报答你"
+      },
+      {
+        "role": "正文",
+        "text": "{b}被赶跑了。浑身是伤的{a}一瘸一拐地走过来，把头靠在了你的腿上。它决定跟着你。${r.text ? '\n' + r.text : ''}"
+      },
+      {
+        "role": "标题",
+        "text": "一颗树果化解了战争"
+      },
+      {
+        "role": "正文",
+        "text": "你把橙橙果掰成两半，一只一半。两只精灵愣了一下，开始埋头吃果子，好像忘了刚才在打架。"
+      },
+      {
+        "role": "标题",
+        "text": "你没有树果"
+      },
+      {
+        "role": "正文",
+        "text": "你翻遍背包也没找到树果。两只精灵打着打着，自己累了，各自回家了。"
+      },
+      {
+        "role": "标题",
+        "text": "看了一场精彩的打架"
+      },
+      {
+        "role": "正文",
+        "text": "{a}和{b}打了一个小时，最后握手言和了。{lead}看得津津有味，还学了两招。"
+      }
+    ]
+  },
+  {
+    "file": "wild.js",
+    "id": "wild_egg",
+    "type": "travel",
+    "group": "wild",
+    "weight": "",
+    "repeat": false,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "鸟窝里有一颗蛋",
+    "lines": [
+      {
+        "role": "标题",
+        "text": "鸟窝里有一颗蛋"
+      },
+      {
+        "role": "正文",
+        "text": "路边的树下有一个被风吹落的鸟窝，里面躺着一颗完好的精灵蛋。附近好像没有它的爸爸妈妈。"
+      },
+      {
+        "role": "选项",
+        "text": "带走它，好好照顾"
+      },
+      {
+        "role": "选项",
+        "text": "把鸟窝放回树上"
+      },
+      {
+        "role": "标题",
+        "text": "队伍里多了一颗蛋"
+      },
+      {
+        "role": "正文",
+        "text": "你用围巾把蛋包好放进了背包。它偶尔会轻轻地动一下。${r.text ? '\n' + r.text : ''}"
+      },
+      {
+        "role": "标题",
+        "text": "你把鸟窝放回了树上"
+      },
+      {
+        "role": "正文",
+        "text": "你爬上树，小心翼翼地把鸟窝放回了树杈。下来的时候，你觉得自己今天运气会很好。"
+      }
+    ]
+  },
+  {
+    "file": "wild.js",
+    "id": "wild_dragon",
+    "type": "travel",
+    "group": "",
+    "weight": "",
+    "repeat": false,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "山洞深处的小龙",
+    "lines": [
+      {
+        "role": "文案",
+        "text": "山洞深处的小龙"
+      },
+      {
+        "role": "文案",
+        "text": "洞窟深处，一只{w}正趴在一堆亮晶晶的石头上，用尾巴擦自己的鳞片。"
+      },
+      {
+        "role": "文案",
+        "text": "传说中的幼龙"
+      },
+      {
+        "role": "文案",
+        "text": "岩壁上有一道龙形的影子。你绕过去一看——是一只真正的{w}！"
+      }
+    ]
+  },
+  {
+    "file": "wild.js",
+    "id": "wild_shiny_rumor",
+    "type": "travel",
+    "group": "",
+    "weight": "",
+    "repeat": false,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "听说附近有颜色奇怪的精灵",
+    "lines": [
+      {
+        "role": "文案",
+        "text": "听说附近有颜色奇怪的精灵"
+      },
+      {
+        "role": "文案",
+        "text": "驿站里的人都在说，最近附近有一只颜色很奇怪的精灵。你出门没多久，就遇见了一只{w}。"
+      }
+    ]
+  },
+  {
+    "file": "wild.js",
+    "id": "wild_bug",
+    "type": "travel",
+    "group": "",
+    "weight": "",
+    "repeat": false,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "树叶背面的{w}",
+    "lines": [
+      {
+        "role": "文案",
+        "text": "树叶背面的{w}"
+      },
+      {
+        "role": "文案",
+        "text": "你翻开一片叶子，背面趴着一只{w}。它和你大眼瞪小眼。"
+      },
+      {
+        "role": "文案",
+        "text": "{w}落在了你的帽子上"
+      },
+      {
+        "role": "文案",
+        "text": "有什么东西落在了你的帽子上——一只{w}，看起来很喜欢这里。"
+      }
+    ]
+  },
+  {
+    "file": "wild.js",
+    "id": "wild_whisper",
+    "type": "travel",
+    "group": "",
+    "weight": "",
+    "repeat": false,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "{w}答应了",
+    "lines": [
+      {
+        "role": "文案",
+        "text": "你听见了{w}的心声"
+      },
+      {
+        "role": "文案",
+        "text": "「……你能听见我说话吗？」一只{w}从路边探出头来，「我想看看外面的世界。」"
+      },
+      {
+        "role": "文案",
+        "text": "{w}在向你求助"
+      },
+      {
+        "role": "文案",
+        "text": "你听见一个小小的声音在喊「救命」。一只{w}被卡在了栅栏里。"
+      },
+      {
+        "role": "选项",
+        "text": "「跟我走吧。」"
+      },
+      {
+        "role": "标题",
+        "text": "{w}答应了"
+      },
+      {
+        "role": "正文",
+        "text": "「嗯！」它跳进了你的怀里。${r.text ? '\n' + r.text : ''}"
+      }
+    ]
+  },
+  {
+    "file": "wild.js",
+    "id": "wild_swarm",
+    "type": "travel",
+    "group": "",
+    "weight": "",
+    "repeat": false,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "{w}大量出现！",
+    "lines": [
+      {
+        "role": "文案",
+        "text": "{w}大量出现！"
+      },
+      {
+        "role": "文案",
+        "text": "今天不知道怎么了，{place}到处都是{w}！一只格外大胆的{w}跑到了你面前。"
+      },
+      {
+        "role": "文案",
+        "text": "{w}的迁徙季"
+      },
+      {
+        "role": "文案",
+        "text": "成群的{w}正在迁徙，场面十分壮观。一只掉队的{w}停在了你的脚边。"
+      }
+    ]
+  },
+  {
+    "file": "travel.js",
+    "id": "item_ground",
+    "type": "travel",
+    "group": "item",
+    "weight": "",
+    "repeat": true,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "路边捡到了${ITEMS[it].name}",
+    "lines": [
+      {
+        "role": "文案",
+        "text": "路边捡到了${ITEMS[it].name}"
+      },
+      {
+        "role": "文案",
+        "text": "路边的草丛里有个亮晶晶的东西。你扒开一看，是${got}！"
+      },
+      {
+        "role": "文案",
+        "text": "${ITEMS[it].name}从天而降"
+      },
+      {
+        "role": "文案",
+        "text": "一只飞过的鸟精灵掉下了什么东西，正好砸在你头上——是${got}。"
+      },
+      {
+        "role": "文案",
+        "text": "{lead}找到了${ITEMS[it].name}"
+      },
+      {
+        "role": "文案",
+        "text": "{lead}突然在一块石头旁边刨了起来，刨出了${got}。它得意地看着你。"
+      },
+      {
+        "role": "文案",
+        "text": "被遗忘的${ITEMS[it].name}"
+      },
+      {
+        "role": "文案",
+        "text": "长椅底下有一个被人遗忘的背包，里面只剩下${got}。"
+      },
+      {
+        "role": "文案",
+        "text": "树洞里藏着${ITEMS[it].name}"
+      },
+      {
+        "role": "文案",
+        "text": "你把手伸进树洞摸了摸，摸出了${got}。不知道是谁藏在这里的。"
+      }
+    ]
+  },
+  {
+    "file": "travel.js",
+    "id": "item_tree",
+    "type": "travel",
+    "group": "item",
+    "weight": "",
+    "repeat": true,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "一棵结满果子的大树",
+    "lines": [
+      {
+        "role": "标题",
+        "text": "一棵结满果子的大树"
+      },
+      {
+        "role": "正文",
+        "text": "路边有一棵很大的树，树上好像结了不少东西。"
+      },
+      {
+        "role": "选项",
+        "text": "用力摇一摇"
+      },
+      {
+        "role": "选项",
+        "text": "爬上去看看"
+      },
+      {
+        "role": "选项",
+        "text": "算了，赶路要紧"
+      },
+      {
+        "role": "标题",
+        "text": "树上掉下来一只{w}！"
+      },
+      {
+        "role": "正文",
+        "text": "你一摇，掉下来的不是果子，是一只气呼呼的{w}！"
+      },
+      {
+        "role": "标题",
+        "text": "掉下来一堆橙橙果"
+      },
+      {
+        "role": "正文",
+        "text": "「扑通扑通」，掉了一地果子。你捡到了${ctx.give('berry', n)}。"
+      },
+      {
+        "role": "标题",
+        "text": "树顶上有个鸟窝"
+      },
+      {
+        "role": "正文",
+        "text": "树顶的鸟窝里塞满了鸟精灵收集的宝贝。你挑了一个：${ctx.give(randomItem(ctx))}。"
+      },
+      {
+        "role": "标题",
+        "text": "你从树上摔了下来"
+      },
+      {
+        "role": "正文",
+        "text": "爬到一半，你脚下一滑摔了个屁股墩。{lead}在旁边笑得打滚。"
+      },
+      {
+        "role": "标题",
+        "text": "你没理会那棵树"
+      },
+      {
+        "role": "正文",
+        "text": "树上好像有什么东西在看着你离开。"
+      }
+    ]
+  },
+  {
+    "file": "travel.js",
+    "id": "item_hidden",
+    "type": "travel",
+    "group": "item",
+    "weight": "",
+    "repeat": true,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "图鉴的探测器响了",
+    "lines": [
+      {
+        "role": "标题",
+        "text": "图鉴的探测器响了"
+      },
+      {
+        "role": "正文",
+        "text": "图鉴「嘀嘀嘀」地响个不停。你顺着信号找到了一块松动的地砖，下面藏着${ctx.give(it)}。"
+      },
+      {
+        "role": "标题",
+        "text": "探测器好像坏了"
+      },
+      {
+        "role": "正文",
+        "text": "图鉴的探测器一直在响，但你翻遍了附近也什么都没找到。"
+      }
+    ]
+  },
+  {
+    "file": "travel.js",
+    "id": "item_gift",
+    "type": "travel",
+    "group": "item",
+    "weight": "",
+    "repeat": true,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "${who}送了你东西",
+    "lines": [
+      {
+        "role": "文案",
+        "text": "「小朋友一个人出门在外，拿着吧。」"
+      },
+      {
+        "role": "文案",
+        "text": "「你的精灵真精神！这个送你！」"
+      },
+      {
+        "role": "文案",
+        "text": "一个戴眼镜的研究员"
+      },
+      {
+        "role": "文案",
+        "text": "「帮我个忙，用一下这个，回头告诉我效果。」"
+      },
+      {
+        "role": "文案",
+        "text": "「我孙子也在外面旅行呢……你们都要好好的。」"
+      },
+      {
+        "role": "文案",
+        "text": "「这个给{lead}！」"
+      },
+      {
+        "role": "标题",
+        "text": "${who}送了你东西"
+      },
+      {
+        "role": "正文",
+        "text": "${who}拦住了你。${line}\n你得到了${ctx.give(it)}。"
+      }
+    ]
+  },
+  {
+    "file": "travel.js",
+    "id": "item_vending",
+    "type": "travel",
+    "group": "item",
+    "weight": "",
+    "repeat": true,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "路边的自动贩卖机",
+    "lines": [
+      {
+        "role": "标题",
+        "text": "路边的自动贩卖机"
+      },
+      {
+        "role": "正文",
+        "text": "一台自动贩卖机孤零零地立在路边，上面写着「精灵专用饮料 200 金币」。"
+      },
+      {
+        "role": "选项",
+        "text": "买一瓶（200金币）"
+      },
+      {
+        "role": "选项",
+        "text": "踢它一脚试试"
+      },
+      {
+        "role": "选项",
+        "text": "不渴，走了"
+      },
+      {
+        "role": "标题",
+        "text": "中奖了！再来一瓶！"
+      },
+      {
+        "role": "正文",
+        "text": "贩卖机「叮叮叮」地响了起来，一口气掉出了三瓶饮料。大家喝得很开心。"
+      },
+      {
+        "role": "标题",
+        "text": "和精灵们分了一瓶饮料"
+      },
+      {
+        "role": "正文",
+        "text": "冰冰凉凉的饮料，一人一口。{lead}喝完打了个响亮的嗝。"
+      },
+      {
+        "role": "标题",
+        "text": "踢出了一瓶饮料"
+      },
+      {
+        "role": "正文",
+        "text": "「哐当」一声，掉出来一瓶饮料，还有${ctx.give('berry')}。你环顾四周，确定没人看见。"
+      },
+      {
+        "role": "标题",
+        "text": "脚好疼"
+      },
+      {
+        "role": "正文",
+        "text": "贩卖机纹丝不动。你抱着脚在原地跳了半天，{lead}别过脸去假装不认识你。"
+      },
+      {
+        "role": "标题",
+        "text": "你从贩卖机前走过"
+      },
+      {
+        "role": "正文",
+        "text": "贩卖机的灯闪了闪，好像有点失落。"
+      }
+    ]
+  },
+  {
+    "file": "travel.js",
+    "id": "item_wallet",
+    "type": "travel",
+    "group": "item",
+    "weight": "",
+    "repeat": false,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "捡到了一个钱包",
+    "lines": [
+      {
+        "role": "标题",
+        "text": "捡到了一个钱包"
+      },
+      {
+        "role": "正文",
+        "text": "路边掉着一个鼓鼓的钱包，里面有 ${ctx.data.amt} 金币和一张训练家卡。"
+      },
+      {
+        "role": "选项",
+        "text": "照着卡上的地址送回去"
+      },
+      {
+        "role": "选项",
+        "text": "……就当是捡到的"
+      },
+      {
+        "role": "标题",
+        "text": "把钱包还给了失主"
+      },
+      {
+        "role": "正文",
+        "text": "失主是个粗心的大哥哥，感动得差点哭出来，非要塞给你${gift}。"
+      },
+      {
+        "role": "标题",
+        "text": "多了 ${ctx.data.amt} 金币"
+      },
+      {
+        "role": "正文",
+        "text": "你把钱包揣进了兜里。{lead}一路上都没怎么理你。"
+      }
+    ]
+  },
+  {
+    "file": "travel.js",
+    "id": "item_merchant",
+    "type": "travel",
+    "group": "item",
+    "weight": "",
+    "repeat": false,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "神秘商人的「神奇糖果」",
+    "lines": [
+      {
+        "role": "标题",
+        "text": "神秘商人的「神奇糖果」"
+      },
+      {
+        "role": "正文",
+        "text": "一个裹着斗篷的人凑过来：「小朋友，要不要神奇糖果？吃了马上变强！只要 3000 金币！」${sees ? '\n你注意到他的糖纸上印着「水果硬糖」四个小字。' : ''}"
+      },
+      {
+        "role": "文案",
+        "text": "你注意到他的糖纸上印着「水果硬糖」四个小字。"
+      },
+      {
+        "role": "选项",
+        "text": "买一颗（3000金币）"
+      },
+      {
+        "role": "选项",
+        "text": "揭穿他"
+      },
+      {
+        "role": "选项",
+        "text": "不了谢谢"
+      },
+      {
+        "role": "标题",
+        "text": "居然是真的！"
+      },
+      {
+        "role": "正文",
+        "text": "你半信半疑地拆开包装——真的是${ctx.give('candy')}！商人早就不见了。"
+      },
+      {
+        "role": "标题",
+        "text": "是普通的水果硬糖"
+      },
+      {
+        "role": "正文",
+        "text": "你剥开糖纸，舔了一口。……草莓味的。商人早就跑没影了。"
+      },
+      {
+        "role": "标题",
+        "text": "你揭穿了骗子"
+      },
+      {
+        "role": "正文",
+        "text": "你大声念出了糖纸上的字。周围的人哄笑起来，骗子狼狈地逃走了，慌乱中掉下了${ctx.give('nugget')}。"
+      },
+      {
+        "role": "标题",
+        "text": "你拒绝了神秘商人"
+      },
+      {
+        "role": "正文",
+        "text": "「不识货！」他嘟囔着走开了。"
+      }
+    ]
+  },
+  {
+    "file": "travel.js",
+    "id": "item_lottery",
+    "type": "travel",
+    "group": "item",
+    "weight": "",
+    "repeat": true,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "街边的抽奖摊",
+    "lines": [
+      {
+        "role": "标题",
+        "text": "街边的抽奖摊"
+      },
+      {
+        "role": "正文",
+        "text": "「来来来！抽一次 500 金币！一等奖是传说中的大师球！」"
+      },
+      {
+        "role": "选项",
+        "text": "抽一次（500金币）"
+      },
+      {
+        "role": "选项",
+        "text": "肯定有猫腻，不抽"
+      },
+      {
+        "role": "标题",
+        "text": "一等奖！！！"
+      },
+      {
+        "role": "正文",
+        "text": "摊主的脸都绿了。你拿到了${ctx.give('masterball')}！周围的人都在鼓掌。"
+      },
+      {
+        "role": "标题",
+        "text": "二等奖！"
+      },
+      {
+        "role": "正文",
+        "text": "你抽到了${ctx.give('nugget')}！"
+      },
+      {
+        "role": "标题",
+        "text": "三等奖"
+      },
+      {
+        "role": "正文",
+        "text": "你抽到了${ctx.give('ultraball')}。"
+      },
+      {
+        "role": "标题",
+        "text": "安慰奖"
+      },
+      {
+        "role": "正文",
+        "text": "你抽到了${ctx.give('potion')}。"
+      },
+      {
+        "role": "标题",
+        "text": "谢谢惠顾"
+      },
+      {
+        "role": "正文",
+        "text": "纸条上写着「谢谢惠顾」四个大字。摊主笑得很开心。"
+      },
+      {
+        "role": "标题",
+        "text": "你没有抽奖"
+      },
+      {
+        "role": "正文",
+        "text": "后面那个人抽了十次，什么都没中。你松了口气。"
+      }
+    ]
+  },
+  {
+    "file": "travel.js",
+    "id": "item_gamble",
+    "type": "travel",
+    "group": "item",
+    "weight": "",
+    "repeat": true,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "赌一把？",
+    "lines": [
+      {
+        "role": "标题",
+        "text": "赌一把？"
+      },
+      {
+        "role": "正文",
+        "text": "一个叼着牙签的大叔晃了晃手里的硬币：「猜正反，猜对了翻倍，猜错了归我。押 ${ctx.data.bet} 金币，敢不敢？」"
+      },
+      {
+        "role": "选项",
+        "text": "押正面"
+      },
+      {
+        "role": "选项",
+        "text": "押反面"
+      },
+      {
+        "role": "选项",
+        "text": "不赌"
+      },
+      {
+        "role": "标题",
+        "text": "你没有赌"
+      },
+      {
+        "role": "正文",
+        "text": "大叔耸了耸肩，把硬币抛向下一个路人。"
+      }
+    ]
+  },
+  {
+    "file": "travel.js",
+    "id": "item_fossil",
+    "type": "travel",
+    "group": "item",
+    "weight": "",
+    "repeat": false,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "挖到了一块化石",
+    "lines": [
+      {
+        "role": "标题",
+        "text": "挖到了一块化石"
+      },
+      {
+        "role": "正文",
+        "text": "你被一块石头绊了一下。低头一看，石头上印着一个贝壳一样的花纹——是化石！\n听说有些城市的博物馆能让化石复活。"
+      }
+    ]
+  },
+  {
+    "file": "travel.js",
+    "id": "trainer_route",
+    "type": "travel",
+    "group": "trainer",
+    "weight": "",
+    "repeat": true,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "${tr.cls} ${nm}想和你对战",
+    "lines": [
+      {
+        "role": "文案",
+        "text": "和${name}对上了眼"
+      },
+      {
+        "role": "文案",
+        "text": "${name}拦住了你"
+      },
+      {
+        "role": "文案",
+        "text": "被${name}发现了"
+      },
+      {
+        "role": "文案",
+        "text": "视线对上的那一刻，对战就开始了。"
+      },
+      {
+        "role": "文案",
+        "text": "「站住！训练家的眼神交汇了，就必须对战！」"
+      },
+      {
+        "role": "文案",
+        "text": "你想假装没看见，但对方已经冲过来了。"
+      },
+      {
+        "role": "标题",
+        "text": "${tr.cls} ${nm}想和你对战"
+      },
+      {
+        "role": "正文",
+        "text": "「${ctx.pick(tr.intro)}」"
+      },
+      {
+        "role": "选项",
+        "text": "接受挑战"
+      },
+      {
+        "role": "标签",
+        "text": "战斗"
+      },
+      {
+        "role": "选项",
+        "text": "「下次吧！」"
+      },
+      {
+        "role": "标题",
+        "text": "对战开始！"
+      },
+      {
+        "role": "正文",
+        "text": "{lead}跳到了你面前。"
+      },
+      {
+        "role": "标题",
+        "text": "你婉拒了对战"
+      },
+      {
+        "role": "正文",
+        "text": "${ctx.data.tcls} ${ctx.data.tnm}有点失望：「好吧……下次一定哦！」"
+      },
+      {
+        "role": "标题",
+        "text": "打败了${ctx.data.tname}"
+      },
+      {
+        "role": "正文",
+        "text": "「${ctx.battle_?.spec.foe.winLine || '输了……'}」\n你获得了 ${p} 金币。"
+      },
+      {
+        "role": "标题",
+        "text": "输给了${ctx.data.tname}"
+      },
+      {
+        "role": "正文",
+        "text": "「${ctx.battle_?.spec.foe.loseLine || '哈哈！'}」\n你带着精灵们去了精灵驿站。${ctx.lostMoney ?"
+      }
+    ]
+  },
+  {
+    "file": "travel.js",
+    "id": "trainer_kid",
+    "type": "travel",
+    "group": "trainer",
+    "weight": "",
+    "repeat": false,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "一个小朋友想和你对战",
+    "lines": [
+      {
+        "role": "标题",
+        "text": "一个小朋友想和你对战"
+      },
+      {
+        "role": "正文",
+        "text": "一个比你还小的孩子抱着一只{w}跑过来：「大哥哥/大姐姐！我第一次对战，可以跟我打一场吗？」"
+      },
+      {
+        "role": "选项",
+        "text": "陪他玩玩，悄悄放水"
+      },
+      {
+        "role": "选项",
+        "text": "认真对待每一个对手"
+      },
+      {
+        "role": "标签",
+        "text": "战斗"
+      },
+      {
+        "role": "标题",
+        "text": "小朋友赢了第一场对战"
+      },
+      {
+        "role": "正文",
+        "text": "{lead}演技一流，倒下的时候还翻了个白眼。小朋友高兴得跳了起来：「我赢了！我以后也要成为冠军！」"
+      },
+      {
+        "role": "文案",
+        "text": "我会加油的！"
+      },
+      {
+        "role": "文案",
+        "text": "呜……我还会再来的！"
+      },
+      {
+        "role": "文案",
+        "text": "我、我赢了？！"
+      },
+      {
+        "role": "标题",
+        "text": "认真的对战"
+      },
+      {
+        "role": "正文",
+        "text": "你认真地鞠了一躬：「请多指教。」"
+      },
+      {
+        "role": "标题",
+        "text": "小朋友哭着跑了"
+      },
+      {
+        "role": "正文",
+        "text": "……然后又跑回来，认真地对你说：「谢谢你认真跟我打！我会变强的！」"
+      },
+      {
+        "role": "标题",
+        "text": "居然输给了小朋友"
+      },
+      {
+        "role": "正文",
+        "text": "你看着自己的精灵们，又看了看那个手舞足蹈的小孩，陷入了沉思。"
+      }
+    ]
+  },
+  {
+    "file": "travel.js",
+    "id": "trainer_elite",
+    "type": "travel",
+    "group": "trainer",
+    "weight": "",
+    "repeat": true,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "精英训练家拦住了你",
+    "lines": [
+      {
+        "role": "标题",
+        "text": "精英训练家拦住了你"
+      },
+      {
+        "role": "正文",
+        "text": "「能走到这里，你应该有两下子。让我看看你的实力吧。」\n对方的精灵看起来训练有素。"
+      },
+      {
+        "role": "选项",
+        "text": "接受挑战"
+      },
+      {
+        "role": "标签",
+        "text": "战斗"
+      },
+      {
+        "role": "选项",
+        "text": "今天状态不好，下次吧"
+      },
+      {
+        "role": "标题",
+        "text": "和精英训练家对战"
+      },
+      {
+        "role": "正文",
+        "text": "对方打了个响指，精灵就站到了场地中央。"
+      },
+      {
+        "role": "标题",
+        "text": "你婉拒了挑战"
+      },
+      {
+        "role": "正文",
+        "text": "精英训练家点点头：「明智的选择。」"
+      },
+      {
+        "role": "标题",
+        "text": "战胜了精英训练家"
+      },
+      {
+        "role": "正文",
+        "text": "「……你会成为冠军的。我有预感。」\n对方送给你${g}。和强者的战斗让全队都成长了。"
+      },
+      {
+        "role": "标题",
+        "text": "输给了精英训练家"
+      },
+      {
+        "role": "正文",
+        "text": "「你还差得远。」对方转身离开了。你暗暗记住了他的背影。"
+      }
+    ]
+  },
+  {
+    "file": "travel.js",
+    "id": "town_center",
+    "type": "travel",
+    "group": "town",
+    "weight": "",
+    "repeat": true,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "在精灵驿站休息了一晚",
+    "lines": [
+      {
+        "role": "文案",
+        "text": "听说前面${g.town}的馆主${g.name}擅长${T(g.type)}属性，最好提前准备克制它的精灵。"
+      },
+      {
+        "role": "文案",
+        "text": "一个训练家抱怨：「${g.name}的精灵太强了，我已经输了五次了！」看来是${T(g.type)}属性的。"
+      },
+      {
+        "role": "文案",
+        "text": "驿站的护士小姐说：「去${g.town}的话，记得多带点伤药哦。」"
+      },
+      {
+        "role": "文案",
+        "text": "听说冠军之路的尽头，就是联盟。"
+      },
+      {
+        "role": "标题",
+        "text": "在精灵驿站休息了一晚"
+      },
+      {
+        "role": "正文",
+        "text": "护士小姐把精灵们照顾得很好。大厅里的训练家们在聊天：\n${rumor}"
+      }
+    ]
+  },
+  {
+    "file": "travel.js",
+    "id": "town_shop",
+    "type": "travel",
+    "group": "town",
+    "weight": "",
+    "repeat": true,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "路过一家精灵商店",
+    "lines": [
+      {
+        "role": "文案",
+        "text": "路过一家精灵商店"
+      },
+      {
+        "role": "文案",
+        "text": "镇上的友好商店"
+      },
+      {
+        "role": "正文",
+        "text": "「欢迎光临！」\n你的钱包里有 ${ctx.run.money} 金币。"
+      }
+    ]
+  },
+  {
+    "file": "travel.js",
+    "id": "town_festival",
+    "type": "travel",
+    "group": "town",
+    "weight": "",
+    "repeat": false,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "赶上了{festival}",
+    "lines": [
+      {
+        "role": "标题",
+        "text": "赶上了{festival}"
+      },
+      {
+        "role": "正文",
+        "text": "镇上正在举办{festival}，街上全是小吃摊和游戏摊，到处都是笑声。"
+      },
+      {
+        "role": "选项",
+        "text": "吃遍整条街"
+      },
+      {
+        "role": "选项",
+        "text": "去玩捞鱼游戏"
+      },
+      {
+        "role": "选项",
+        "text": "和精灵们一起跳舞"
+      },
+      {
+        "role": "标题",
+        "text": "吃到撑"
+      },
+      {
+        "role": "正文",
+        "text": "你和精灵们从街头吃到街尾。{food}、烤串、棉花糖……{lead}的肚子圆得像个球。"
+      },
+      {
+        "role": "标题",
+        "text": "捞鱼高手"
+      },
+      {
+        "role": "正文",
+        "text": "你一口气捞了八条！摊主咬着牙送了你${ctx.give(randomItem(ctx))}。"
+      },
+      {
+        "role": "标题",
+        "text": "纸网破了"
+      },
+      {
+        "role": "正文",
+        "text": "纸网一碰水就破了。摊主笑眯眯地递给你第二张：「再来一次？只要一百块哦。」"
+      },
+      {
+        "role": "标题",
+        "text": "跳了一整晚的舞"
+      },
+      {
+        "role": "正文",
+        "text": "你拉着精灵们跳进了跳舞的人群。{lead}跳得比谁都起劲，引来一片掌声。"
+      }
+    ]
+  },
+  {
+    "file": "travel.js",
+    "id": "town_museum",
+    "type": "travel",
+    "group": "town",
+    "weight": "",
+    "repeat": false,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "博物馆的化石复活机",
+    "lines": [
+      {
+        "role": "标题",
+        "text": "博物馆的化石复活机"
+      },
+      {
+        "role": "正文",
+        "text": "博物馆的研究员看到你的化石，眼睛都亮了：「这是远古精灵的化石！我们的新机器可以让它复活！」"
+      },
+      {
+        "role": "选项",
+        "text": "让它复活！"
+      },
+      {
+        "role": "选项",
+        "text": "捐给博物馆"
+      },
+      {
+        "role": "标题",
+        "text": "参观了博物馆"
+      },
+      {
+        "role": "正文",
+        "text": "博物馆里陈列着关于${ctx.R.legend.title}的古老壁画。你看了很久，觉得自己好像懂了点什么。"
+      },
+      {
+        "role": "标题",
+        "text": "远古精灵复活了！"
+      },
+      {
+        "role": "正文",
+        "text": "机器轰鸣了整整一个小时。舱门打开，一只${ctx.nm('087')}迷迷糊糊地爬了出来，好奇地打量着这个世界。${r.text ? '\n' + r.text : ''}"
+      },
+      {
+        "role": "标题",
+        "text": "你把化石捐给了博物馆"
+      },
+      {
+        "role": "正文",
+        "text": "馆长亲自给你颁发了感谢状，还送了你${ctx.give('ultraball', 2)}。化石旁边的展牌上写着你的名字。"
+      }
+    ]
+  },
+  {
+    "file": "travel.js",
+    "id": "town_photo",
+    "type": "travel",
+    "group": "town",
+    "weight": "",
+    "repeat": false,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "在照相馆拍了一张合影",
+    "lines": [
+      {
+        "role": "文案",
+        "text": "在照相馆拍了一张合影"
+      },
+      {
+        "role": "文案",
+        "text": "和伙伴们拍了全家福"
+      },
+      {
+        "role": "正文",
+        "text": "摄影师喊「茄子——」的时候，${ctx.alive.length > 1 ? '大家挤成一团，' : ''}{lead}正好打了个喷嚏。\n这张照片后来一直放在你的背包最里层。"
+      },
+      {
+        "role": "文案",
+        "text": "大家挤成一团，"
+      }
+    ]
+  },
+  {
+    "file": "travel.js",
+    "id": "town_bike",
+    "type": "travel",
+    "group": "town",
+    "weight": "",
+    "repeat": false,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "自行车店",
+    "lines": [
+      {
+        "role": "标题",
+        "text": "自行车店"
+      },
+      {
+        "role": "正文",
+        "text": "橱窗里摆着一辆崭新的自行车，标价 8000 金币。老板说：「参加我们的抽奖，也有机会免费拿走哦！」"
+      },
+      {
+        "role": "选项",
+        "text": "买下来（8000金币）"
+      },
+      {
+        "role": "选项",
+        "text": "抽奖试试"
+      },
+      {
+        "role": "选项",
+        "text": "走路也挺好"
+      },
+      {
+        "role": "标题",
+        "text": "买了一辆自行车！"
+      },
+      {
+        "role": "正文",
+        "text": "你骑上自行车，风从耳边呼啸而过。{lead}蹲在车筐里，耳朵被吹得往后飞。"
+      },
+      {
+        "role": "标题",
+        "text": "抽中了自行车！"
+      },
+      {
+        "role": "正文",
+        "text": "老板的笑容僵在了脸上。你推着新自行车走出了店门。"
+      },
+      {
+        "role": "标题",
+        "text": "没抽中"
+      },
+      {
+        "role": "正文",
+        "text": "老板递给你一张贴纸作为安慰奖。贴纸上画着一辆自行车。"
+      },
+      {
+        "role": "标题",
+        "text": "你离开了自行车店"
+      },
+      {
+        "role": "正文",
+        "text": "走路也挺好，能看到更多风景。"
+      }
+    ]
+  },
+  {
+    "file": "travel.js",
+    "id": "town_library",
+    "type": "travel",
+    "group": "town",
+    "weight": "",
+    "repeat": false,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "在图书馆待了一下午",
+    "lines": [
+      {
+        "role": "标题",
+        "text": "在图书馆待了一下午"
+      },
+      {
+        "role": "文案",
+        "text": "你在图书馆找到一本《${ctx.R.name}传说考》，里面提到了${ctx.R.legend.place}和${ctx.R.legend.title}。"
+      },
+      {
+        "role": "文案",
+        "text": "你读完了一本《属性相克一百问》。原来冰系招式打龙那么疼！"
+      },
+      {
+        "role": "文案",
+        "text": "你在图书馆睡着了，口水差点滴到书上。不过梦里好像学到了点什么。"
+      }
+    ]
+  },
+  {
+    "file": "travel.js",
+    "id": "town_food",
+    "type": "travel",
+    "group": "town",
+    "weight": "",
+    "repeat": true,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "吃到了当地特产",
+    "lines": [
+      {
+        "role": "文案",
+        "text": "吃到了当地特产"
+      },
+      {
+        "role": "文案",
+        "text": "路边小店的招牌菜"
+      },
+      {
+        "role": "文案",
+        "text": "排了一小时队的网红店"
+      },
+      {
+        "role": "文案",
+        "text": "你点了一份{food}。第一口下去，你差点感动得哭出来。{lead}吃得满脸都是。"
+      },
+      {
+        "role": "文案",
+        "text": "小店的老板娘看你们饿得可怜，多给了一大份{food}。"
+      },
+      {
+        "role": "文案",
+        "text": "{food}好吃到你连吃了三份。结账的时候你的表情和{lead}一样僵硬。"
+      }
+    ]
+  },
+  {
+    "file": "travel.js",
+    "id": "town_tv",
+    "type": "travel",
+    "group": "town",
+    "weight": "",
+    "repeat": false,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "电视台在街头采访",
+    "lines": [
+      {
+        "role": "标题",
+        "text": "电视台在街头采访"
+      },
+      {
+        "role": "正文",
+        "text": "一个扛着摄像机的记者把话筒塞到你面前：「请问作为新人训练家，你的梦想是什么？」"
+      },
+      {
+        "role": "选项",
+        "text": "「我要成为冠军！」"
+      },
+      {
+        "role": "选项",
+        "text": "「和伙伴们一起，看遍这个世界。」"
+      },
+      {
+        "role": "选项",
+        "text": "捂着脸逃走"
+      },
+      {
+        "role": "标题",
+        "text": "上了晚间新闻"
+      },
+      {
+        "role": "正文",
+        "text": "当天晚上，你在精灵驿站的电视上看到了自己。妈妈打来电话：「你喊得太大声了，邻居都听到了。」"
+      },
+      {
+        "role": "标题",
+        "text": "你的回答被做成了宣传片"
+      },
+      {
+        "role": "正文",
+        "text": "记者感动得放下了话筒。{lead}在镜头前骄傲地挺起了胸。"
+      },
+      {
+        "role": "标题",
+        "text": "你逃走了"
+      },
+      {
+        "role": "正文",
+        "text": "后来那段视频在网上火了，标题是「新人训练家社恐现场」。"
+      }
+    ]
+  },
+  {
+    "file": "travel.js",
+    "id": "life_lost",
+    "type": "travel",
+    "group": "life",
+    "weight": "",
+    "repeat": true,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "迷路了，发现了秘密基地",
+    "lines": [
+      {
+        "role": "标题",
+        "text": "迷路了，发现了秘密基地"
+      },
+      {
+        "role": "正文",
+        "text": "你在${ctx.seg.place}绕了三圈，误打误撞走进了一个隐秘的山洞。洞里有人留下了${ctx.give(randomItem(ctx))}和一张字条：「祝你好运。」"
+      },
+      {
+        "role": "标题",
+        "text": "迷路了，遇到了{w}"
+      },
+      {
+        "role": "正文",
+        "text": "「这里刚才是不是来过？」你第四次经过同一棵树的时候，一只{w}从树后探出了头。"
+      }
+    ]
+  },
+  {
+    "file": "travel.js",
+    "id": "life_rain",
+    "type": "travel",
+    "group": "life",
+    "weight": "",
+    "repeat": false,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "突然下起了大雨",
+    "lines": [
+      {
+        "role": "文案",
+        "text": "只有${ctx.mn(water)}高兴地冲进雨里打滚。"
+      },
+      {
+        "role": "文案",
+        "text": "${ctx.mn(fire)}缩在你怀里，尾巴上的火苗一跳一跳的，你的衣服很快就干了。"
+      },
+      {
+        "role": "标题",
+        "text": "突然下起了大雨"
+      },
+      {
+        "role": "正文",
+        "text": "你和精灵们躲在一棵大树下，听雨声噼里啪啦。${extra}\n雨停的时候，天上挂着一道彩虹。"
+      }
+    ]
+  },
+  {
+    "file": "travel.js",
+    "id": "life_mom",
+    "type": "travel",
+    "group": "life",
+    "weight": "",
+    "repeat": true,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "妈妈打来了电话",
+    "lines": [
+      {
+        "role": "标题",
+        "text": "妈妈打来了电话"
+      },
+      {
+        "role": "正文",
+        "text": "「{player}，吃饭了没？衣服带够了吗？钱够不够花？」"
+      },
+      {
+        "role": "选项",
+        "text": "聊了一个小时"
+      },
+      {
+        "role": "选项",
+        "text": "「妈，其实我有点缺钱……」"
+      },
+      {
+        "role": "选项",
+        "text": "「在忙！先挂了！」"
+      },
+      {
+        "role": "标题",
+        "text": "和妈妈聊了很久"
+      },
+      {
+        "role": "正文",
+        "text": "你说了一路上的事，妈妈在电话那头笑个不停。挂电话前她说：「家里的饭随时给你留着。」"
+      },
+      {
+        "role": "标题",
+        "text": "妈妈转来了 ${m} 金币"
+      },
+      {
+        "role": "正文",
+        "text": "「省着点花！」\n过了一会儿，又转来一条语音：「……不够再跟妈妈说。」"
+      },
+      {
+        "role": "标题",
+        "text": "你挂了电话"
+      },
+      {
+        "role": "正文",
+        "text": "挂掉电话之后，你看着屏幕发了一会儿呆。"
+      }
+    ]
+  },
+  {
+    "file": "travel.js",
+    "id": "life_hat",
+    "type": "travel",
+    "group": "life",
+    "weight": "",
+    "repeat": false,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "${SPECIES[flyer.sp].name}帮你追回了帽子",
+    "lines": [
+      {
+        "role": "标题",
+        "text": "${SPECIES[flyer.sp].name}帮你追回了帽子"
+      },
+      {
+        "role": "正文",
+        "text": "一阵大风把你的帽子吹上了天。${ctx.mn(flyer)}「嗖」地飞了出去，叼着帽子回来了，还顺便叼回了${ctx.give(randomItem(ctx))}。"
+      },
+      {
+        "role": "标题",
+        "text": "帽子被风吹走了"
+      },
+      {
+        "role": "正文",
+        "text": "你追着帽子跑了两公里，最后在一只野生精灵的窝里找到了它。帽子上多了几根羽毛，还挺好看的。"
+      }
+    ]
+  },
+  {
+    "file": "travel.js",
+    "id": "life_mushroom",
+    "type": "travel",
+    "group": "life",
+    "weight": "",
+    "repeat": false,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "路边长着一丛漂亮的蘑菇",
+    "lines": [
+      {
+        "role": "标题",
+        "text": "路边长着一丛漂亮的蘑菇"
+      },
+      {
+        "role": "正文",
+        "text": "红色的伞盖上有白色的斑点，看起来非常……好吃？"
+      },
+      {
+        "role": "选项",
+        "text": "尝一口"
+      },
+      {
+        "role": "选项",
+        "text": "越漂亮的蘑菇越危险"
+      },
+      {
+        "role": "标题",
+        "text": "意外地好吃"
+      },
+      {
+        "role": "正文",
+        "text": "居然是可以吃的蘑菇！你和精灵们美美地吃了一顿。"
+      },
+      {
+        "role": "标题",
+        "text": "你看见了小人在跳舞"
+      },
+      {
+        "role": "正文",
+        "text": "吃完以后，你看见一群小人围着你跳舞，还看见{lead}在说人话。你在原地躺了一下午。\n……智慧-1，勇气+1。"
+      },
+      {
+        "role": "标题",
+        "text": "你忍住了"
+      },
+      {
+        "role": "正文",
+        "text": "后来村口卖草药的老婆婆听你描述完，摇了摇头：「那种我见过，吃了会看见小人跳舞的。」\n还好没吃。"
+      }
+    ]
+  },
+  {
+    "file": "travel.js",
+    "id": "life_campfire",
+    "type": "travel",
+    "group": "bond",
+    "weight": "",
+    "repeat": true,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "篝火边的夜晚",
+    "lines": [
+      {
+        "role": "文案",
+        "text": "篝火边的夜晚"
+      },
+      {
+        "role": "文案",
+        "text": "星空下的营火"
+      },
+      {
+        "role": "文案",
+        "text": "你们在${ctx.seg.place}扎了营。篝火噼啪作响，${ctx.mn(m)}靠在你身边睡着了。你看着火光，想起了出发那天的事。"
+      },
+      {
+        "role": "文案",
+        "text": "你烤了几颗橙橙果，分给大家。${ctx.mn(m)}烫得直吐舌头，还是吃了个精光。"
+      },
+      {
+        "role": "文案",
+        "text": "夜里有点冷，精灵们一只接一只地挤进了你的睡袋。最后你被挤到了睡袋外面。"
+      }
+    ]
+  },
+  {
+    "file": "travel.js",
+    "id": "life_stars",
+    "type": "travel",
+    "group": "life",
+    "weight": "",
+    "repeat": false,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "躺在草地上看星星",
+    "lines": [
+      {
+        "role": "标题",
+        "text": "躺在草地上看星星"
+      },
+      {
+        "role": "正文",
+        "text": "这里的夜空干净得能看见银河。一颗流星划过的时候，你偷偷许了个愿。\n运气+1。"
+      }
+    ]
+  },
+  {
+    "file": "travel.js",
+    "id": "life_scam",
+    "type": "travel",
+    "group": "life",
+    "weight": "",
+    "repeat": false,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "你识破了碰瓷的",
+    "lines": [
+      {
+        "role": "标题",
+        "text": "你识破了碰瓷的"
+      },
+      {
+        "role": "正文",
+        "text": "一个人在你面前「哎哟」一声倒在地上：「你的精灵撞到我了！赔钱！」\n你淡定地指了指路边的摄像头。他爬起来就跑，比你的精灵还快。"
+      },
+      {
+        "role": "标题",
+        "text": "被碰瓷了，赔了 ${m} 金币"
+      },
+      {
+        "role": "正文",
+        "text": "一个人在你面前「哎哟」一声倒在地上：「你的精灵撞到我了！」\n你稀里糊涂地赔了钱。走出老远，{lead}才委屈地叫了一声——它根本没碰到那个人。"
+      }
+    ]
+  },
+  {
+    "file": "travel.js",
+    "id": "life_granny",
+    "type": "travel",
+    "group": "life",
+    "weight": "",
+    "repeat": false,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "提着大包小包的老奶奶",
+    "lines": [
+      {
+        "role": "标题",
+        "text": "提着大包小包的老奶奶"
+      },
+      {
+        "role": "正文",
+        "text": "一位老奶奶提着两大袋东西，走几步就要歇一歇。"
+      },
+      {
+        "role": "选项",
+        "text": "帮她提回家"
+      },
+      {
+        "role": "选项",
+        "text": "还要赶路"
+      },
+      {
+        "role": "标题",
+        "text": "老奶奶请你吃了饭"
+      },
+      {
+        "role": "正文",
+        "text": "老奶奶家在山坡上，你提着东西爬了半个小时。她做了一桌子菜，临走还塞给你${g}：「我年轻的时候也是训练家呢。」"
+      },
+      {
+        "role": "标题",
+        "text": "你从老奶奶身边走过"
+      },
+      {
+        "role": "正文",
+        "text": "走了一段路，你回头看了一眼。一个路过的小孩正在帮她提袋子。"
+      }
+    ]
+  },
+  {
+    "file": "travel.js",
+    "id": "life_sick",
+    "type": "travel",
+    "group": "bond",
+    "weight": "",
+    "repeat": false,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "{m}生病了",
+    "lines": [
+      {
+        "role": "标题",
+        "text": "{m}生病了"
+      },
+      {
+        "role": "正文",
+        "text": "早上起来，{m}一直蔫蔫的，鼻子烫烫的，饭也不吃。"
+      },
+      {
+        "role": "选项",
+        "text": "守着它一整夜"
+      },
+      {
+        "role": "选项",
+        "text": "去镇上买药（800金币）"
+      },
+      {
+        "role": "标题",
+        "text": "{m}好起来了"
+      },
+      {
+        "role": "正文",
+        "text": "你一整夜没合眼，一会儿换冷毛巾，一会儿喂水。天亮的时候，{m}舔了舔你的手。它的眼神不一样了。"
+      },
+      {
+        "role": "标题",
+        "text": "{m}吃了药，很快就好了"
+      },
+      {
+        "role": "正文",
+        "text": "药很苦，{m}皱着脸吞了下去。第二天就又活蹦乱跳了。"
+      }
+    ]
+  },
+  {
+    "file": "travel.js",
+    "id": "life_diary",
+    "type": "travel",
+    "group": "life",
+    "weight": "",
+    "repeat": false,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "写了一篇旅行日记",
+    "lines": [
+      {
+        "role": "标题",
+        "text": "写了一篇旅行日记"
+      },
+      {
+        "role": "正文",
+        "text": "「今天是出发后的第${30 + ctx.tier * 17 + ctx.ri(0, 9)}天。我们已经拿到了${ctx.tier}枚徽章，赢了${s.wins}场对战，认识了${s.caught}个新伙伴。\n${ctx.pick(['{lead}今天又偷吃了我的饭团。', '有时候会想家，但看到大家就不想了。', '我好像比出发的时候勇敢了一点点。', '明天也要加油。'])}」"
+      },
+      {
+        "role": "文案",
+        "text": "{lead}今天又偷吃了我的饭团。"
+      },
+      {
+        "role": "文案",
+        "text": "有时候会想家，但看到大家就不想了。"
+      },
+      {
+        "role": "文案",
+        "text": "我好像比出发的时候勇敢了一点点。"
+      },
+      {
+        "role": "文案",
+        "text": "明天也要加油。"
+      }
+    ]
+  },
+  {
+    "file": "travel.js",
+    "id": "life_influencer",
+    "type": "travel",
+    "group": "life",
+    "weight": "",
+    "repeat": false,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "网红想拍你的精灵",
+    "lines": [
+      {
+        "role": "标题",
+        "text": "网红想拍你的精灵"
+      },
+      {
+        "role": "正文",
+        "text": "一个举着自拍杆的人尖叫着跑过来：「天哪！你的{lead}好可爱！可以给我的直播间打个招呼吗？」"
+      },
+      {
+        "role": "选项",
+        "text": "让{lead}营业一下"
+      },
+      {
+        "role": "选项",
+        "text": "我们不拍照"
+      },
+      {
+        "role": "标题",
+        "text": "{lead}火了"
+      },
+      {
+        "role": "正文",
+        "text": "{lead}对着镜头歪了歪头，直播间瞬间刷屏。网红硬塞给你 ${m} 金币的「出场费」。"
+      },
+      {
+        "role": "标题",
+        "text": "你拒绝了拍照"
+      },
+      {
+        "role": "正文",
+        "text": "网红失望地走了。{lead}看起来有点遗憾。"
+      }
+    ]
+  },
+  {
+    "file": "travel.js",
+    "id": "life_dream",
+    "type": "travel",
+    "group": "life",
+    "weight": "",
+    "repeat": false,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "梦见了另一个世界的自己",
+    "lines": [
+      {
+        "role": "标题",
+        "text": "梦见了另一个世界的自己"
+      },
+      {
+        "role": "正文",
+        "text": "梦里，你站在冠军之座上，身边是长大了的${ctx.mn(leg)}。醒来的时候，它正趴在你胸口，睡得很香。"
+      },
+      {
+        "role": "标题",
+        "text": "一个很长的梦"
+      },
+      {
+        "role": "正文",
+        "text": "你梦见自己曾经走过这条路，在某个地方成为了冠军。醒来以后，那种感觉一直没有消失。"
+      }
+    ]
+  },
+  {
+    "file": "travel.js",
+    "id": "life_bridge",
+    "type": "travel",
+    "group": "life",
+    "weight": "",
+    "repeat": false,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "前面的桥断了",
+    "lines": [
+      {
+        "role": "标题",
+        "text": "前面的桥断了"
+      },
+      {
+        "role": "正文",
+        "text": "暴雨冲垮了木桥，河水哗哗地流。绕路要多走一整天。"
+      },
+      {
+        "role": "选项",
+        "text": "让${ctx.mn(water)}驮你游过去"
+      },
+      {
+        "role": "选项",
+        "text": "让${ctx.mn(fly)}带你飞过去"
+      },
+      {
+        "role": "选项",
+        "text": "老老实实绕路"
+      },
+      {
+        "role": "选项",
+        "text": "助跑，跳过去！"
+      },
+      {
+        "role": "标题",
+        "text": "游过了河"
+      },
+      {
+        "role": "正文",
+        "text": "你趴在精灵背上，河水打湿了衣服。上岸以后，大家一起晒了一下午太阳。"
+      },
+      {
+        "role": "标题",
+        "text": "飞过了河"
+      },
+      {
+        "role": "正文",
+        "text": "风从耳边呼啸而过。你第一次从天上看到了这片土地的样子。"
+      },
+      {
+        "role": "标题",
+        "text": "绕路时遇到了{w}"
+      },
+      {
+        "role": "正文",
+        "text": "绕路虽然远，但风景很好。走到一半，一只{w}从路边跳了出来。"
+      },
+      {
+        "role": "标题",
+        "text": "你跳过去了！"
+      },
+      {
+        "role": "正文",
+        "text": "你在空中划出一道漂亮的弧线，稳稳落地。精灵们目瞪口呆。"
+      },
+      {
+        "role": "标题",
+        "text": "你掉进了河里"
+      },
+      {
+        "role": "正文",
+        "text": "「扑通！」你被冲到下游，爬上岸的时候背包里全是水。精灵们一路追着你跑，吓坏了。"
+      }
+    ]
+  },
+  {
+    "file": "travel.js",
+    "id": "life_airhead",
+    "type": "travel",
+    "group": "life",
+    "weight": "",
+    "repeat": true,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "对着石头扔了精灵球",
+    "lines": [
+      {
+        "role": "文案",
+        "text": "对着石头扔了精灵球"
+      },
+      {
+        "role": "文案",
+        "text": "你看到一块长得很像精灵的石头，激动地扔出了精灵球。石头没有反应。你又扔了一个。"
+      },
+      {
+        "role": "文案",
+        "text": "你走了一整天，发现自己回到了昨天出发的地方。{lead}看着你，欲言又止。"
+      },
+      {
+        "role": "文案",
+        "text": "把伤药当饮料喝了"
+      },
+      {
+        "role": "文案",
+        "text": "你口渴，拿起一瓶东西就喝了。……原来是伤药。你感觉自己的伤口愈合了（虽然本来就没有伤口）。"
+      },
+      {
+        "role": "文案",
+        "text": "和稻草人聊了半天"
+      },
+      {
+        "role": "文案",
+        "text": "你向一个人问路，聊了半天才发现那是个稻草人。稻草人好像对你眨了眨眼。"
+      },
+      {
+        "role": "文案",
+        "text": "把地图拿反了"
+      },
+      {
+        "role": "文案",
+        "text": "你一直觉得这张地图画错了，直到一个小孩帮你把它转了过来。"
+      }
+    ]
+  },
+  {
+    "file": "travel.js",
+    "id": "life_unlucky",
+    "type": "travel",
+    "group": "life",
+    "weight": "",
+    "repeat": true,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "被鸟精灵拉了一头",
+    "lines": [
+      {
+        "role": "文案",
+        "text": "被鸟精灵拉了一头"
+      },
+      {
+        "role": "文案",
+        "text": "你抬头看了一眼天空。这是你今天犯的最大的错误。"
+      },
+      {
+        "role": "文案",
+        "text": "刚买的新鞋，一脚踩进了泥坑。拔出来的时候，鞋留在了坑里。"
+      },
+      {
+        "role": "文案",
+        "text": "钱包被精灵叼走了"
+      },
+      {
+        "role": "文案",
+        "text": "一只野生精灵叼走了你的钱包，在你面前把它埋进了土里。你挖了一个小时才找回来。"
+      },
+      {
+        "role": "文案",
+        "text": "晴天，一道雷劈在你脚边。你的头发竖了一整天。"
+      },
+      {
+        "role": "文案",
+        "text": "倒霉的事经历多了，人也变得坚强了。勇气+1。"
+      }
+    ]
+  },
+  {
+    "file": "travel.js",
+    "id": "life_fan",
+    "type": "travel",
+    "group": "life",
+    "weight": "",
+    "repeat": false,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "有人认出了你",
+    "lines": [
+      {
+        "role": "标题",
+        "text": "有人认出了你"
+      },
+      {
+        "role": "正文",
+        "text": "「你、你是那个拿到${ctx.tier}枚徽章的{player}吗？可以给我签个名吗？」\n你在一个小朋友的帽子上签了名。{lead}也按了个爪印。"
+      }
+    ]
+  },
+  {
+    "file": "travel.js",
+    "id": "life_cook",
+    "type": "travel",
+    "group": "bond",
+    "weight": "",
+    "repeat": false,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "给大家做了一锅咖喱",
+    "lines": [
+      {
+        "role": "标题",
+        "text": "给大家做了一锅咖喱"
+      },
+      {
+        "role": "正文",
+        "text": "你在野外支起锅，煮了一大锅咖喱。精灵们围成一圈，吃得连锅都舔干净了。"
+      },
+      {
+        "role": "标题",
+        "text": "咖喱煮糊了"
+      },
+      {
+        "role": "正文",
+        "text": "你煮的咖喱冒着黑烟。精灵们闻了闻，默默地吃完了。……它们真的很爱你。"
+      }
+    ]
+  },
+  {
+    "file": "travel.js",
+    "id": "walk_plain",
+    "type": "travel",
+    "group": "life",
+    "weight": "",
+    "repeat": true,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "今天什么特别的事都没有发生。你们走了很远的路，看了很好的风景。",
+    "lines": [
+      {
+        "role": "文案",
+        "text": "今天什么特别的事都没有发生。你们走了很远的路，看了很好的风景。"
+      },
+      {
+        "role": "文案",
+        "text": "{lead}一路上都在追蝴蝶。你在后面慢慢地走，觉得这样也挺好。"
+      },
+      {
+        "role": "文案",
+        "text": "${ctx.seg.place}的风景很好。你们停下来休息了好几次。"
+      }
+    ]
+  },
+  {
+    "file": "travel.js",
+    "id": "bond_groom",
+    "type": "travel",
+    "group": "bond",
+    "weight": "",
+    "repeat": true,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "给${SPECIES[m.sp].name}梳毛",
+    "lines": [
+      {
+        "role": "标题",
+        "text": "给${SPECIES[m.sp].name}梳毛"
+      },
+      {
+        "role": "文案",
+        "text": "你给${ctx.mn(m)}梳了半个小时的毛（或者擦了半个小时的壳）。它舒服得发出了呼噜声。"
+      },
+      {
+        "role": "文案",
+        "text": "${ctx.mn(m)}主动把梳子叼到了你面前。看来它很喜欢这个时间。"
+      }
+    ]
+  },
+  {
+    "file": "travel.js",
+    "id": "bond_save",
+    "type": "travel",
+    "group": "bond",
+    "weight": "",
+    "repeat": false,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "${SPECIES[m.sp].name}保护了你",
+    "lines": [
+      {
+        "role": "标题",
+        "text": "${SPECIES[m.sp].name}保护了你"
+      },
+      {
+        "role": "文案",
+        "text": "山上突然滚下一块大石头。千钧一发之际，${ctx.mn(m)}扑过来把你撞开了。它摔破了膝盖，却还在冲你摇尾巴。"
+      },
+      {
+        "role": "文案",
+        "text": "一群野生精灵围了上来。${ctx.mn(m)}挡在你前面，发出了你从没听过的吼声。它们被吓跑了。"
+      }
+    ]
+  },
+  {
+    "file": "travel.js",
+    "id": "bond_gift",
+    "type": "travel",
+    "group": "bond",
+    "weight": "",
+    "repeat": true,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "${SPECIES[m.sp].name}送了你礼物",
+    "lines": [
+      {
+        "role": "标题",
+        "text": "${SPECIES[m.sp].name}送了你礼物"
+      },
+      {
+        "role": "正文",
+        "text": "早上醒来，你的枕边放着${ctx.give(it)}。${ctx.mn(m)}假装在看别处，尾巴却摇个不停。"
+      }
+    ]
+  },
+  {
+    "file": "travel.js",
+    "id": "bond_starter",
+    "type": "travel",
+    "group": "bond",
+    "weight": "",
+    "repeat": false,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "和${SPECIES[s.sp].name}的回忆",
+    "lines": [
+      {
+        "role": "标题",
+        "text": "和${SPECIES[s.sp].name}的回忆"
+      },
+      {
+        "role": "正文",
+        "text": "晚上，${ctx.mn(s)}翻出了一样东西——是你们在研究所第一次见面时的那颗精灵球。\n你突然想起，那时候它才那么小。"
+      }
+    ]
+  },
+  {
+    "file": "travel.js",
+    "id": "bond_jealous",
+    "type": "travel",
+    "group": "bond",
+    "weight": "",
+    "repeat": false,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "{a}和{b}吃醋了",
+    "lines": [
+      {
+        "role": "标题",
+        "text": "{a}和{b}吃醋了"
+      },
+      {
+        "role": "正文",
+        "text": "你刚摸了摸{a}的头，{b}就气鼓鼓地扭过了身子。现在两只精灵谁也不理谁。"
+      },
+      {
+        "role": "选项",
+        "text": "一手一个，同时摸"
+      },
+      {
+        "role": "选项",
+        "text": "拿出零食分给它们"
+      },
+      {
+        "role": "标题",
+        "text": "和好了"
+      },
+      {
+        "role": "正文",
+        "text": "两只精灵被你同时摸着，渐渐地都眯起了眼睛，最后靠在一起睡着了。"
+      },
+      {
+        "role": "标题",
+        "text": "零食解决一切"
+      },
+      {
+        "role": "正文",
+        "text": "你掏出零食，两只精灵立刻忘了刚才的事。"
+      }
+    ]
+  },
+  {
+    "file": "travel.js",
+    "id": "train_waterfall",
+    "type": "travel",
+    "group": "train",
+    "weight": "",
+    "repeat": false,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "一道巨大的瀑布",
+    "lines": [
+      {
+        "role": "标题",
+        "text": "一道巨大的瀑布"
+      },
+      {
+        "role": "正文",
+        "text": "瀑布从几十米高的地方砸下来，水声震耳欲聋。听说站在瀑布下修行，能让精灵变强。"
+      },
+      {
+        "role": "选项",
+        "text": "带大家去瀑布下特训"
+      },
+      {
+        "role": "选项",
+        "text": "远远看看就好"
+      },
+      {
+        "role": "标题",
+        "text": "瀑布特训"
+      },
+      {
+        "role": "正文",
+        "text": "你们在瀑布下站了一整天。第二天全身酸痛，但大家的眼神都变了。\n全队变强了！"
+      },
+      {
+        "role": "标题",
+        "text": "瀑布边的彩虹"
+      },
+      {
+        "role": "正文",
+        "text": "阳光照在水雾上，瀑布前挂着一道彩虹。你拍了张照片。"
+      }
+    ]
+  },
+  {
+    "file": "travel.js",
+    "id": "train_master",
+    "type": "travel",
+    "group": "train",
+    "weight": "",
+    "repeat": false,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "隐居的老师傅",
+    "lines": [
+      {
+        "role": "标题",
+        "text": "隐居的老师傅"
+      },
+      {
+        "role": "正文",
+        "text": "山脚下的小屋里住着一位老师傅。他看了看你的精灵：「底子不错，就是火候不够。交 ${cost} 金币，老夫指点你三天。」"
+      },
+      {
+        "role": "选项",
+        "text": "拜师（${cost}金币）"
+      },
+      {
+        "role": "选项",
+        "text": "「师傅，我没钱……」"
+      },
+      {
+        "role": "选项",
+        "text": "谢谢，不用了"
+      },
+      {
+        "role": "标题",
+        "text": "跟着老师傅修行了三天"
+      },
+      {
+        "role": "正文",
+        "text": "三天里你每天天不亮就起来挑水、劈柴、陪精灵对练。下山的时候，大家都脱胎换骨了。"
+      },
+      {
+        "role": "标题",
+        "text": "老师傅心软了"
+      },
+      {
+        "role": "正文",
+        "text": "「……罢了罢了，看你顺眼。」老师傅免费指点了你三天。"
+      },
+      {
+        "role": "标题",
+        "text": "老师傅关上了门"
+      },
+      {
+        "role": "正文",
+        "text": "「没钱就去挣！」门「砰」地关上了。"
+      },
+      {
+        "role": "标题",
+        "text": "你谢绝了老师傅"
+      },
+      {
+        "role": "正文",
+        "text": "老师傅哼了一声：「年轻人，总有一天你会回来的。」"
+      }
+    ]
+  },
+  {
+    "file": "travel.js",
+    "id": "train_rest",
+    "type": "travel",
+    "group": "train",
+    "weight": "",
+    "repeat": false,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "大家看起来有点累",
+    "lines": [
+      {
+        "role": "标题",
+        "text": "大家看起来有点累"
+      },
+      {
+        "role": "正文",
+        "text": "连续赶了好几天路，精灵们走路都开始打晃了。"
+      },
+      {
+        "role": "选项",
+        "text": "休息一天"
+      },
+      {
+        "role": "选项",
+        "text": "咬咬牙，继续特训"
+      },
+      {
+        "role": "标题",
+        "text": "休息了一整天"
+      },
+      {
+        "role": "正文",
+        "text": "你们在草地上躺了一天，什么都没干。这是旅途中最舒服的一天。"
+      },
+      {
+        "role": "标题",
+        "text": "咬牙坚持特训"
+      },
+      {
+        "role": "正文",
+        "text": "大家都累得够呛，但确实变强了。只是晚上吃饭的时候，没有谁理你。"
+      }
+    ]
+  },
+  {
+    "file": "travel.js",
+    "id": "train_candy",
+    "type": "travel",
+    "group": "train",
+    "weight": "",
+    "repeat": false,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "捡到了神奇糖果",
+    "lines": [
+      {
+        "role": "标题",
+        "text": "捡到了神奇糖果"
+      },
+      {
+        "role": "正文",
+        "text": "一颗包装精美的糖果躺在路边，糖纸上印着「神奇」两个字。你得到了${ctx.give('candy')}！\n（可以在背包里使用）"
+      },
+      {
+        "role": "标题",
+        "text": "赢了 ${bet} 金币！"
+      },
+      {
+        "role": "正文",
+        "text": "硬币落在手背上——你猜对了！大叔咂了咂嘴，把钱数给了你。"
+      },
+      {
+        "role": "标题",
+        "text": "输了 ${bet} 金币"
+      },
+      {
+        "role": "正文",
+        "text": "硬币落地。大叔笑眯眯地把钱揣进兜里：「再来一把？」"
+      }
+    ]
+  },
+  {
+    "file": "party.js",
+    "id": "party_trade",
+    "type": "travel",
+    "group": "party",
+    "weight": "",
+    "repeat": true,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "有人想用{b}换你的{a}",
+    "lines": [
+      {
+        "role": "标题",
+        "text": "有人想用{b}换你的{a}"
+      },
+      {
+        "role": "文案",
+        "text": "一个戴帽子的训练家盯着你的{a}看了半天：「我一直想要一只{a}！用我的{b}跟你换，怎么样？」"
+      },
+      {
+        "role": "文案",
+        "text": "精灵驿站里，一个外地来的女孩小声问你：「我的{b}想去旅行，你的{a}想不想留在这里？我们换一下好不好？」"
+      },
+      {
+        "role": "选项",
+        "text": "交换！"
+      },
+      {
+        "role": "选项",
+        "text": "{a}是我重要的伙伴"
+      },
+      {
+        "role": "标题",
+        "text": "交换取消了"
+      },
+      {
+        "role": "正文",
+        "text": "对方等不及先走了。"
+      },
+      {
+        "role": "标题",
+        "text": "{a}换成了{b}"
+      },
+      {
+        "role": "正文",
+        "text": "交换完成。{a}被新主人抱在怀里，回头看了你一眼。\n{b}有点紧张地站在你面前。以后请多指教了。${r.text ? '\n' + r.text : ''}"
+      },
+      {
+        "role": "标题",
+        "text": "你拒绝了交换"
+      },
+      {
+        "role": "正文",
+        "text": "{a}好像听懂了，蹭着你的腿不肯离开。"
+      }
+    ]
+  },
+  {
+    "file": "party.js",
+    "id": "party_child",
+    "type": "travel",
+    "group": "party",
+    "weight": "",
+    "repeat": false,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "病床上的小女孩喜欢{m}",
+    "lines": [
+      {
+        "role": "标题",
+        "text": "病床上的小女孩喜欢{m}"
+      },
+      {
+        "role": "正文",
+        "text": "镇上的医院里，一个住院很久的小女孩一看到{m}就笑了。护士说，她已经很久没有笑过了。\n小女孩的妈妈犹豫着开口：「能不能……让它陪陪她？」"
+      },
+      {
+        "role": "选项",
+        "text": "把{m}留给她"
+      },
+      {
+        "role": "选项",
+        "text": "每天带{m}来看她"
+      },
+      {
+        "role": "选项",
+        "text": "对不起……"
+      },
+      {
+        "role": "文案",
+        "text": "送给了小女孩"
+      },
+      {
+        "role": "标题",
+        "text": "{m}留在了小女孩身边"
+      },
+      {
+        "role": "正文",
+        "text": "你把{m}的精灵球放在了小女孩的手心里。{m}跳上病床，蜷在她身边。\n走出医院的时候，小女孩的妈妈追出来，塞给你${ctx.give('ultraball', 2)}。你没有回头，怕自己会哭。"
+      },
+      {
+        "role": "标题",
+        "text": "陪小女孩玩了三天"
+      },
+      {
+        "role": "正文",
+        "text": "你在镇上多住了三天，每天都带{m}去医院。第三天，小女孩已经能下床走路了。"
+      },
+      {
+        "role": "标题",
+        "text": "你带着{m}离开了"
+      },
+      {
+        "role": "正文",
+        "text": "小女孩冲你们挥了挥手。{m}在门口站了很久。"
+      }
+    ]
+  },
+  {
+    "file": "party.js",
+    "id": "party_family",
+    "type": "travel",
+    "group": "party",
+    "weight": "",
+    "repeat": false,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "{m}的族群在呼唤它",
+    "lines": [
+      {
+        "role": "标题",
+        "text": "{m}的族群在呼唤它"
+      },
+      {
+        "role": "正文",
+        "text": "一群和{m}同族的野生精灵出现在路边，冲着它叫个不停。{m}看看它们，又看看你。"
+      },
+      {
+        "role": "选项",
+        "text": "「去吧，回到它们身边。」"
+      },
+      {
+        "role": "选项",
+        "text": "轻轻抱住{m}"
+      },
+      {
+        "role": "标题",
+        "text": "{m}回到了族群"
+      },
+      {
+        "role": "正文",
+        "text": "{m}走了几步，又跑回来用头顶了顶你的手。然后它转过身，跟着族群消失在了远方。"
+      },
+      {
+        "role": "标题",
+        "text": "{m}选择了留下"
+      },
+      {
+        "role": "正文",
+        "text": "{m}在你怀里待了一会儿，冲族群叫了一声。族群慢慢走远了。从那以后，{m}再也没有离开过你半步。"
+      }
+    ]
+  },
+  {
+    "file": "party.js",
+    "id": "party_love",
+    "type": "travel",
+    "group": "party",
+    "weight": "",
+    "repeat": false,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "{m}好像恋爱了",
+    "lines": [
+      {
+        "role": "标题",
+        "text": "{m}好像恋爱了"
+      },
+      {
+        "role": "正文",
+        "text": "这两天{m}总是心不在焉的。你跟着它走了一段，发现它在和一只野生的同族互相蹭脑袋。"
+      },
+      {
+        "role": "选项",
+        "text": "把它的另一半也带上"
+      },
+      {
+        "role": "选项",
+        "text": "让{m}留下来"
+      },
+      {
+        "role": "选项",
+        "text": "「我们该走了。」"
+      },
+      {
+        "role": "标题",
+        "text": "队伍里多了一对小情侣"
+      },
+      {
+        "role": "正文",
+        "text": "野生的{m}开心地钻进了精灵球。从此你的队伍里有了两只{m}，走路都是挨着的。${r.text ? '\n' + r.text : ''}"
+      },
+      {
+        "role": "文案",
+        "text": "找到了另一半"
+      },
+      {
+        "role": "标题",
+        "text": "{m}找到了属于它的地方"
+      },
+      {
+        "role": "正文",
+        "text": "你把{m}的精灵球打开，放在了那片草地上。两只{m}并排站着，目送你离开。"
+      },
+      {
+        "role": "标题",
+        "text": "{m}跟着你走了"
+      },
+      {
+        "role": "正文",
+        "text": "{m}一步三回头。接下来好几天，它都不太愿意跟你说话。"
+      }
+    ]
+  },
+  {
+    "file": "party.js",
+    "id": "party_runaway",
+    "type": "travel",
+    "group": "party",
+    "weight": "",
+    "repeat": false,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "{m}离家出走了",
+    "lines": [
+      {
+        "role": "标题",
+        "text": "{m}离家出走了"
+      },
+      {
+        "role": "正文",
+        "text": "早上醒来，{m}的精灵球空空的。地上留着一串小小的脚印，通向你们来时的路。\n你是不是太久没有好好陪它了？"
+      }
+    ]
+  },
+  {
+    "file": "party.js",
+    "id": "party_return",
+    "type": "travel",
+    "group": "party",
+    "weight": "",
+    "repeat": false,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "{m}回来了",
+    "lines": [
+      {
+        "role": "标题",
+        "text": "{m}回来了"
+      },
+      {
+        "role": "正文",
+        "text": "你在精灵驿站门口看到了一个熟悉的身影。{m}浑身脏兮兮的，嘴里叼着一朵花，放在了你的脚边。\n「……欢迎回来。」"
+      }
+    ]
+  },
+  {
+    "file": "party.js",
+    "id": "party_daycare",
+    "type": "travel",
+    "group": "party",
+    "weight": "",
+    "repeat": false,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "路边的精灵寄养屋",
+    "lines": [
+      {
+        "role": "标题",
+        "text": "路边的精灵寄养屋"
+      },
+      {
+        "role": "正文",
+        "text": "寄养屋的老爷爷正在院子里晒太阳：「要不要把精灵寄放在我这里？我会好好照顾它的。下次你路过的时候，它说不定会给你个惊喜。」"
+      },
+      {
+        "role": "选项",
+        "text": "把{m}寄放在这里"
+      },
+      {
+        "role": "选项",
+        "text": "大家都要一起走"
+      },
+      {
+        "role": "标题",
+        "text": "{m}留在了寄养屋"
+      },
+      {
+        "role": "正文",
+        "text": "老爷爷摸了摸{m}的头：「放心去吧。」{m}在院子里打了个滚，好像还挺喜欢这里。"
+      },
+      {
+        "role": "标题",
+        "text": "你谢绝了老爷爷"
+      },
+      {
+        "role": "正文",
+        "text": "「哈哈，感情真好啊。」老爷爷笑着摆了摆手。"
+      }
+    ]
+  },
+  {
+    "file": "party.js",
+    "id": "party_daycare_back",
+    "type": "travel",
+    "group": "party",
+    "weight": "",
+    "repeat": false,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "寄养屋的老爷爷托人把{m}送回来了",
+    "lines": [
+      {
+        "role": "文案",
+        "text": "老爷爷还神秘兮兮地递给你一颗蛋：「这个……是它在这里交到朋友以后的事了。」${r.text ? '\n' + r.text : ''}"
+      },
+      {
+        "role": "标题",
+        "text": "寄养屋的老爷爷托人把{m}送回来了"
+      },
+      {
+        "role": "正文",
+        "text": "{m}胖了一圈，精神也好多了。看来在寄养屋过得很开心。全队听说以后，训练的劲头都更足了。${extra}"
+      }
+    ]
+  },
+  {
+    "file": "party.js",
+    "id": "party_egg_gift",
+    "type": "travel",
+    "group": "party",
+    "weight": "",
+    "repeat": false,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "有人想送你一颗蛋",
+    "lines": [
+      {
+        "role": "标题",
+        "text": "有人想送你一颗蛋"
+      },
+      {
+        "role": "正文",
+        "text": "一位饲育家阿姨抱着一颗蛋：「我家精灵生得太多了，实在养不过来。你愿意带走一颗吗？」"
+      },
+      {
+        "role": "选项",
+        "text": "我会好好照顾它的"
+      },
+      {
+        "role": "选项",
+        "text": "我照顾不过来"
+      },
+      {
+        "role": "标题",
+        "text": "得到了一颗精灵蛋"
+      },
+      {
+        "role": "正文",
+        "text": "蛋壳上有淡淡的花纹，摸起来暖暖的。阿姨说：「多跟它说说话，它能听见的。」${r.text ? '\n' + r.text : ''}"
+      },
+      {
+        "role": "标题",
+        "text": "你婉拒了"
+      },
+      {
+        "role": "正文",
+        "text": "阿姨笑着说：「没关系，总会有人要的。」"
+      }
+    ]
+  },
+  {
+    "file": "party.js",
+    "id": "party_stay_place",
+    "type": "travel",
+    "group": "party",
+    "weight": "",
+    "repeat": false,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "{m}不想走了",
+    "lines": [
+      {
+        "role": "标题",
+        "text": "{m}不想走了"
+      },
+      {
+        "role": "正文",
+        "text": "${ctx.seg.place}的风景太美了。{m}在这里跑来跑去，玩得比任何时候都开心。要出发的时候，它站在原地，一动不动。"
+      },
+      {
+        "role": "选项",
+        "text": "让它留在这里吧"
+      },
+      {
+        "role": "选项",
+        "text": "叫它的名字"
+      },
+      {
+        "role": "文案",
+        "text": "留在了喜欢的地方"
+      },
+      {
+        "role": "标题",
+        "text": "{m}留在了它喜欢的地方"
+      },
+      {
+        "role": "正文",
+        "text": "你冲它挥了挥手。它也冲你叫了一声，然后转身跑进了风景里。"
+      },
+      {
+        "role": "标题",
+        "text": "{m}跑回来了"
+      },
+      {
+        "role": "正文",
+        "text": "你喊了一声，{m}耳朵一动，飞快地跑回你身边。看来比起风景，它更喜欢你。"
+      }
+    ]
+  },
+  {
+    "file": "party.js",
+    "id": "party_kid_trade",
+    "type": "travel",
+    "group": "party",
+    "weight": "",
+    "repeat": false,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "小孩想用{b}换{a}",
+    "lines": [
+      {
+        "role": "标题",
+        "text": "小孩想用{b}换{a}"
+      },
+      {
+        "role": "正文",
+        "text": "一个小男孩眼巴巴地看着你的{a}：「我好喜欢{a}！我用我的{b}跟你换好不好？」\n他身后的大人拼命摇头，但小男孩已经把精灵球递过来了。"
+      },
+      {
+        "role": "选项",
+        "text": "换吧"
+      },
+      {
+        "role": "选项",
+        "text": "换什么换，{a}直接送你"
+      },
+      {
+        "role": "选项",
+        "text": "摸摸他的头，拒绝"
+      },
+      {
+        "role": "标题",
+        "text": "{a}换来了{b}"
+      },
+      {
+        "role": "正文",
+        "text": "小男孩抱着{a}又蹦又跳。他身后的大人捂住了脸。${r.text ? '\n' + r.text : ''}"
+      },
+      {
+        "role": "文案",
+        "text": "送给了小男孩"
+      },
+      {
+        "role": "标题",
+        "text": "把{a}送给了小男孩"
+      },
+      {
+        "role": "正文",
+        "text": "小男孩愣住了，然后「哇」地哭了出来。他身后的大人对你深深地鞠了一躬，硬塞给你${ctx.give('nugget')}。"
+      },
+      {
+        "role": "标题",
+        "text": "你拒绝了小男孩"
+      },
+      {
+        "role": "正文",
+        "text": "小男孩撅着嘴走了。你听见他身后的大人松了一口气。"
+      }
+    ]
+  },
+  {
+    "file": "paths.js",
+    "id": "path_ranch",
+    "type": "travel",
+    "group": "path",
+    "weight": "",
+    "repeat": false,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "牧场爷爷扭到了腰",
+    "lines": [
+      {
+        "role": "标题",
+        "text": "牧场爷爷扭到了腰"
+      },
+      {
+        "role": "正文",
+        "text": "路边牧场的老爷爷扶着腰坐在门口，一群小精灵围着他转。\n「哎哟……年纪大了不中用了。小家伙，能不能搭把手？」"
+      },
+      {
+        "role": "选项",
+        "text": "留下来经营牧场（结束旅程）"
+      },
+      {
+        "role": "标签",
+        "text": "结局"
+      },
+      {
+        "role": "选项",
+        "text": "帮几天忙再走"
+      },
+      {
+        "role": "选项",
+        "text": "帮他叫了救护车，继续赶路"
+      },
+      {
+        "role": "标题",
+        "text": "你留在了牧场"
+      },
+      {
+        "role": "正文",
+        "text": "你挽起袖子，接过了老爷爷手里的草叉。小精灵们围着你叫成一团。"
+      },
+      {
+        "role": "标题",
+        "text": "在牧场帮了三天忙"
+      },
+      {
+        "role": "正文",
+        "text": "你喂了三天精灵、挤了三天牛奶。临走时老爷爷塞给你${ctx.give('berry', 3)}和一大罐牛奶：「随时回来！这里永远有你的位置。」"
+      },
+      {
+        "role": "标题",
+        "text": "你帮老爷爷叫了救护车"
+      },
+      {
+        "role": "正文",
+        "text": "救护车开走以后，牧场的小精灵们一直趴在栅栏上看着你离开。"
+      }
+    ]
+  },
+  {
+    "file": "paths.js",
+    "id": "path_lab",
+    "type": "travel",
+    "group": "path",
+    "weight": "",
+    "repeat": false,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "{prof}的邀请",
+    "lines": [
+      {
+        "role": "标题",
+        "text": "{prof}的邀请"
+      },
+      {
+        "role": "正文",
+        "text": "${ctx.R.prof}在视频电话里两眼放光：「你的图鉴记录太漂亮了！${ctx.run.dexCaught.length}种精灵的数据，比我的助手一年收集的还多！要不要回来帮我做研究？」"
+      },
+      {
+        "role": "选项",
+        "text": "回研究所当助手（结束旅程）"
+      },
+      {
+        "role": "标签",
+        "text": "结局"
+      },
+      {
+        "role": "选项",
+        "text": "先帮博士做一次野外调查"
+      },
+      {
+        "role": "选项",
+        "text": "「等我当上冠军再说！」"
+      },
+      {
+        "role": "标题",
+        "text": "你回到了研究所"
+      },
+      {
+        "role": "正文",
+        "text": "博士亲手给你披上了白大褂：「欢迎加入！明天早上七点，第一次野外调查。」"
+      },
+      {
+        "role": "标题",
+        "text": "完成了野外调查"
+      },
+      {
+        "role": "正文",
+        "text": "你花了一天时间记录附近精灵的习性。博士非常满意，寄来了${ctx.give('candy')}作为报酬。"
+      },
+      {
+        "role": "标题",
+        "text": "你婉拒了博士"
+      },
+      {
+        "role": "正文",
+        "text": "「哈哈，有志气！那我等你的好消息！」"
+      }
+    ]
+  },
+  {
+    "file": "paths.js",
+    "id": "path_ranger",
+    "type": "travel",
+    "group": "path",
+    "weight": "",
+    "repeat": false,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "森林里有小精灵迷路了",
+    "lines": [
+      {
+        "role": "标题",
+        "text": "森林里有小精灵迷路了"
+      },
+      {
+        "role": "正文",
+        "text": "一只小${ctx.nm(sp)}在林子里哭个不停。你花了一下午，终于帮它找到了家。\n一个穿着巡护员制服的大叔一直在旁边看着：「小家伙，有没有兴趣加入我们巡护队？这片森林，需要你这样的人。」"
+      },
+      {
+        "role": "选项",
+        "text": "加入巡护队（结束旅程）"
+      },
+      {
+        "role": "标签",
+        "text": "结局"
+      },
+      {
+        "role": "选项",
+        "text": "「我还有想去的地方。」"
+      },
+      {
+        "role": "标题",
+        "text": "你成为了巡护员"
+      },
+      {
+        "role": "正文",
+        "text": "大叔把一枚绿色的徽章别在了你胸前。它不是道馆徽章，但你觉得它一样重要。"
+      },
+      {
+        "role": "标题",
+        "text": "你谢绝了邀请"
+      },
+      {
+        "role": "正文",
+        "text": "大叔点点头：「也好。年轻就该到处看看。」他送了你${ctx.give('fullheal', 2)}。"
+      }
+    ]
+  },
+  {
+    "file": "paths.js",
+    "id": "path_chef",
+    "type": "travel",
+    "group": "path",
+    "weight": "",
+    "repeat": false,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "精灵料理大赛开始报名了",
+    "lines": [
+      {
+        "role": "标题",
+        "text": "精灵料理大赛开始报名了"
+      },
+      {
+        "role": "正文",
+        "text": "广场上搭起了一个大舞台：「精灵料理大赛！冠军可以获得本镇老字号餐馆的经营权！」"
+      },
+      {
+        "role": "选项",
+        "text": "报名参赛！"
+      },
+      {
+        "role": "选项",
+        "text": "在台下蹭吃的"
+      },
+      {
+        "role": "标题",
+        "text": "料理大赛冠军！"
+      },
+      {
+        "role": "正文",
+        "text": "你做的{food}让评委们吃得热泪盈眶。老字号餐馆的老板握着你的手：「这家店，就交给你了！」"
+      },
+      {
+        "role": "选项",
+        "text": "接手餐馆（结束旅程）"
+      },
+      {
+        "role": "标签",
+        "text": "结局"
+      },
+      {
+        "role": "选项",
+        "text": "把经营权换成奖金"
+      },
+      {
+        "role": "标题",
+        "text": "料理大赛第三名"
+      },
+      {
+        "role": "正文",
+        "text": "评委说你的料理「很有家的味道」，但「摆盘太随意」。你和精灵们把剩下的菜全吃光了。"
+      },
+      {
+        "role": "标题",
+        "text": "你成了餐馆老板"
+      },
+      {
+        "role": "正文",
+        "text": "挂上新招牌的那天，{lead}站在门口当起了招财猫。"
+      },
+      {
+        "role": "标题",
+        "text": "获得了 ${m} 金币的奖金"
+      },
+      {
+        "role": "正文",
+        "text": "老板有点遗憾，但还是爽快地付了钱：「什么时候想开店了，随时回来。」"
+      },
+      {
+        "role": "标题",
+        "text": "在台下吃了个饱"
+      },
+      {
+        "role": "正文",
+        "text": "参赛选手的作品最后都分给了观众。{lead}一口气吃了七份。"
+      }
+    ]
+  },
+  {
+    "file": "paths.js",
+    "id": "path_idol",
+    "type": "travel",
+    "group": "path",
+    "weight": "",
+    "repeat": false,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "星探找上了你",
+    "lines": [
+      {
+        "role": "标题",
+        "text": "星探找上了你"
+      },
+      {
+        "role": "正文",
+        "text": "一个戴墨镜的人递来一张名片：「我是星光娱乐的经纪人。你和你的精灵很有明星相！要不要来我们公司出道？」"
+      },
+      {
+        "role": "选项",
+        "text": "签约出道（结束旅程）"
+      },
+      {
+        "role": "标签",
+        "text": "结局"
+      },
+      {
+        "role": "选项",
+        "text": "只参加一次演出"
+      },
+      {
+        "role": "选项",
+        "text": "「我是要当冠军的！」"
+      },
+      {
+        "role": "标题",
+        "text": "你签下了合约"
+      },
+      {
+        "role": "正文",
+        "text": "第二天，你和{lead}的照片就登上了娱乐版头条。"
+      },
+      {
+        "role": "标题",
+        "text": "一夜爆红"
+      },
+      {
+        "role": "正文",
+        "text": "你和精灵们在台上表演了三分钟。台下的欢呼声差点掀翻屋顶。你拿到了 ${m} 金币的演出费。"
+      },
+      {
+        "role": "标题",
+        "text": "你拒绝了星探"
+      },
+      {
+        "role": "正文",
+        "text": "经纪人把名片塞进你口袋：「想通了随时打给我。」"
+      }
+    ]
+  },
+  {
+    "file": "paths.js",
+    "id": "path_fishing",
+    "type": "travel",
+    "group": "path",
+    "weight": "",
+    "repeat": false,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "钓鱼大赛",
+    "lines": [
+      {
+        "role": "标题",
+        "text": "钓鱼大赛"
+      },
+      {
+        "role": "正文",
+        "text": "湖边挤满了钓鱼佬。「年度钓鱼大赛！钓到最大精灵的人获胜！」"
+      },
+      {
+        "role": "选项",
+        "text": "参赛！"
+      },
+      {
+        "role": "选项",
+        "text": "只是路过"
+      },
+      {
+        "role": "标题",
+        "text": "钓鱼大赛冠军！"
+      },
+      {
+        "role": "正文",
+        "text": "你钓上来一只比你还大的精灵，全场的钓鱼佬都站起来鼓掌。组委会的人说：「职业钓鱼联赛，你有没有兴趣？」"
+      },
+      {
+        "role": "选项",
+        "text": "成为职业钓手（结束旅程）"
+      },
+      {
+        "role": "标签",
+        "text": "结局"
+      },
+      {
+        "role": "选项",
+        "text": "拿着奖杯继续旅行"
+      },
+      {
+        "role": "标题",
+        "text": "空军了"
+      },
+      {
+        "role": "正文",
+        "text": "比赛结束的哨声响起时，你的浮漂一动没动。旁边的大爷拍拍你：「年轻人，钓鱼是修心。」"
+      },
+      {
+        "role": "标题",
+        "text": "你成为了职业钓手"
+      },
+      {
+        "role": "正文",
+        "text": "你把奖杯放在了背包最上面。从今天起，你的战场是每一片水域。"
+      },
+      {
+        "role": "标题",
+        "text": "奖杯和奖品"
+      },
+      {
+        "role": "正文",
+        "text": "奖杯有点重，但你还是带上了。奖品是${ctx.give('ultraball', 3)}。"
+      },
+      {
+        "role": "标题",
+        "text": "你从钓鱼大赛旁边走过"
+      },
+      {
+        "role": "正文",
+        "text": "身后传来一声欢呼，有人钓上了大家伙。"
+      }
+    ]
+  },
+  {
+    "file": "paths.js",
+    "id": "path_home",
+    "type": "travel",
+    "group": "path",
+    "weight": "",
+    "repeat": false,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "突然很想家",
+    "lines": [
+      {
+        "role": "标题",
+        "text": "突然很想家"
+      },
+      {
+        "role": "正文",
+        "text": "晚上躺在精灵驿站的床上，你突然很想念${ctx.R.home}，想念妈妈做的饭。${ctx.run.losses >= 2 ? '这一路上输了好几次，你开始怀疑自己能不能走到最后。' : ''}"
+      },
+      {
+        "role": "文案",
+        "text": "这一路上输了好几次，你开始怀疑自己能不能走到最后。"
+      },
+      {
+        "role": "选项",
+        "text": "买一张回家的车票（结束旅程）"
+      },
+      {
+        "role": "标签",
+        "text": "结局"
+      },
+      {
+        "role": "选项",
+        "text": "给妈妈打个电话"
+      },
+      {
+        "role": "选项",
+        "text": "擦擦眼泪，明天继续走"
+      },
+      {
+        "role": "标题",
+        "text": "你坐上了回家的火车"
+      },
+      {
+        "role": "正文",
+        "text": "窗外的风景一点点倒退。{lead}趴在你腿上，睡得很香。"
+      },
+      {
+        "role": "标题",
+        "text": "和妈妈打了电话"
+      },
+      {
+        "role": "正文",
+        "text": "妈妈什么都没问，只是说：「家里一切都好。你想回来就回来，想走就继续走。」\n你突然觉得没那么想家了。"
+      },
+      {
+        "role": "标题",
+        "text": "你决定继续走下去"
+      },
+      {
+        "role": "正文",
+        "text": "第二天早上，你比平时起得更早。勇气+2。"
+      }
+    ]
+  },
+  {
+    "file": "paths.js",
+    "id": "path_rich",
+    "type": "travel",
+    "group": "path",
+    "weight": "",
+    "repeat": false,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "有人找你谈生意",
+    "lines": [
+      {
+        "role": "标题",
+        "text": "有人找你谈生意"
+      },
+      {
+        "role": "正文",
+        "text": "一个西装革履的人找上门来：「我听说你很有钱。我们公司正在开发新型精灵球，你愿意投资吗？」\n你的存款：${ctx.run.money} 金币。"
+      },
+      {
+        "role": "选项",
+        "text": "全部投进去！"
+      },
+      {
+        "role": "选项",
+        "text": "天上不会掉馅饼"
+      },
+      {
+        "role": "标题",
+        "text": "投资大成功！"
+      },
+      {
+        "role": "正文",
+        "text": "新型精灵球卖爆了。你的存款变成了 ${ctx.run.money} 金币！西装男毕恭毕敬地说：「董事长，公司需要您。」"
+      },
+      {
+        "role": "选项",
+        "text": "去当董事长（结束旅程）"
+      },
+      {
+        "role": "标签",
+        "text": "结局"
+      },
+      {
+        "role": "选项",
+        "text": "拿着钱继续旅行"
+      },
+      {
+        "role": "标题",
+        "text": "血本无归"
+      },
+      {
+        "role": "正文",
+        "text": "一个星期后，那家公司的办公室人去楼空。你的钱也跟着没了。\n……{lead}默默把它藏起来的一颗树果推到了你面前。"
+      },
+      {
+        "role": "标题",
+        "text": "你成为了董事长"
+      },
+      {
+        "role": "正文",
+        "text": "你换上了西装。{lead}也戴上了一个小领结。"
+      },
+      {
+        "role": "标题",
+        "text": "有钱也要继续旅行"
+      },
+      {
+        "role": "正文",
+        "text": "钱再多，也买不来冠军的头衔。你把钱存进了银行，继续上路。"
+      },
+      {
+        "role": "标题",
+        "text": "你拒绝了投资"
+      },
+      {
+        "role": "正文",
+        "text": "后来你在新闻里看到，那是个骗局。"
+      }
+    ]
+  },
+  {
+    "file": "paths.js",
+    "id": "path_travel",
+    "type": "travel",
+    "group": "path",
+    "weight": "",
+    "repeat": false,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "一张开往远方的船票",
+    "lines": [
+      {
+        "role": "标题",
+        "text": "一张开往远方的船票"
+      },
+      {
+        "role": "正文",
+        "text": "港口的老水手塞给你一张泛黄的船票：「我年轻时没用上的。目的地是一片谁都没去过的大陆。船明天早上开。」"
+      },
+      {
+        "role": "选项",
+        "text": "登船，去更远的地方（结束旅程）"
+      },
+      {
+        "role": "标签",
+        "text": "结局"
+      },
+      {
+        "role": "选项",
+        "text": "把船票送给码头上的流浪画家"
+      },
+      {
+        "role": "选项",
+        "text": "收好船票，等以后"
+      },
+      {
+        "role": "标题",
+        "text": "你登上了船"
+      },
+      {
+        "role": "正文",
+        "text": "汽笛长鸣。你站在甲板上，看着这片土地越来越远。"
+      },
+      {
+        "role": "标题",
+        "text": "画家哭着收下了船票"
+      },
+      {
+        "role": "正文",
+        "text": "他说他等这个机会等了二十年。临走前，他给你和{lead}画了一张画。"
+      },
+      {
+        "role": "标题",
+        "text": "你把船票夹进了图鉴"
+      },
+      {
+        "role": "正文",
+        "text": "也许有一天，你会用上它的。"
+      }
+    ]
+  },
+  {
+    "file": "paths.js",
+    "id": "path_wish",
+    "type": "travel",
+    "group": "path",
+    "weight": "",
+    "repeat": false,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "流星雨之夜",
+    "lines": [
+      {
+        "role": "标题",
+        "text": "流星雨之夜"
+      },
+      {
+        "role": "正文",
+        "text": "那天夜里下起了流星雨。一颗流星没有消失，而是慢慢落在了你面前的草地上——是传说中千年才苏醒一次的${ctx.nm('123')}！\n它揉了揉眼睛：「你……有什么愿望吗？」"
+      },
+      {
+        "role": "选项",
+        "text": "许下一个愿望（结束旅程）"
+      },
+      {
+        "role": "标签",
+        "text": "结局"
+      },
+      {
+        "role": "选项",
+        "text": "「我的愿望是——和你一起冒险！」"
+      },
+      {
+        "role": "标签",
+        "text": "战斗"
+      },
+      {
+        "role": "选项",
+        "text": "「没有。你再睡会儿吧。」"
+      },
+      {
+        "role": "标题",
+        "text": "你许下了愿望"
+      },
+      {
+        "role": "正文",
+        "text": "${ctx.nm('123')}笑了。星光把整片草地都照亮了。"
+      },
+      {
+        "role": "标题",
+        "text": "${SPECIES['385'].name}眨了眨眼"
+      },
+      {
+        "role": "正文",
+        "text": "「嘻嘻，那你得先抓到我才行！」"
+      },
+      {
+        "role": "标题",
+        "text": "收服了${SPECIES['385'].name}！"
+      },
+      {
+        "role": "正文",
+        "text": "星之精灵在精灵球里打了个哈欠，看起来一点也不介意。${ctx.caught && ctx.caught.text ? '\n' + ctx.caught.text : ''}"
+      },
+      {
+        "role": "标题",
+        "text": "星之精灵回到了天上"
+      },
+      {
+        "role": "正文",
+        "text": "「玩得很开心！下一个千年见！」它化作一道光，消失在星空里。"
+      },
+      {
+        "role": "标题",
+        "text": "星之精灵又睡着了"
+      },
+      {
+        "role": "正文",
+        "text": "它打了个哈欠，蜷在你的帽子里睡着了。天亮的时候，帽子里只剩下一颗闪闪发亮的星砂。\n运气+2。"
+      }
+    ]
+  },
+  {
+    "file": "regional.js",
+    "id": "kanto_lavender_tower",
+    "type": "travel",
+    "group": "region",
+    "weight": "",
+    "repeat": false,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "紫苑镇的宝可梦塔",
+    "lines": [
+      {
+        "role": "标题",
+        "text": "紫苑镇的宝可梦塔"
+      },
+      {
+        "role": "正文",
+        "text": "塔里很安静，只有风穿过窗棂的声音。石碑前摆着新鲜的花。\n一只{w}蹲在供桌旁，安安静静地看着你。"
+      },
+      {
+        "role": "选项",
+        "text": "在碑前放一束花"
+      },
+      {
+        "role": "标题",
+        "text": "放下一束花"
+      },
+      {
+        "role": "正文",
+        "text": "你把路上摘的野花放在碑前，鞠了一躬。走出塔的时候，心里很平静。队伍里的伙伴也都安静了下来。"
+      }
+    ]
+  },
+  {
+    "file": "regional.js",
+    "id": "kanto_cerulean_cave",
+    "type": "travel",
+    "group": "region",
+    "weight": "",
+    "repeat": false,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "华蓝洞窟的水声",
+    "lines": [
+      {
+        "role": "标题",
+        "text": "华蓝洞窟的水声"
+      },
+      {
+        "role": "正文",
+        "text": "洞窟深处有一片看不见底的地下湖。当地人说，很久以前有人在湖的另一头见过一只从没被记录过的宝可梦。\n「当然，也可能是钓鱼佬喝多了。」"
+      },
+      {
+        "role": "选项",
+        "text": "绕湖走一圈"
+      },
+      {
+        "role": "选项",
+        "text": "太深了，回头"
+      },
+      {
+        "role": "标题",
+        "text": "湖对岸的{w}"
+      },
+      {
+        "role": "正文",
+        "text": "你沿着湖岸走了很久，鞋子全湿了。在一处石缝里，一只{w}正警惕地看着你。"
+      },
+      {
+        "role": "标题",
+        "text": "原路返回"
+      },
+      {
+        "role": "正文",
+        "text": "你听着水声退了回去。有些地方，留着下次再来也好。"
+      }
+    ]
+  },
+  {
+    "file": "regional.js",
+    "id": "kanto_celadon_arcade",
+    "type": "travel",
+    "group": "region",
+    "weight": "",
+    "repeat": false,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "玉虹市的游戏厅",
+    "lines": [
+      {
+        "role": "标题",
+        "text": "玉虹市的游戏厅"
+      },
+      {
+        "role": "正文",
+        "text": "游戏厅一楼摆着一排老虎机，二楼是兑换柜台。奖品柜最上层放着一颗大师球，玻璃擦得锃亮。"
+      },
+      {
+        "role": "选项",
+        "text": "换一把代币（200金币）"
+      },
+      {
+        "role": "选项",
+        "text": "看别人玩"
+      },
+      {
+        "role": "标题",
+        "text": "中大奖了"
+      },
+      {
+        "role": "正文",
+        "text": "代币哗啦啦地掉出来。你用赢来的代币换了一堆东西——${ctx.give('ultraball', 2)}、${ctx.give('candy', 2)}。"
+      },
+      {
+        "role": "标题",
+        "text": "运气不太好"
+      },
+      {
+        "role": "正文",
+        "text": "代币一枚一枚地少下去。老板隔着柜台冲你笑得很和善。"
+      },
+      {
+        "role": "标题",
+        "text": "看了一会儿"
+      },
+      {
+        "role": "正文",
+        "text": "你在旁边看了半小时，发现中奖的人只有老板自己。你礼貌地离开了。"
+      }
+    ]
+  },
+  {
+    "file": "regional.js",
+    "id": "johto_bell_tower",
+    "type": "travel",
+    "group": "region",
+    "weight": "",
+    "repeat": false,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "缘朱市的铃铛塔",
+    "lines": [
+      {
+        "role": "标题",
+        "text": "缘朱市的铃铛塔"
+      },
+      {
+        "role": "正文",
+        "text": "塔顶的风很大。守塔的老人说，很多年前，有一只宝可梦在这里听过钟声。\n他没有说是哪一只，只是笑了笑：「能遇见的话，是缘分。」"
+      },
+      {
+        "role": "选项",
+        "text": "敲一下钟"
+      },
+      {
+        "role": "选项",
+        "text": "安静地听一会儿风"
+      },
+      {
+        "role": "标题",
+        "text": "钟声之后"
+      },
+      {
+        "role": "正文",
+        "text": "钟声传出去很远。就在这时，塔檐上落下一只{w}，歪着头看你。"
+      },
+      {
+        "role": "标题",
+        "text": "钟声"
+      },
+      {
+        "role": "正文",
+        "text": "钟声在群山之间回荡了很久。你忽然觉得很踏实。"
+      },
+      {
+        "role": "标题",
+        "text": "听风"
+      },
+      {
+        "role": "正文",
+        "text": "你靠着栏杆坐了很久，直到夕阳把整座城染成金色。守塔的老人给你端了杯热茶。"
+      }
+    ]
+  },
+  {
+    "file": "regional.js",
+    "id": "johto_ilex_forest",
+    "type": "travel",
+    "group": "region",
+    "weight": "",
+    "repeat": false,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "栎树林的深处",
+    "lines": [
+      {
+        "role": "标题",
+        "text": "栎树林的深处"
+      },
+      {
+        "role": "正文",
+        "text": "树林深处立着一座小小的祠堂，供台上摆着几颗果子。\n有人说，林子最老的那棵树附近，时间会走得不太一样。一只{w}从树后探出头来。"
+      }
+    ]
+  },
+  {
+    "file": "regional.js",
+    "id": "johto_ecruteak_dance",
+    "type": "travel",
+    "group": "region",
+    "weight": "",
+    "repeat": false,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "缘朱舞场",
+    "lines": [
+      {
+        "role": "标题",
+        "text": "缘朱舞场"
+      },
+      {
+        "role": "正文",
+        "text": "舞场的艺人正在排练一支古老的舞。她说这支舞是模仿宝可梦的动作编的，「跳得对不对，得看它们自己怎么跳」。"
+      },
+      {
+        "role": "选项",
+        "text": "看完一整场"
+      },
+      {
+        "role": "选项",
+        "text": "去后面的烧焦塔看看"
+      },
+      {
+        "role": "标题",
+        "text": "看完了"
+      },
+      {
+        "role": "正文",
+        "text": "鼓点停下的时候，全场安静了一瞬，然后才响起掌声。你队伍里的伙伴也在轻轻晃着身子。"
+      },
+      {
+        "role": "标题",
+        "text": "烧焦塔"
+      },
+      {
+        "role": "正文",
+        "text": "残破的塔身里长满了野草。一只{w}从断墙后面飘了出来。"
+      }
+    ]
+  },
+  {
+    "file": "regional.js",
+    "id": "hoenn_sky_pillar",
+    "type": "travel",
+    "group": "region",
+    "weight": "",
+    "repeat": false,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "天空之柱",
+    "lines": [
+      {
+        "role": "标题",
+        "text": "天空之柱"
+      },
+      {
+        "role": "正文",
+        "text": "传说这座塔太老了，连塔顶是不是还通着天都没人说得清。风从破洞里灌进来，吹得人站不稳。"
+      },
+      {
+        "role": "选项",
+        "text": "继续往上爬"
+      },
+      {
+        "role": "选项",
+        "text": "在下面等风停"
+      },
+      {
+        "role": "标题",
+        "text": "塔顶"
+      },
+      {
+        "role": "正文",
+        "text": "爬了很久，塔顶只有云。正当你要下去的时候，一只{w}从云里落到了塔檐上。"
+      },
+      {
+        "role": "标题",
+        "text": "等风停"
+      },
+      {
+        "role": "正文",
+        "text": "你靠在塔基的阴影里吃了点东西，和伙伴们挤在一起躲风。等风小一点的时候，天边已经有了晚霞。"
+      }
+    ]
+  },
+  {
+    "file": "regional.js",
+    "id": "hoenn_slateport_museum",
+    "type": "travel",
+    "group": "region",
+    "weight": "",
+    "repeat": false,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "水静市美术馆",
+    "lines": [
+      {
+        "role": "标题",
+        "text": "水静市美术馆"
+      },
+      {
+        "role": "正文",
+        "text": "美术馆在办一场关于海与宝可梦的展。最里面那幅画前围了很多人——画布上只有一片深蓝。"
+      },
+      {
+        "role": "选项",
+        "text": "挤进去看"
+      },
+      {
+        "role": "选项",
+        "text": "去纪念品店"
+      },
+      {
+        "role": "标题",
+        "text": "深蓝"
+      },
+      {
+        "role": "正文",
+        "text": "你站了很久才发现，那片蓝里其实有东西在动——只是画得太细了。旁边有人说：「那是画家在海上漂了三天才看见的。」"
+      },
+      {
+        "role": "标题",
+        "text": "纪念品"
+      },
+      {
+        "role": "正文",
+        "text": "你挑了一张明信片，又忍不住买了点别的：${ctx.give('potion')}。"
+      }
+    ]
+  },
+  {
+    "file": "regional.js",
+    "id": "hoenn_mt_chimney",
+    "type": "travel",
+    "group": "region",
+    "weight": "",
+    "repeat": false,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "烟突山的缆车",
+    "lines": [
+      {
+        "role": "标题",
+        "text": "烟突山的缆车"
+      },
+      {
+        "role": "正文",
+        "text": "缆车缓慢地往上爬，脚下的山坡满是红色的碎石。索道站的人说，山那头常年有烟。\n一下车，一只{w}正蹲在缆车旁的岩石上取暖。"
+      }
+    ]
+  },
+  {
+    "file": "regional.js",
+    "id": "sinnoh_spear_pillar",
+    "type": "travel",
+    "group": "region",
+    "weight": "",
+    "repeat": false,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "天冠山的枪之柱",
+    "lines": [
+      {
+        "role": "标题",
+        "text": "天冠山的枪之柱"
+      },
+      {
+        "role": "正文",
+        "text": "山口的雪像刀割一样。石柱立在平台正中，上面刻着古老的纹路。\n守山的人说，这里的一切传说都是从时间里传下来的——他也不知道哪句是真的。"
+      },
+      {
+        "role": "选项",
+        "text": "伸手摸一下石柱"
+      },
+      {
+        "role": "选项",
+        "text": "风太大了，下山"
+      },
+      {
+        "role": "标题",
+        "text": "石柱震了一下"
+      },
+      {
+        "role": "正文",
+        "text": "不是错觉，整根石柱轻轻震了一下。风向变了，一只{w}从石柱后面慢慢绕了出来。"
+      },
+      {
+        "role": "标题",
+        "text": "下山"
+      },
+      {
+        "role": "正文",
+        "text": "你们互相搀着下了山。脚冻得没有知觉，但谁都没有抱怨。"
+      }
+    ]
+  },
+  {
+    "file": "regional.js",
+    "id": "sinnoh_celestic_museum",
+    "type": "travel",
+    "group": "region",
+    "weight": "",
+    "repeat": false,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "神和镇的历史博物馆",
+    "lines": [
+      {
+        "role": "标题",
+        "text": "神和镇的历史博物馆"
+      },
+      {
+        "role": "正文",
+        "text": "博物馆很小，玻璃柜里摆着几块旧石板。讲解员指着一块说：「上面的图案，有人说是宝可梦，也有人说是天气。」"
+      },
+      {
+        "role": "选项",
+        "text": "逐块读完"
+      },
+      {
+        "role": "选项",
+        "text": "看墙上的游客留言"
+      },
+      {
+        "role": "标题",
+        "text": "石板上的纹路"
+      },
+      {
+        "role": "正文",
+        "text": "你看不太懂，但记住了讲解员的一句话：「一块石板证明不了什么，很多块拼起来，也还是有人在猜。」"
+      },
+      {
+        "role": "标题",
+        "text": "游客留言"
+      },
+      {
+        "role": "正文",
+        "text": "「来过。」「太冷了。」「我家的宝可梦比这石板好看。」还有一行小字：「请问厕所在哪。」"
+      }
+    ]
+  },
+  {
+    "file": "regional.js",
+    "id": "sinnoh_veilstone_department",
+    "type": "travel",
+    "group": "region",
+    "weight": "",
+    "repeat": false,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "帷幕市的百货大楼",
+    "lines": [
+      {
+        "role": "标题",
+        "text": "帷幕市的百货大楼"
+      },
+      {
+        "role": "正文",
+        "text": "五层楼全是人。地下一层在搞试吃，一层卖球，五层是宝可梦用品专卖。"
+      },
+      {
+        "role": "选项",
+        "text": "去试吃"
+      },
+      {
+        "role": "选项",
+        "text": "买点补给（400金币）"
+      },
+      {
+        "role": "标题",
+        "text": "试吃"
+      },
+      {
+        "role": "正文",
+        "text": "试吃员很热情，你一不留神吃了三份。${ctx.give('berry', 2)}——「这个是伴手礼，拿着吧！」"
+      },
+      {
+        "role": "标题",
+        "text": "补货"
+      },
+      {
+        "role": "正文",
+        "text": "你在五层挑了半天：${ctx.give('potion', 2)}、${ctx.give('superpotion')}、${ctx.give('fullheal')}。"
+      }
+    ]
+  },
+  {
+    "file": "regional.js",
+    "id": "unova_castelia_bridge",
+    "type": "travel",
+    "group": "region",
+    "weight": "",
+    "repeat": false,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "飞云市的 Skyarrow 桥",
+    "lines": [
+      {
+        "role": "标题",
+        "text": "飞云市的 Skyarrow 桥"
+      },
+      {
+        "role": "正文",
+        "text": "桥上车流不断，桥下是整条街的霓虹。卖艺的年轻人在桥头弹吉他，脚边放着琴盒。"
+      },
+      {
+        "role": "选项",
+        "text": "放几个硬币"
+      },
+      {
+        "role": "选项",
+        "text": "站着听完一首"
+      },
+      {
+        "role": "标题",
+        "text": "谢谢"
+      },
+      {
+        "role": "正文",
+        "text": "年轻人冲你点了点头，换了一首更快的曲子。${ctx.give('candy')}——他把琴盒里的一颗糖塞给了你。"
+      },
+      {
+        "role": "标题",
+        "text": "一首歌"
+      },
+      {
+        "role": "正文",
+        "text": "曲子很简单，讲的是一个人带着宝可梦离开小城的故事。听完的时候夜已经深了。"
+      }
+    ]
+  },
+  {
+    "file": "regional.js",
+    "id": "unova_dragonspiral_tower",
+    "type": "travel",
+    "group": "region",
+    "weight": "",
+    "repeat": false,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "龙螺旋之塔",
+    "lines": [
+      {
+        "role": "标题",
+        "text": "龙螺旋之塔"
+      },
+      {
+        "role": "正文",
+        "text": "塔外的石柱上爬满了藤。当地人说，很久以前有两只宝可梦在这里分开，去了两个方向——剩下的故事，版本太多，谁也说不准。"
+      },
+      {
+        "role": "选项",
+        "text": "进塔看看"
+      },
+      {
+        "role": "选项",
+        "text": "在外面等天亮"
+      },
+      {
+        "role": "标题",
+        "text": "塔内的回声"
+      },
+      {
+        "role": "正文",
+        "text": "塔里没有灯。你的脚步声在石壁之间来回撞。一只{w}的眼睛在黑暗里亮起来。"
+      },
+      {
+        "role": "标题",
+        "text": "天亮"
+      },
+      {
+        "role": "正文",
+        "text": "你在塔下的石阶上坐了一夜。天快亮的时候，塔顶的铜铃自己响了一声。"
+      }
+    ]
+  },
+  {
+    "file": "regional.js",
+    "id": "unova_nimbasa_ferris",
+    "type": "travel",
+    "group": "region",
+    "weight": "",
+    "repeat": false,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "雷文市的摩天轮",
+    "lines": [
+      {
+        "role": "标题",
+        "text": "雷文市的摩天轮"
+      },
+      {
+        "role": "正文",
+        "text": "排队排了很久。轿厢升到最高处的时候，整座城的灯都在脚下。\n同车厢的小朋友忽然指着窗外：「快看，有东西在跟着我们。」"
+      }
+    ]
+  },
+  {
+    "file": "regional.js",
+    "id": "kalos_prism_tower",
+    "type": "travel",
+    "group": "region",
+    "weight": "",
+    "repeat": false,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "密阿雷市的棱镜塔",
+    "lines": [
+      {
+        "role": "标题",
+        "text": "密阿雷市的棱镜塔"
+      },
+      {
+        "role": "正文",
+        "text": "电梯到顶的时候耳朵会嗡一下。观景台上风很大，整座密阿雷像一张摊开的网。"
+      },
+      {
+        "role": "选项",
+        "text": "在观景台待一会儿"
+      },
+      {
+        "role": "选项",
+        "text": "走楼梯下去"
+      },
+      {
+        "role": "标题",
+        "text": "俯瞰"
+      },
+      {
+        "role": "正文",
+        "text": "你找了半天，才在密密麻麻的街区里认出自己明天要走的路线。原来这么小一段路，走起来却要一整天。"
+      },
+      {
+        "role": "标题",
+        "text": "腿软了"
+      },
+      {
+        "role": "正文",
+        "text": "你走了一千多级台阶，下来的时候腿在抖。不过沿途的每一层都有一扇不一样的窗。"
+      }
+    ]
+  },
+  {
+    "file": "regional.js",
+    "id": "kalos_ambrette_aquarium",
+    "type": "travel",
+    "group": "region",
+    "weight": "",
+    "repeat": false,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "古香镇的水族馆",
+    "lines": [
+      {
+        "role": "标题",
+        "text": "古香镇的水族馆"
+      },
+      {
+        "role": "正文",
+        "text": "水族馆的冷气很足。巨大的水槽前坐着一排小朋友，贴着玻璃往里看。\n一只{w}贴着玻璃游过来，跟你的影子对了一眼。"
+      }
+    ]
+  },
+  {
+    "file": "regional.js",
+    "id": "kalos_shalour_cafe",
+    "type": "travel",
+    "group": "region",
+    "weight": "",
+    "repeat": false,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "娑罗市的街角咖啡店",
+    "lines": [
+      {
+        "role": "标题",
+        "text": "娑罗市的街角咖啡店"
+      },
+      {
+        "role": "正文",
+        "text": "店不大，墙上挂着手写的菜单。老板说这里的招牌饮品叫「mega 特调」，「喝了会变强」——他自己也承认是瞎编的。"
+      },
+      {
+        "role": "选项",
+        "text": "来一杯（150金币）"
+      },
+      {
+        "role": "选项",
+        "text": "写张明信片"
+      },
+      {
+        "role": "标题",
+        "text": "mega 特调"
+      },
+      {
+        "role": "正文",
+        "text": "味道像很甜的树果汽水。老板看你表情，笑得很开心：「我就说嘛，味道不错就行。」"
+      },
+      {
+        "role": "标题",
+        "text": "明信片"
+      },
+      {
+        "role": "正文",
+        "text": "你写了几行字，想寄给家里，最后还是没写地址。明信片留在了背包里。"
+      }
+    ]
+  },
+  {
+    "file": "regional.js",
+    "id": "alola_photo_spot",
+    "type": "travel",
+    "group": "region",
+    "weight": "",
+    "repeat": false,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "阿罗拉的拍照点",
+    "lines": [
+      {
+        "role": "标题",
+        "text": "阿罗拉的拍照点"
+      },
+      {
+        "role": "正文",
+        "text": "路边站着举牌子的摄影师：「拍一张吗？岩石、海浪、宝可梦——随便你摆什么姿势。」"
+      },
+      {
+        "role": "选项",
+        "text": "自己拍一张"
+      },
+      {
+        "role": "选项",
+        "text": "和伙伴们合影"
+      },
+      {
+        "role": "标题",
+        "text": "咔嚓"
+      },
+      {
+        "role": "正文",
+        "text": "照片里的你被海风吹得眼睛都睁不开。摄影师说这是他今天拍得最好的一张。"
+      },
+      {
+        "role": "标题",
+        "text": "合影"
+      },
+      {
+        "role": "正文",
+        "text": "你们挤在一起，身后的海浪正好打上来。照片洗出来，每个人都在笑，连站着的那几只好胜的也笑了。"
+      }
+    ]
+  },
+  {
+    "file": "regional.js",
+    "id": "alola_ten_carat_hill",
+    "type": "travel",
+    "group": "region",
+    "weight": "",
+    "repeat": false,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "十克拉山丘的试炼",
+    "lines": [
+      {
+        "role": "标题",
+        "text": "十克拉山丘的试炼"
+      },
+      {
+        "role": "正文",
+        "text": "山上的风很硬。试炼的负责人说，阿罗拉不考道馆，「考的是你能不能自己找到路」。\n你刚在岔路口犹豫，一只{w}从石头后面走了出来。"
+      }
+    ]
+  },
+  {
+    "file": "regional.js",
+    "id": "alola_aether_paradise",
+    "type": "travel",
+    "group": "region",
+    "weight": "",
+    "repeat": false,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "以太乐园的参观日",
+    "lines": [
+      {
+        "role": "标题",
+        "text": "以太乐园的参观日"
+      },
+      {
+        "role": "正文",
+        "text": "乐园对外开放了一小部分区域。讲解员带着大家看保护设施，说「这里的宝可梦大多数只是需要一点时间」。"
+      },
+      {
+        "role": "选项",
+        "text": "跟着听完讲解"
+      },
+      {
+        "role": "选项",
+        "text": "去义卖摊看看"
+      },
+      {
+        "role": "标题",
+        "text": "一点时间"
+      },
+      {
+        "role": "正文",
+        "text": "你看着玻璃后面一只正在晒太阳的宝可梦，忽然理解了这句话。"
+      },
+      {
+        "role": "标题",
+        "text": "义卖"
+      },
+      {
+        "role": "正文",
+        "text": "你买了一枚徽章和两包果干，钱会用来买护理用品。${ctx.give('berry', 3)}"
+      }
+    ]
+  },
+  {
+    "file": "regional.js",
+    "id": "galar_wild_area",
+    "type": "travel",
+    "group": "region",
+    "weight": "",
+    "repeat": false,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "旷野地带的极巨巢穴",
+    "lines": [
+      {
+        "role": "标题",
+        "text": "旷野地带的极巨巢穴"
+      },
+      {
+        "role": "正文",
+        "text": "旷野上竖起几道光柱。旁边的人说，那是巢穴，「里面有大家伙，打不打得过看本事」。"
+      },
+      {
+        "role": "选项",
+        "text": "进去看看"
+      },
+      {
+        "role": "选项",
+        "text": "在边上等"
+      },
+      {
+        "role": "标题",
+        "text": "巢穴里"
+      },
+      {
+        "role": "正文",
+        "text": "光柱底下，一只{w}在极巨化的能量里站着，比你高出一大截。"
+      },
+      {
+        "role": "标题",
+        "text": "在边上看"
+      },
+      {
+        "role": "正文",
+        "text": "你坐在坡上，看着别的训练家轮流进去。出来的人脸上又累又兴奋。"
+      }
+    ]
+  },
+  {
+    "file": "regional.js",
+    "id": "galar_wyndon_sponsor",
+    "type": "travel",
+    "group": "region",
+    "weight": "",
+    "repeat": false,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "宫门市的赞助商街",
+    "lines": [
+      {
+        "role": "标题",
+        "text": "宫门市的赞助商街"
+      },
+      {
+        "role": "正文",
+        "text": "冠军杯期间，整条街都是赞助商搭的棚子。一个经纪人拦住了你：「有兴趣接广告吗？露个脸就行。」"
+      },
+      {
+        "role": "选项",
+        "text": "签一份短期合约"
+      },
+      {
+        "role": "选项",
+        "text": "还是算了"
+      },
+      {
+        "role": "标题",
+        "text": "一次出镜"
+      },
+      {
+        "role": "正文",
+        "text": "你在一支三十秒的广告里举起精灵球，台词只有一句「就决定是你了」。广告播出之后，路上总有人认出你。"
+      },
+      {
+        "role": "标题",
+        "text": "婉拒"
+      },
+      {
+        "role": "正文",
+        "text": "你婉拒了。经纪人耸耸肩，很快又拦住了下一个人。"
+      }
+    ]
+  },
+  {
+    "file": "regional.js",
+    "id": "galar_glimwood_tangle",
+    "type": "travel",
+    "group": "region",
+    "weight": "",
+    "repeat": false,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "迷光森林",
+    "lines": [
+      {
+        "role": "标题",
+        "text": "迷光森林"
+      },
+      {
+        "role": "正文",
+        "text": "森林的发光蘑菇把路照成淡淡的蓝色。这里很容易迷路——你绕了三圈，才发现那只{w}一直在前面慢悠悠地带路。"
+      }
+    ]
+  },
+  {
+    "file": "regional.js",
+    "id": "paldea_area_zero",
+    "type": "travel",
+    "group": "region",
+    "weight": "",
+    "repeat": false,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "第零区边缘",
+    "lines": [
+      {
+        "role": "标题",
+        "text": "第零区边缘"
+      },
+      {
+        "role": "正文",
+        "text": "地缝里透出暖光，空气里有一股说不上来的味道。研究站的人再三叮嘱：「只能在边缘活动，别往深处走。」"
+      },
+      {
+        "role": "选项",
+        "text": "沿边缘走一圈"
+      },
+      {
+        "role": "选项",
+        "text": "退回营地"
+      },
+      {
+        "role": "标题",
+        "text": "地缝里"
+      },
+      {
+        "role": "正文",
+        "text": "脚下的石头突然亮了一下。一只{w}从岩壁的阴影里走出来，身上的纹路在发光。"
+      },
+      {
+        "role": "标题",
+        "text": "返回营地"
+      },
+      {
+        "role": "正文",
+        "text": "你在营地喝了一碗热汤。研究员说：「能忍住不往里走的人不多。」"
+      }
+    ]
+  },
+  {
+    "file": "regional.js",
+    "id": "paldea_mesagoza_library",
+    "type": "travel",
+    "group": "region",
+    "weight": "",
+    "repeat": false,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "桌台市的学院图书馆",
+    "lines": [
+      {
+        "role": "标题",
+        "text": "桌台市的学院图书馆"
+      },
+      {
+        "role": "正文",
+        "text": "图书馆里很安静，只有翻书声。窗边的座位上摊着一本《帕底亚地区生态考察笔记》，书页里夹着好几张手绘地图。"
+      },
+      {
+        "role": "选项",
+        "text": "借来读一读"
+      },
+      {
+        "role": "选项",
+        "text": "照着地图描一份"
+      },
+      {
+        "role": "标题",
+        "text": "读书"
+      },
+      {
+        "role": "正文",
+        "text": "笔记写得乱七八糟，但有一句话被划了重线：「别相信任何一张画得太漂亮的地图。」"
+      },
+      {
+        "role": "标题",
+        "text": "地图"
+      },
+      {
+        "role": "正文",
+        "text": "你描了一下午，墨迹蹭了一手。虽然丑，但你自己看得懂。"
+      }
+    ]
+  },
+  {
+    "file": "regional.js",
+    "id": "paldea_great_crater",
+    "type": "travel",
+    "group": "region",
+    "weight": "",
+    "repeat": false,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "大锅湖",
+    "lines": [
+      {
+        "role": "标题",
+        "text": "大锅湖"
+      },
+      {
+        "role": "正文",
+        "text": "湖面平得像镜子，风一吹，整片山影都在抖。湖边有人在画画，画了半天，画布上还是只有颜色。\n一只{w}从芦苇里钻了出来。"
+      }
+    ]
+  },
+  {
+    "file": "regional.js",
+    "id": "paldea_team_star",
+    "type": "travel",
+    "group": "region",
+    "weight": "",
+    "repeat": false,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "天星队的涂鸦",
+    "lines": [
+      {
+        "role": "标题",
+        "text": "天星队的涂鸦"
+      },
+      {
+        "role": "正文",
+        "text": "高架桥底下画着巨大的涂鸦，颜料还很新。旁边站着几个穿队服的年轻人，正在为「配色对不对」吵得不可开交。"
+      },
+      {
+        "role": "选项",
+        "text": "夸一句配色"
+      },
+      {
+        "role": "选项",
+        "text": "看两眼就走"
+      },
+      {
+        "role": "标题",
+        "text": "被认可了"
+      },
+      {
+        "role": "正文",
+        "text": "「你懂！」领头的那个用力拍你肩膀，硬塞给你一张贴纸。你贴在了精灵球上。"
+      },
+      {
+        "role": "标题",
+        "text": "路过"
+      },
+      {
+        "role": "正文",
+        "text": "你绕过他们继续走，身后传来颜料罐晃动的哐当声。"
+      }
+    ]
+  },
+  {
+    "file": "memes.js",
+    "id": "meme_doujin_stall",
+    "type": "travel",
+    "group": "meme",
+    "weight": "",
+    "repeat": true,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "桌子底下有一摞不能翻的册子",
+    "lines": [
+      {
+        "role": "标题",
+        "text": "桌子底下有一摞不能翻的册子"
+      },
+      {
+        "role": "正文",
+        "text": "集市角落的摊主看见你，先左右看了看，然后从桌子底下抽出一摞册子：「兄弟，看这个吗？保证正版……大概。」\n封面上的精灵穿着裙子，姿势有点微妙。"
+      },
+      {
+        "role": "选项",
+        "text": "凑过去看两页"
+      },
+      {
+        "role": "选项",
+        "text": "买一本（300 金币）"
+      },
+      {
+        "role": "选项",
+        "text": "咳一声，目不斜视地走开"
+      },
+      {
+        "role": "标题",
+        "text": "你看了三秒，然后默默合上"
+      },
+      {
+        "role": "正文",
+        "text": "第一页还算正常，第二页你的瞳孔就开始地震了。摊主在旁边小声补充：「这叫艺术。」\n你礼貌地点头，把册子放回原处。{lead}凑过来闻了闻，被你一把抱走。"
+      },
+      {
+        "role": "标题",
+        "text": "你把它压在了背包最底层"
+      },
+      {
+        "role": "正文",
+        "text": "你付了钱，摊主用旧报纸包了三层，还送了你一张贴纸。\n回去的路上你一直在想：这要是被{rival}看见，我就完了。"
+      },
+      {
+        "role": "标题",
+        "text": "你什么都没看见"
+      },
+      {
+        "role": "正文",
+        "text": "你清了清嗓子，目不斜视地走了过去。摊主在后面喊：「同类啊——」\n{lead}回头看了他一眼，眼神很复杂。"
+      }
+    ]
+  },
+  {
+    "file": "memes.js",
+    "id": "meme_ear_touch",
+    "type": "travel",
+    "group": "meme",
+    "weight": "",
+    "repeat": true,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "{w}在树荫下睡觉，耳朵抖了一下",
+    "lines": [
+      {
+        "role": "标题",
+        "text": "{w}在树荫下睡觉，耳朵抖了一下"
+      },
+      {
+        "role": "正文",
+        "text": "路边一棵大树下，{w}四脚朝天睡得正香。那两只长耳朵随着呼吸一抖一抖，毛绒绒的，看起来手感极好。\n……据说耳朵是它的禁地。"
+      },
+      {
+        "role": "选项",
+        "text": "手不听使唤，去摸"
+      },
+      {
+        "role": "选项",
+        "text": "先递一颗橙橙果"
+      },
+      {
+        "role": "选项",
+        "text": "忍住，绕开走"
+      },
+      {
+        "role": "标题",
+        "text": "它居然让你摸了"
+      },
+      {
+        "role": "正文",
+        "text": "你的手指刚碰到耳根，{w}的眼睛就睁开了。它没有踢你，而是眯起眼睛，把脑袋往你手心里蹭了蹭。\n${r.text ||"
+      },
+      {
+        "role": "标题",
+        "text": "一记回旋踢，你飞出去了三米"
+      },
+      {
+        "role": "正文",
+        "text": "{w}的耳朵「啪」地一甩，你整个人腾空而起，在草地上滚了两圈。\n它站在原地看着你，耳朵愤怒地抖着，那表情分明在说：谁准你摸了。\n你从口袋里掉出来一些零钱，被风吹跑了。"
+      },
+      {
+        "role": "标题",
+        "text": "它允许你摸三秒"
+      },
+      {
+        "role": "正文",
+        "text": "{w}小心地叼走橙橙果，一边吃一边拿眼角瞄你。吃完之后，它把耳朵低下来，凑到你手边。\n你摸到了。柔软、温热，还有点痒。${r.boxed ? r.text : ''}"
+      },
+      {
+        "role": "标题",
+        "text": "吃完就跑"
+      },
+      {
+        "role": "正文",
+        "text": "{w}叼着果子一溜烟钻进草丛，只剩两只耳朵尖在晃。\n你站在原地看着自己的手，感觉被白嫖了。"
+      },
+      {
+        "role": "标题",
+        "text": "你忍住了"
+      },
+      {
+        "role": "正文",
+        "text": "你站在原地做了三个深呼吸，然后绕了个大圈走开。\n身后传来{lead}一声意味深长的哼。"
+      }
+    ]
+  },
+  {
+    "file": "memes.js",
+    "id": "meme_shiny_brick",
+    "type": "travel",
+    "group": "meme",
+    "weight": "",
+    "repeat": true,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "水面上漂着一块会反光的砖",
+    "lines": [
+      {
+        "role": "标题",
+        "text": "水面上漂着一块会反光的砖"
+      },
+      {
+        "role": "正文",
+        "text": "你甩了一竿，钓上来的东西不是鱼，是一坨闪着星星的、银白色的……呆呆鱼。\n旁边的钓鱼佬看了一眼，啧了一声：「哦，闪光啊。当年我也钓到过，炖了。」"
+      },
+      {
+        "role": "选项",
+        "text": "它都闪成这样了，收下"
+      },
+      {
+        "role": "选项",
+        "text": "放回去，它也不容易"
+      },
+      {
+        "role": "标题",
+        "text": "你多了一个闪光的朋友"
+      },
+      {
+        "role": "正文",
+        "text": "你把它抱起来，它在你怀里一动不动，像一块温热的砖。\n「闪光就是好看。」你对自己说。${r.text || ''}"
+      },
+      {
+        "role": "标题",
+        "text": "你把它放回了水里"
+      },
+      {
+        "role": "正文",
+        "text": "它入水的瞬间，忽然转了个身，用尾巴拍起一朵水花，正好溅在你脸上。\n钓鱼佬哈哈大笑：「它在谢你呢，小子。」"
+      }
+    ]
+  },
+  {
+    "file": "memes.js",
+    "id": "meme_brand_ball",
+    "type": "travel",
+    "group": "meme",
+    "weight": "",
+    "repeat": true,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "小店在清仓卖精灵球",
+    "lines": [
+      {
+        "role": "标题",
+        "text": "小店在清仓卖精灵球"
+      },
+      {
+        "role": "正文",
+        "text": "「五球一包，五百块，正品！」老板把一包没有标签的精灵球拍在柜台上，包装上印着一只眼睛歪掉的精灵。\n你听见隔壁大爷小声嘀咕：这牌子的球，扔出去都不带开的。"
+      },
+      {
+        "role": "选项",
+        "text": "买一包（500 金币）"
+      },
+      {
+        "role": "选项",
+        "text": "先试扔一个"
+      },
+      {
+        "role": "选项",
+        "text": "惹不起，走"
+      },
+      {
+        "role": "标题",
+        "text": "打开一看，只有两个能用"
+      },
+      {
+        "role": "正文",
+        "text": "回到住处你把球一个个捏了一遍，五个里三个是空的——有的里面甚至塞了一张写着「下次一定」的纸条。\n你决定以后只买正品。"
+      },
+      {
+        "role": "标题",
+        "text": "这批居然是真货"
+      },
+      {
+        "role": "正文",
+        "text": "你捏了捏，弹性不错，卡扣也清脆。老板冲你竖起大拇指：「看吧，我从不骗人！」\n你把它收进背包，心想这话听着怎么这么耳熟。"
+      },
+      {
+        "role": "标题",
+        "text": "球没开，砸在了你的头上"
+      },
+      {
+        "role": "正文",
+        "text": "你把球往空中一抛，它画出一道优美的弧线，然后直直落回来，敲在你脑门上。\n老板：「这是设计，测试你的反应。」"
+      },
+      {
+        "role": "标题",
+        "text": "居然开了"
+      },
+      {
+        "role": "正文",
+        "text": "球在半空中「咔」一声弹开，又「咔」一声合上，很有仪式感。\n老板顺手塞给你一个：「送你一个，交个朋友。」"
+      },
+      {
+        "role": "标题",
+        "text": "你退出了这家店"
+      },
+      {
+        "role": "正文",
+        "text": "老板在你身后叹气：「年轻人不懂性价比啊。」"
+      }
+    ]
+  },
+  {
+    "file": "memes.js",
+    "id": "meme_dex_horror",
+    "type": "travel",
+    "group": "meme",
+    "weight": "",
+    "repeat": true,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "论坛热帖：「这精灵的图鉴条目会吃人？」",
+    "lines": [
+      {
+        "role": "标题",
+        "text": "论坛热帖：「这精灵的图鉴条目会吃人？」"
+      },
+      {
+        "role": "正文",
+        "text": "你半夜刷训练家论坛，看到一个三年前的帖子被人顶了上来：「你们看过{lead}的图鉴条目吗？我那块老图鉴上写着『喜食训练家』。」\n楼下已经吵了八十多页：有人说自己那块写的不一样，有人说是盗版印刷错误，也有人贴了官方图鉴的照片，上面只有一句平平无奇的分类说明。"
+      },
+      {
+        "role": "选项",
+        "text": "回帖：这也信？"
+      },
+      {
+        "role": "选项",
+        "text": "点开楼主晒的那本旧图鉴"
+      },
+      {
+        "role": "选项",
+        "text": "截图问{prof}"
+      },
+      {
+        "role": "标题",
+        "text": "你被楼主回复了"
+      },
+      {
+        "role": "正文",
+        "text": "你敲了一句「这也信？」，两分钟后楼主回你：「你去看第 87 楼，有人贴原版了。」\n你翻到第 87 楼，是一张官方图鉴的翻拍：条目是「{lead}——会把训练家的零食藏进腮帮里」。\n楼主补了一句：「……所以我那本大概是盗版的。」"
+      },
+      {
+        "role": "标题",
+        "text": "盗版图鉴"
+      },
+      {
+        "role": "正文",
+        "text": "你点开大图，发现那本所谓「旧图鉴」印刷发糊、属性栏印错了两种颜色，编号也对不上。\n评论区最高赞：「这是地摊十块钱三本那种吧。」\n{lead}趴在你膝盖上打了个哈欠，完全不关心自己上没上过热搜。"
+      },
+      {
+        "role": "标题",
+        "text": "{prof}的回答"
+      },
+      {
+        "role": "正文",
+        "text": "你把截图发过去，{prof}回得很快：「官方图鉴没有这一条。那种是早期盗版商的错译，把『爱把食物藏起来』翻成了『喜食训练家』。」\n过了一秒又补一句：「不过{lead}确实会偷吃你的零食。」"
+      }
+    ]
+  },
+  {
+    "file": "memes.js",
+    "id": "meme_group_chat",
+    "type": "travel",
+    "group": "meme",
+    "weight": "",
+    "repeat": true,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "你被拉进了一个「训练家交流群」",
+    "lines": [
+      {
+        "role": "标题",
+        "text": "你被拉进了一个「训练家交流群」"
+      },
+      {
+        "role": "正文",
+        "text": "进群三十秒，就有人发了一张图。\n你还没来得及看清，屏幕上跳出一行字：「管理员已撤回一条消息」。紧接着是：「@全体成员 文明养精灵，禁止色色。」\n群里安静了三秒，然后开始刷「收到」「收到」「收到」。"
+      },
+      {
+        "role": "选项",
+        "text": "潜水，不说话"
+      },
+      {
+        "role": "选项",
+        "text": "冒泡问一句「图呢」"
+      },
+      {
+        "role": "选项",
+        "text": "退群"
+      },
+      {
+        "role": "标题",
+        "text": "你安静地潜了一整天"
+      },
+      {
+        "role": "正文",
+        "text": "群里的内容从精灵配招聊到早餐吃什么，从「我家那只不听话」聊到「求推荐抱枕店」。\n你一条都没回，但学到了很多。"
+      },
+      {
+        "role": "标题",
+        "text": "你被禁言了"
+      },
+      {
+        "role": "正文",
+        "text": "你：「图呢？」\n[系统] 你已被管理员禁言 24 小时。\n[系统] 理由：明知故问。\n{lead}在旁边看着你的手机屏幕，表情像是在看一个傻子。"
+      },
+      {
+        "role": "标题",
+        "text": "你退出了群聊"
+      },
+      {
+        "role": "正文",
+        "text": "你点了退出，世界清静了。\n两分钟后，{rival}发来消息：「你怎么退群了？那个群可好玩了。」"
+      }
+    ]
+  },
+  {
+    "file": "memes.js",
+    "id": "meme_waifu_poll",
+    "type": "travel",
+    "group": "meme",
+    "weight": "",
+    "repeat": true,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "网上的投票：最想一起旅行的精灵",
+    "lines": [
+      {
+        "role": "标题",
+        "text": "网上的投票：最想一起旅行的精灵"
+      },
+      {
+        "role": "正文",
+        "text": "论坛在搞投票，{w}居然排进了前十。\n评论区吵成一团：「它明明是战斗用的！」「不，它是老婆用的！」\n你把手机屏幕调暗了一点。"
+      },
+      {
+        "role": "选项",
+        "text": "用小号给它刷票"
+      },
+      {
+        "role": "选项",
+        "text": "在评论区说句实话"
+      },
+      {
+        "role": "选项",
+        "text": "把网页关掉"
+      },
+      {
+        "role": "标题",
+        "text": "它冲到了第八名"
+      },
+      {
+        "role": "正文",
+        "text": "你注册了三个小号，花了点钱买流量，{w}的排名一路往上冲。\n第二天你收到一封站内信：「尊敬的用户，我们检测到异常投票行为。」\n……你决定删号跑路。"
+      },
+      {
+        "role": "标题",
+        "text": "你的评论被顶到了最上面"
+      },
+      {
+        "role": "正文",
+        "text": "你写道：「它救过我的命，也踩过我的脸。它不是老婆，是搭档。」\n一晚上过去，这条评论获得了两千个赞。{w}趴在你腿上，不知道你在傻笑什么。"
+      },
+      {
+        "role": "标题",
+        "text": "你关掉了网页"
+      },
+      {
+        "role": "正文",
+        "text": "你合上手机，{w}正叼着你的鞋带，被你发现后立刻装睡。\n你想，网上那些人根本不懂。"
+      }
+    ]
+  },
+  {
+    "file": "memes.js",
+    "id": "meme_body_pillow",
+    "type": "travel",
+    "group": "meme",
+    "weight": "",
+    "repeat": true,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "周边店里有一面抱枕墙",
+    "lines": [
+      {
+        "role": "标题",
+        "text": "周边店里有一面抱枕墙"
+      },
+      {
+        "role": "正文",
+        "text": "一整面墙都是精灵等身抱枕，其中那几只长耳朵的、穿裙子的，被摸得有点发亮。\n店员端着一杯水走过来：「喜欢可以抱一下，别抱太久。」"
+      },
+      {
+        "role": "选项",
+        "text": "买一个（800 金币）"
+      },
+      {
+        "role": "选项",
+        "text": "就抱一下，不买"
+      },
+      {
+        "role": "选项",
+        "text": "我只是路过"
+      },
+      {
+        "role": "标题",
+        "text": "你抱着一个巨大的袋子回了住处"
+      },
+      {
+        "role": "正文",
+        "text": "拆开包装的瞬间，{lead}的表情凝固了。它绕着抱枕走了三圈，然后一屁股坐了上去，把那张脸压得变了形。\n……行吧，反正现在是它的床了。"
+      },
+      {
+        "role": "标题",
+        "text": "店员看了你一眼，什么都没说"
+      },
+      {
+        "role": "正文",
+        "text": "你抱了三秒，手感确实不错。店员拿着水杯站在旁边，用那种「我见过很多你这样的」眼神看着你。\n你放下抱枕，装作在看旁边的钥匙扣。"
+      },
+      {
+        "role": "标题",
+        "text": "你抱了一下，然后放下了"
+      },
+      {
+        "role": "正文",
+        "text": "软是真的软，但抱在怀里总觉得哪里不对。\n可能是缺了心跳吧。你想。"
+      },
+      {
+        "role": "标题",
+        "text": "你只是路过"
+      },
+      {
+        "role": "正文",
+        "text": "走出店门的时候，你回头看了一眼。店员正在给一只抱枕掸灰，动作很温柔。"
+      }
+    ]
+  },
+  {
+    "file": "memes.js",
+    "id": "meme_cosplay",
+    "type": "travel",
+    "group": "meme",
+    "weight": "",
+    "repeat": true,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "镇上的 cosplay 大会",
+    "lines": [
+      {
+        "role": "标题",
+        "text": "镇上的 cosplay 大会"
+      },
+      {
+        "role": "正文",
+        "text": "镇广场上搭了个舞台，参赛者把自己打扮成各种各样的精灵。有人扮得很还原，有人扮得像事故现场。\n主持人看见你带着精灵，眼睛一亮：「这位训练家，要不要和你的精灵一起上台？」"
+      },
+      {
+        "role": "选项",
+        "text": "带着{lead}上台"
+      },
+      {
+        "role": "选项",
+        "text": "在后台帮忙化妆"
+      },
+      {
+        "role": "选项",
+        "text": "当观众"
+      },
+      {
+        "role": "标题",
+        "text": "你们拿了第一名"
+      },
+      {
+        "role": "正文",
+        "text": "你给{lead}披了块布，戴上你自己做的耳朵，一上台全场就笑了。\n评委说：「像，太像了，主要是气质像。」\n你抱着奖杯，怀疑这句话是不是在骂人。奖金 600 金币。"
+      },
+      {
+        "role": "标题",
+        "text": "你们拿了参与奖"
+      },
+      {
+        "role": "正文",
+        "text": "上台的时候{lead}突然不配合，把道具扇子咬碎了。你在台上手足无措，台下笑成一片。\n主持人塞给你一包饼干：「参与奖，下次再来。」"
+      },
+      {
+        "role": "标题",
+        "text": "你帮五个人化了妆"
+      },
+      {
+        "role": "正文",
+        "text": "你在后台给一个扮成毒伞菇的大叔补了腮红，给一个扮成雪绒狐的姑娘粘了耳朵。\n散场的时候，有人往你手里塞了一瓶汽水：「谢谢啊，今天全靠你。」"
+      },
+      {
+        "role": "标题",
+        "text": "你在台下看完了全场"
+      },
+      {
+        "role": "正文",
+        "text": "最精彩的是一个扮成暴鲤龙的哥们，他在台上原地转圈，声称这就是「龙之舞」。\n评委沉思片刻，给了八分。"
+      }
+    ]
+  },
+  {
+    "file": "memes.js",
+    "id": "meme_maid_cafe",
+    "type": "travel",
+    "group": "meme",
+    "weight": "",
+    "repeat": true,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "精灵主题咖啡厅",
+    "lines": [
+      {
+        "role": "标题",
+        "text": "精灵主题咖啡厅"
+      },
+      {
+        "role": "正文",
+        "text": "门口挂着一块牌子：「本店精灵全程穿着围裙，请勿投喂。」\n推门进去，一只穿围裙的精灵端着托盘滑过你面前，尾巴差点扫翻你的帽子。"
+      },
+      {
+        "role": "选项",
+        "text": "点一杯招牌拿铁（150 金币）"
+      },
+      {
+        "role": "选项",
+        "text": "再给点小费（300 金币）"
+      },
+      {
+        "role": "选项",
+        "text": "偷偷拍一张"
+      },
+      {
+        "role": "标题",
+        "text": "拿铁上拉花是一只精灵"
+      },
+      {
+        "role": "正文",
+        "text": "端上来的拿铁上，拉花是一只歪歪扭扭的精灵，看起来像被车碾过。\n{lead}伸舌头舔了一下，被你按住。咖啡是苦的，但心情是甜的。"
+      },
+      {
+        "role": "标题",
+        "text": "围裙精灵给你鞠了一躬"
+      },
+      {
+        "role": "正文",
+        "text": "你把钱放进小费罐，那只精灵立刻转过身，双手合十朝你低头。\n临走的时候，它追到门口，往你手里塞了一块饼干。饼干是热的。"
+      },
+      {
+        "role": "标题",
+        "text": "照片全是糊的"
+      },
+      {
+        "role": "正文",
+        "text": "你举起手机，那只精灵「唰」地一下出现在你面前，一只爪子按住了镜头。\n店员幽幽地说：「本店禁止拍照。」\n你翻了翻相册，只有一张模糊的围裙。"
+      },
+      {
+        "role": "标题",
+        "text": "你拍到了一张绝美的侧影"
+      },
+      {
+        "role": "正文",
+        "text": "阳光正好，围裙飘起来，那只精灵回头看了一眼镜头。\n你盯着这张照片看了很久，最后设置成了壁纸。\n……然后被{lead}用尾巴抽了一下。"
+      }
+    ]
+  },
+  {
+    "file": "memes.js",
+    "id": "meme_power_talk",
+    "type": "travel",
+    "group": "meme",
+    "weight": "",
+    "repeat": true,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "论坛在吵「{a}打不打得过{b}」",
+    "lines": [
+      {
+        "role": "标题",
+        "text": "论坛在吵「{a}打不打得过{b}」"
+      },
+      {
+        "role": "正文",
+        "text": "一个帖子盖了三千楼，双方各有道理，最后开始互相问候家人。\n楼下有人开盘口：「押{a}赢，1 赔 2。」"
+      },
+      {
+        "role": "选项",
+        "text": "押 200 金币{v}赢"
+      },
+      {
+        "role": "选项",
+        "text": "发一段长篇分析"
+      },
+      {
+        "role": "选项",
+        "text": "看戏，顺便吃个瓜"
+      },
+      {
+        "role": "标题",
+        "text": "你押中了"
+      },
+      {
+        "role": "正文",
+        "text": "开盘的人脸都绿了，磨磨蹭蹭地把 400 金币转给你，还嘴硬：「上次是我算错了。」\n你收下钱，深藏功与名。"
+      },
+      {
+        "role": "标题",
+        "text": "你押输了"
+      },
+      {
+        "role": "正文",
+        "text": "那个帖子吵到第九千楼，最后也没吵出结论。庄家宣布「平局，通吃」。\n你抗议无效。"
+      },
+      {
+        "role": "标题",
+        "text": "你的分析帖被加精了"
+      },
+      {
+        "role": "正文",
+        "text": "你从属性克制、速度线、配招一路分析到天气，写得头头是道。\n第二天楼主回了一句：「有道理，但我不听。」\n……至少帖子被加精了。"
+      },
+      {
+        "role": "标题",
+        "text": "你吃瓜吃到自己头上"
+      },
+      {
+        "role": "正文",
+        "text": "你一边嗑瓜子一边看热闹，忽然有人在楼层里 @ 你：「这人不就是上次被野生的打败的那个吗？」\n你默默把瓜子收了起来。"
+      }
+    ]
+  },
+  {
+    "file": "memes.js",
+    "id": "meme_late_night",
+    "type": "travel",
+    "group": "meme",
+    "weight": "",
+    "repeat": true,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "23:59，草丛里有动静",
+    "lines": [
+      {
+        "role": "标题",
+        "text": "23:59，草丛里有动静"
+      },
+      {
+        "role": "正文",
+        "text": "你本来已经搭好帐篷准备睡了，忽然想起论坛上那句话：稀有精灵只在深夜刷新。\n你披上外套重新走进夜色。\n月光下，{w}正站在小路中央。"
+      }
+    ]
+  },
+  {
+    "file": "memes.js",
+    "id": "meme_chuuni",
+    "type": "travel",
+    "group": "meme",
+    "weight": "",
+    "repeat": true,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "一个中二少年拦住了你的路",
+    "lines": [
+      {
+        "role": "标题",
+        "text": "一个中二少年拦住了你的路"
+      },
+      {
+        "role": "正文",
+        "text": "他披着一件黑色斗篷，头上别着一片叶子，伸出手臂挡在你面前。\n「站住。我的右眼里，封印着一只神兽。」\n他顿了顿，补充道：「真的。它昨天晚上还跟我要饼干。」"
+      },
+      {
+        "role": "选项",
+        "text": "那就打一场吧"
+      },
+      {
+        "role": "选项",
+        "text": "听他讲完"
+      },
+      {
+        "role": "选项",
+        "text": "绕过去"
+      },
+      {
+        "role": "文案",
+        "text": "中二少年 黑龙"
+      },
+      {
+        "role": "文案",
+        "text": "「让你见识一下，被黑暗选中的力量！」"
+      },
+      {
+        "role": "文案",
+        "text": "「呜……我的封印……被打破了……」"
+      },
+      {
+        "role": "文案",
+        "text": "「哈哈哈哈！这就是黑暗的力量！」"
+      },
+      {
+        "role": "标题",
+        "text": "「接招吧！」"
+      },
+      {
+        "role": "正文",
+        "text": "他甩斗篷的动作太大，一片叶子从头上掉了下来。他装作没看见。"
+      },
+      {
+        "role": "标题",
+        "text": "你听他讲了半小时"
+      },
+      {
+        "role": "正文",
+        "text": "从右眼讲到左手，从神兽讲到前世。你靠在树上，听得很认真，偶尔点头。\n最后他说：「谢谢你，好久没人听我讲完了。」\n他摘下头上的叶子送给你当纪念品。"
+      },
+      {
+        "role": "标题",
+        "text": "你从他胳膊底下钻了过去"
+      },
+      {
+        "role": "正文",
+        "text": "他还在酝酿下一句台词，你已经走出十米远。\n身后传来一声：「喂！不尊重对手啊！」"
+      },
+      {
+        "role": "标题",
+        "text": "他蹲在地上画圈圈"
+      },
+      {
+        "role": "正文",
+        "text": "「原来……我的力量还远远不够……」他把斗篷铺在草地上，坐在上面生闷气。\n临走时他抬起头：「等我修行回来，我们再打一场！」"
+      },
+      {
+        "role": "标题",
+        "text": "你在他的台词里被打败了"
+      },
+      {
+        "role": "正文",
+        "text": "「哈——哈——哈！这就是黑暗的力量！」\n他笑得太过用力，叶子又掉了。你抱着精灵们去精灵驿站，一路上都在想：刚才到底发生了什么。"
+      }
+    ]
+  },
+  {
+    "file": "memes.js",
+    "id": "meme_move_desc",
+    "type": "travel",
+    "group": "meme",
+    "weight": "",
+    "repeat": true,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "招式说明书写得像玄学",
+    "lines": [
+      {
+        "role": "标题",
+        "text": "招式说明书写得像玄学"
+      },
+      {
+        "role": "正文",
+        "text": "你翻招式手册，看到一行小字：「本招式的命中率会根据使用者当天的心情有所浮动。」\n{lead}正在旁边练招，连着三次都打空了。"
+      },
+      {
+        "role": "选项",
+        "text": "陪它练到打中为止"
+      },
+      {
+        "role": "选项",
+        "text": "给它换一个稳一点的招式"
+      },
+      {
+        "role": "选项",
+        "text": "算了，先休息"
+      },
+      {
+        "role": "标题",
+        "text": "练到月亮升起来"
+      },
+      {
+        "role": "正文",
+        "text": "第二十七次，终于打中了。{lead}愣了一下，然后兴奋地绕着你转了五圈。\n你靠着树坐下，觉得这一晚上比打十场都值。"
+      },
+      {
+        "role": "标题",
+        "text": "你翻出一本旧招式书"
+      },
+      {
+        "role": "正文",
+        "text": "你在旧书堆里扒出一个命中率百分百的招式，虽然威力小得可怜。\n{lead}试了一次，稳稳打中，得意地甩了甩尾巴。\n……也行，稳定才是王道。"
+      },
+      {
+        "role": "标题",
+        "text": "你决定今天不练了"
+      },
+      {
+        "role": "正文",
+        "text": "你铺开毯子，{lead}立刻钻进来，把脑袋搁在你的腿上。\n招式的事明天再说吧。"
+      }
+    ]
+  },
+  {
+    "file": "memes.js",
+    "id": "meme_mom_call",
+    "type": "travel",
+    "group": "meme",
+    "weight": "",
+    "repeat": true,
+    "minCh": "",
+    "maxCh": "",
+    "region": "",
+    "title": "妈妈打来电话",
+    "lines": [
+      {
+        "role": "标题",
+        "text": "妈妈打来电话"
+      },
+      {
+        "role": "正文",
+        "text": "「喂？最近在外面怎么样啊？吃饭了吗？」\n「……你现在养了几只精灵了？别老捡路边那些没人要的回来。」\n你看了看身后浩浩荡荡的队伍，沉默了。"
+      },
+      {
+        "role": "选项",
+        "text": "如实报数"
+      },
+      {
+        "role": "选项",
+        "text": "「就一只。」"
+      },
+      {
+        "role": "选项",
+        "text": "把电话递给{lead}"
+      },
+      {
+        "role": "标题",
+        "text": "妈妈骂了你二十分钟"
+      },
+      {
+        "role": "正文",
+        "text": "「${n} 只？你养得起吗你？你小时候连金鱼都养死过！」\n骂完之后，她叹了口气：「……缺钱就说。别一个人扛着。」\n挂了电话，你抱着精灵们坐了很久。"
+      },
+      {
+        "role": "标题",
+        "text": "你说谎了"
+      },
+      {
+        "role": "正文",
+        "text": "「就一只，很乖的。」\n话音刚落，身后的精灵们开始集体打闹，{lead}还叫了一声。\n电话那头沉默了三秒：「你那只，好热闹啊。」"
+      },
+      {
+        "role": "标题",
+        "text": "{lead}对着电话叫了一声"
+      },
+      {
+        "role": "正文",
+        "text": "你把手机凑近{lead}，它歪了歪头，对着听筒发出一个又短又响的声音。\n电话那头笑了起来：「哎哟，这是跟我打招呼呢。」\n那天晚上妈妈说了很多话，语气一直是笑的。"
+      }
+    ]
+  }
+]

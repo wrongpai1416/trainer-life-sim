@@ -119,7 +119,7 @@ export const WILD_EVENTS = [
         ctx.vars.w = ctx.nm(ctx.data.sp);
         if (ctx.chance(Math.min(0.95, ctx.catchP(ctx.data.sp, b) * 1.6))) {
           const r = ctx.addMon(ctx.data.sp, { shiny: ctx.data.shiny });
-          return { icon: 'sparkle', title: '{w}在睡梦中被收服了', text: `灵球轻轻碰到它，它连眼睛都没睁开就被吸了进去。等它醒来，已经是你的伙伴了。${r.text ? '\n' + r.text : ''}` };
+          return { icon: 'sparkle', title: '{w}在睡梦中被收服了', text: `精灵球轻轻碰到它，它连眼睛都没睁开就被吸了进去。等它醒来，已经是你的伙伴了。${r.text ? '\n' + r.text : ''}` };
         }
         return { title: '{w}被吵醒了', text: '你一脚踩断了一根树枝。{w}一个激灵跳起来，瞪了你一眼就跑了。' };
       },
@@ -155,7 +155,7 @@ export const WILD_EVENTS = [
       take(ctx) {
         const r = ctx.addMon(ctx.data.sp, { shiny: ctx.data.shiny, bond: 45 });
         ctx.vars.w = ctx.nm(ctx.data.sp);
-        return { icon: 'heart', title: '{w}加入了队伍', text: `它高兴地叫了一声，自己钻进了你递过去的灵球。${r.text ? '\n' + r.text : ''}` };
+        return { icon: 'heart', title: '{w}加入了队伍', text: `它高兴地叫了一声，自己钻进了你递过去的精灵球。${r.text ? '\n' + r.text : ''}` };
       },
       shoo(ctx) {
         ctx.vars.w = ctx.nm(ctx.data.sp);

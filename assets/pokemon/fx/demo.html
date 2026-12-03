@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>招式特效预览 · 18 属性</title>
+<link rel="stylesheet" href="./type-fx.css" />
+<style>
+  :root {
+    --bg: #0d1018;
+    --panel: #161b26;
+    --line: #26303f;
+    --ink: #e8eef7;
+    --ink2: #9aa8bb;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: radial-gradient(1200px 600px at 50% -10%, #1b2434, var(--bg));
+    color: var(--ink);
+    font: 14px/1.6 "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+    padding: 32px 20px 64px;
+  }
+  header { max-width: 980px; margin: 0 auto 24px; }
+  h1 { margin: 0 0 6px; font-size: 22px; letter-spacing: 0.02em; }
+  p.sub { margin: 0; color: var(--ink2); }
+  .toolbar { max-width: 980px; margin: 18px auto 22px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  button {
+    appearance: none;
+    border: 1px solid var(--line);
+    background: var(--panel);
+    color: var(--ink);
+    padding: 8px 16px;
+    border-radius: 999px;
+    font: inherit;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  button:hover { border-color: #3b4a60; background: #1b2230; }
+  button.on { border-color: #4c7dff; background: #18233d; }
+  .hint { color: var(--ink2); font-size: 12px; }
+  .grid {
+    max-width: 980px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 14px;
+  }
+  .card {
+    position: relative;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: linear-gradient(180deg, #171d29, #11151e);
+    padding: 14px 12px 12px;
+    cursor: pointer;
+    overflow: hidden;
+    text-align: center;
+    transition: transform 0.15s, border-color 0.15s;
+  }
+  .card:hover { transform: translateY(-2px); border-color: #3b4a60; }
+  .card:active { transform: translateY(0) scale(0.99); }
+  .stage {
+    position: relative;
+    width: 96px;
+    height: 96px;
+    margin: 0 auto 8px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: radial-gradient(circle at 50% 35%, color-mix(in srgb, var(--c) 38%, transparent), transparent 70%);
+    box-shadow: inset 0 0 24px color-mix(in srgb, var(--c) 28%, transparent);
+  }
+  .orb {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 38% 32%, #fff 0 8%, var(--c) 42%, color-mix(in srgb, var(--c) 55%, #000) 100%);
+    box-shadow: 0 0 18px color-mix(in srgb, var(--c) 60%, transparent);
+  }
+  .name { font-weight: 700; letter-spacing: 0.04em; }
+  .en { color: var(--ink2); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; }
+  .big {
+    max-width: 980px;
+    margin: 0 auto 26px;
+    position: relative;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: linear-gradient(180deg, #151b26, #0f141c);
+    padding: 22px;
+    display: flex;
+    gap: 22px;
+    align-items: center;
+  }
+  .big .slot {
+    position: relative;
+    width: 220px;
+    height: 180px;
+    flex: 0 0 auto;
+    border-radius: 16px;
+    display: grid;
+    place-items: center;
+    background: radial-gradient(60% 60% at 50% 60%, color-mix(in srgb, var(--c, #4c7dff) 22%, transparent), transparent 72%);
+    overflow: hidden;
+  }
+  .big .slot .orb { width: 96px; height: 96px; }
+  .big .meta { min-width: 0; }
+  .big .meta h2 { margin: 0 0 4px; font-size: 18px; }
+  .big .meta p { margin: 0 0 10px; color: var(--ink2); font-size: 13px; }
+  code {
+    display: block;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #0b0f16;
+    border: 1px solid var(--line);
+    color: #a8c4ff;
+    font: 12px/1.5 ui-monospace, "Cascadia Mono", Consolas, monospace;
+    white-space: pre-wrap;
+    word-break: break-all;
+  }
+  footer { max-width: 980px; margin: 26px auto 0; color: var(--ink2); font-size: 12px; }
+</style>
+</head>
+<body>
+  <header>
+    <h1>招式特效 · 18 属性纯 CSS 预览</h1>
+    <p class="sub">点任意卡片重播。没有图片、没有依赖，可以直接搬进游戏里的战斗界面。</p>
+  </header>
+
+  <div class="toolbar">
+    <button id="all" class="on">一起播放</button>
+    <button id="slow">慢放 ×2</button>
+    <button id="loop">循环</button>
+    <span class="hint">调 <code style="display:inline;padding:2px 6px">--tfx-dur</code> 可以改时长；系统开了“减少动态效果”时会自动降级。</span>
+  </div>
+
+  <div class="big" id="big">
+    <div class="slot" id="bigSlot"><div class="orb"></div></div>
+    <div class="meta">
+      <h2 id="bigName">火</h2>
+      <p id="bigDesc">火苗上窜 + 火星 + 余烬</p>
+      <code id="bigCode">&lt;div class="tfx" data-type="fire"&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/div&gt;</code>
+    </div>
+  </div>
+
+  <div class="grid" id="grid"></div>
+
+  <footer>
+    清单见 <b>type-fx.json</b>，播放器见 <b>type-fx.js</b>（playFx / mountFx）。<br />
+    接进现有战斗界面：把 .tfx 放进 .spot 里，命中时按招式属性调用一次即可。
+  </footer>
+
+<script>
+const TYPES = [
+  ['normal', '一般', '#9fa19f', '闪光内核 + 冲击环 + 尘点'],
+  ['fire', '火', '#e62829', '火苗上窜 + 火星 + 余烬'],
+  ['water', '水', '#2980ef', '水核 + 水环 + 水珠下落'],
+  ['electric', '电', '#e8b000', '闪电斜纹 + 电弧旋转 + 火花'],
+  ['grass', '草', '#3fa129', '草核 + 叶片旋飞 + 孢点'],
+  ['ice', '冰', '#3dcef3', '冰核 + 六角冰晶 + 霜点'],
+  ['fighting', '格斗', '#ff8000', '拳劲核 + 冲击十字 + 尘点'],
+  ['poison', '毒', '#9141cb', '毒核 + 气泡上升 + 毒点'],
+  ['ground', '地面', '#915121', '土核 + 地面崩裂 + 土块飞溅'],
+  ['flying', '飞行', '#81b9ef', '风核 + 风切条纹 + 气流'],
+  ['psychic', '超能', '#ef4179', '超能核 + 同心波纹 + 能量旋臂'],
+  ['bug', '虫', '#91a119', '虫核 + 虫群点阵 + 飞虫'],
+  ['rock', '岩石', '#afa981', '石核 + 碎岩多边形 + 石屑'],
+  ['ghost', '幽灵', '#704170', '鬼火核 + 虚线魂环 + 幽魂'],
+  ['dragon', '龙', '#5060e1', '龙核 + 龙息旋涡 + 光点'],
+  ['dark', '恶', '#624d4e', '暗核 + 撕裂碎片 + 暗点'],
+  ['steel', '钢', '#60a1b8', '钢核 + 金属高光 + 火星'],
+  ['fairy', '妖精', '#ef70ef', '妖精核 + 粉星光斑 + 星点'],
+];
+
+const grid = document.getElementById('grid');
+const big = document.getElementById('big');
+const bigSlot = document.getElementById('bigSlot');
+const bigName = document.getElementById('bigName');
+const bigDesc = document.getElementById('bigDesc');
+const bigCode = document.getElementById('bigCode');
+
+let slow = false;
+let loop = false;
+let current = 'fire';
+let timer = null;
+
+function fxHtml(type) {
+  return `<div class="tfx" data-type="${type}"><i></i><i></i><i></i></div>`;
+}
+
+function play(host, type) {
+  host.querySelectorAll(':scope > .tfx').forEach((n) => n.remove());
+  host.insertAdjacentHTML('beforeend', fxHtml(type));
+  const fx = host.lastElementChild;
+  fx.style.setProperty('--tfx-dur', slow ? '1.4s' : '0.7s');
+  fx.classList.add('tfx-play');
+  return fx;
+}
+
+function select(type) {
+  const row = TYPES.find((t) => t[0] === type) || TYPES[0];
+  current = type;
+  big.style.setProperty('--c', row[2]);
+  bigName.textContent = row[1];
+  bigDesc.textContent = row[3];
+  bigCode.textContent = `<div class="tfx" data-type="${type}"><i></i><i></i><i></i></div>`;
+  play(bigSlot, type);
+  grid.querySelectorAll('.card').forEach((c) => c.classList.toggle('on', c.dataset.type === type));
+}
+
+function schedule() {
+  clearTimeout(timer);
+  if (!loop) return;
+  timer = setTimeout(() => {
+    play(bigSlot, current);
+    schedule();
+  }, slow ? 1600 : 1000);
+}
+
+for (const [type, zh, color, desc] of TYPES) {
+  const card = document.createElement('div');
+  card.className = 'card';
+  card.dataset.type = type;
+  card.style.setProperty('--c', color);
+  card.innerHTML = `<div class="stage"><div class="orb"></div></div><div class="name">${zh}</div><div class="en">${type}</div>`;
+  card.addEventListener('click', () => {
+    select(type);
+    schedule();
+  });
+  grid.appendChild(card);
+}
+
+document.getElementById('all').addEventListener('click', (e) => {
+  e.currentTarget.classList.toggle('on');
+  grid.querySelectorAll('.card').forEach((card, i) => {
+    setTimeout(() => play(card.querySelector('.stage'), card.dataset.type), i * 60);
+  });
+});
+
+document.getElementById('slow').addEventListener('click', (e) => {
+  slow = !slow;
+  e.currentTarget.classList.toggle('on', slow);
+  select(current);
+  schedule();
+});
+
+document.getElementById('loop').addEventListener('click', (e) => {
+  loop = !loop;
+  e.currentTarget.classList.toggle('on', loop);
+  schedule();
+});
+
+select('fire');
+</script>
+</body>
+</html>

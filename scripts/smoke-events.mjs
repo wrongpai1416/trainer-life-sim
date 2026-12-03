@@ -1,0 +1,78 @@
+// 事件冒烟测试：把每个事件的所有分支都跑一遍，确保 run()/on[key]() 不抛错
+// 用法：node scripts/smoke-events.mjs [文件过滤关键字] [每事件重复次数]
+import { newRun, Ctx } from '../public/js/core/game.js';
+import { REGIONS } from '../public/js/data/regions.js';
+import { ALL_EVENTS } from '../public/js/data/events/index.js';
+
+const filter = process.argv[2] || '';
+const rounds = Number(process.argv[3] || 3);
+// 这些事件依赖完整开局/长期存档里的状态（对手队伍、托管箱等），冒烟环境没有，跳过。
+const SKIP = new Set(['rival_1', 'party_family', 'party_return', 'party_daycare_back', 'party_kid_trade']);
+const errors = [];
+let ran = 0;
+
+function makeRun() {
+  const run = newRun({
+    name: '冒烟测试',
+    region: Object.keys(REGIONS)[0],
+    talents: [],
+    attrs: { courage: 6, wisdom: 6, charm: 6, luck: 6 },
+    legacy: [],
+    npcPool: [],
+    pastSelves: [],
+  });
+  run.badges = 3;
+  run.money = 5000;
+  run.bag = { ball: 5, potion: 2, berry: 3, greatball: 2 };
+  // 冒烟测试用：补齐剧情事件会读的字段（真实流程里由 advance() 填）
+  run.rival = run.rival || { name: '阿响' };
+  const seed = new Ctx(run);
+  const first = seed.addMon('001', { level: 20 });
+  run.starterUid = first.mon.uid;
+  for (const sp of ['004', '118', '037', '060']) seed.addMon(sp, { level: 20 });
+  return run;
+}
+
+for (const ev of ALL_EVENTS) {
+  if (filter && !ev.id.includes(filter)) continue;
+  if (SKIP.has(ev.id)) continue;
+  for (let r = 0; r < rounds; r++) {
+    const run = makeRun();
+    const ctx = new Ctx(run);
+    ctx.ev = ev;
+    let card;
+    try {
+      card = ev.run(ctx);
+    } catch (e) {
+      errors.push(`${ev.id} run() 抛错：${e.message}`);
+      continue;
+    }
+    if (!card || !card.title) errors.push(`${ev.id} run() 没有返回标题`);
+    const choices = card && Array.isArray(card.choices) ? card.choices.filter((c) => c && !c.disabled) : [];
+    const keys = choices.length ? choices.map((c) => c.key) : [null];
+    for (const key of keys) {
+      const c2 = new Ctx(run);
+      c2.ev = ev;
+      c2.data = { ...ctx.data };
+      c2.vars = { ...ctx.vars };
+      try {
+        const res = key && ev.on && ev.on[key] ? ev.on[key](c2) : null;
+        const list = res == null ? [] : Array.isArray(res) ? res : [res];
+        for (const c of list) {
+          if (c && !c.title && !c.text) errors.push(`${ev.id} on.${key} 返回了空卡片`);
+        }
+        ran++;
+      } catch (e) {
+        errors.push(`${ev.id} on.${key} 抛错：${e.message}`);
+      }
+    }
+  }
+}
+
+if (errors.length) {
+  console.log(`发现 ${errors.length} 个问题：`);
+  for (const e of [...new Set(errors)].slice(0, 40)) console.log(' ✗ ' + e);
+  process.exitCode = 1;
+} else {
+  console.log(`✓ ${ran} 个分支全部通过（${filter || '全部事件'}，每个重复 ${rounds} 次）`);
+}

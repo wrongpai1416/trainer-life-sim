@@ -13,6 +13,86 @@ import { sfx, soundOn, setSound } from './sound.js';
 const TERRAINS = ['grass', 'forest', 'water', 'sea', 'cave', 'mountain', 'city', 'snow', 'volcano', 'ruins', 'night', 'gym', 'league'];
 const KIND = { wild: '野生精灵', trainer: '训练家', gym: '道馆战', rival: '劲敌', villain: '反派', npc: '世界线', elite: '四天王', champion: '冠军战', legend: '传说' };
 const RESULT = { win: ['胜利', 'win'], lose: ['战败', 'lose'], caught: ['收服成功', 'win'], run: ['逃走了', 'lose'] };
+
+// 招式演出：轨迹来自 Showdown 官方动画源码（public/fx/fx-seq.json），
+// 每招会播放多段特效；没有专属源码的招式退回「按属性选图 + 单段飞入」。
+const MOVE_FX = await (async () => {
+  try { return await (await fetch('fx/move-fx.json')).json(); } catch { return null; }
+})();
+const FX_SEQ = await (async () => {
+  try { return await (await fetch('fx/fx-seq.json')).json(); } catch { return null; }
+})();
+const normMove = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+const FX_SIZE = 118;
+
+function playMoveFx(spot, arena, side, type, key, hit) {
+  try {
+    const other = side === 'p' ? 'f' : 'p';
+    const box = arena.getBoundingClientRect();
+    const center = (s) => {
+      const r = spot[s].querySelector('.mon').getBoundingClientRect();
+      return { x: r.left + r.width / 2 - box.left, y: r.top + r.height / 2 - box.top };
+    };
+    const C = { A: center(side), B: center(other) };
+    const k = Math.max(0.55, Math.min(1.1, box.width / 620));
+    const mk = (file, x, y, size) => {
+      const img = document.createElement('img');
+      img.className = 'move-fx';
+      img.src = 'fx/showdown/' + (/\.\w+$/.test(file) ? file : file + '.png');
+      img.alt = '';
+      img.style.left = x + 'px';
+      img.style.top = y + 'px';
+      img.style.width = img.style.height = size + 'px';
+      img.style.marginLeft = -size / 2 + 'px';
+      img.style.marginTop = -size / 2 + 'px';
+      return img;
+    };
+    const seq = FX_SEQ && FX_SEQ.moves[normMove(key)];
+    if (seq && seq.steps.length) {
+      if (seq.bg && seq.bg.color) {
+        const bg = document.createElement('div');
+        bg.className = 'fx-bg';
+        bg.style.background = seq.bg.color;
+        arena.appendChild(bg);
+        setTimeout(() => bg.remove(), (seq.bg.time || 400) + 200);
+      }
+      let maxEnd = 0;
+      for (const st of seq.steps) {
+        const c = C[st.a] || C.B;
+        const big = st.s1 > 1.4 || st.s0 > 1.4 ? 1.25 : 1;
+        const img = mk(st.img, c.x, c.y, FX_SIZE * k * big);
+        const from = { transform: `translate(${st.x0 * k}px, ${-st.y0 * k}px) scale(${st.s0})`, opacity: st.o0 };
+        const to = { transform: `translate(${st.x1 * k}px, ${-st.y1 * k}px) scale(${st.s1})`, opacity: st.o1 };
+        img.animate([from, to], { duration: st.t, delay: st.d, easing: 'linear', fill: 'both' });
+        arena.appendChild(img);
+        maxEnd = Math.max(maxEnd, st.d + st.t);
+        setTimeout(() => img.remove(), st.d + st.t + 200);
+      }
+      if (hit) {
+        arena.classList.add('fx-shake');
+        setTimeout(() => arena.classList.remove('fx-shake'), Math.max(320, maxEnd + 120));
+      }
+      return;
+    }
+    // 兜底：按属性选图，从攻击方飞向对手
+    const file = (MOVE_FX && (MOVE_FX.moves[normMove(key)] || MOVE_FX.typeFallback[type])) || 'impact.png';
+    const size = FX_SIZE * 0.85;
+    const img = mk(file, C.B.x, C.B.y, size);
+    const dx = C.A.x - C.B.x;
+    const dy = C.A.y - C.B.y;
+    img.animate([
+      { transform: `translate(${dx}px, ${dy}px) scale(.5)`, opacity: 0 },
+      { transform: 'translate(0,0) scale(1)', opacity: 1, offset: 0.72 },
+      { transform: 'translate(0,0) scale(1.3)', opacity: 0 },
+    ], { duration: 520, easing: 'ease-out', fill: 'both' });
+    arena.appendChild(img);
+    setTimeout(() => img.remove(), 700);
+    if (hit) {
+      arena.classList.add('fx-shake');
+      setTimeout(() => arena.classList.remove('fx-shake'), 380);
+    }
+  } catch { /* 素材缺失时静默降级 */ }
+}
 const BURST = '<svg viewBox="0 0 100 100"><path d="M50 4l9 25 26-9-12 24 24 12-26 7 7 27-23-15-13 23-6-26-27 6 15-22L6 43l26-4-9-26 22 13z" fill="currentColor" stroke="#1D2342" stroke-width="4" stroke-linejoin="round"/></svg>';
 
 // 顶栏已经有「劲敌」「四天王」这类标签，对手名字开头的同一个头衔就不再重复
@@ -180,6 +260,7 @@ export function runBattleUI(b, { hint = false, onEnd, playerName = '你' }) {
           }
           sfx('attack');
           sp.classList.add('lunge');
+          playMoveFx(spot, arena, e.side, e.type, e.key, true);
           await delay(240);
           sp.classList.remove('lunge');
         } else if (e.kind === 'hit') {
@@ -272,7 +353,7 @@ export function runBattleUI(b, { hint = false, onEnd, playerName = '你' }) {
     if (ended) return;
     ended = true;
     const [txt, cls] = RESULT[result] || RESULT.lose;
-    // 收服成功的音乐在灵球扣上时已经放过了
+    // 收服成功的音乐在精灵球扣上时已经放过了
     if (result !== 'caught') sfx(result === 'win' ? 'win' : result === 'run' ? 'run' : 'lose');
     const r = q('.result');
     r.querySelector('span').textContent = txt;

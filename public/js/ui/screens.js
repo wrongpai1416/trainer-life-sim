@@ -19,7 +19,7 @@ import { esc, rich, plain, sheet, toast, confirmBox } from './dom.js';
 import { app, go, register } from './app.js';
 import { soundOn, setSound } from './sound.js';
 
-const REGION_SHORT = { qinglan: '青岚', jinsui: '金穗', shanhu: '珊瑚', shuangyuan: '霜原' };
+const REGION_SHORT = { kanto: '关东', johto: '城都', hoenn: '丰缘', sinnoh: '神奥', unova: '合众', kalos: '卡洛斯', alola: '阿罗拉', galar: '伽勒尔', paldea: '帕底亚' };
 const GALLERY_WORDS = { player: '你', lead: '伙伴', region: '这片土地', home: '家乡', rival: '劲敌', prof: '博士' };
 const STAT_LABELS = ['HP', '攻击', '防御', '特攻', '特防', '速度'];
 const HAB = { grass: '草丛', forest: '森林', water: '水边', sea: '海边', cave: '洞穴', mountain: '山地', city: '城镇', snow: '雪地', volcano: '火山', ruins: '遗迹', night: '夜晚' };
