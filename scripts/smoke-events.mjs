@@ -1,6 +1,6 @@
 // 事件冒烟测试：把每个事件的所有分支都跑一遍，确保 run()/on[key]() 不抛错
 // 用法：node scripts/smoke-events.mjs [文件过滤关键字] [每事件重复次数]
-import { newRun, Ctx } from '../public/js/core/game.js';
+import { newRun, Ctx, fill } from '../public/js/core/game.js';
 import { REGIONS } from '../public/js/data/regions.js';
 import { ALL_EVENTS } from '../public/js/data/events/index.js';
 
@@ -10,6 +10,16 @@ const rounds = Number(process.argv[3] || 3);
 const SKIP = new Set(['rival_1', 'party_family', 'party_return', 'party_daycare_back', 'party_kid_trade']);
 const errors = [];
 let ran = 0;
+// 填完占位符以后不该出现的东西
+const BAD_TEXT = /undefined|NaN|\[object|\{[a-zA-Z_]+\}/;
+function checkText(run, ev, where, card, vars) {
+  if (!card) return;
+  for (const [k, v] of [['标题', card.title], ['正文', card.text], ...(card.choices || []).filter(Boolean).map((c) => ['选项', c.label])]) {
+    if (typeof v !== 'string') continue;
+    const out = fill(run, v, vars);
+    if (BAD_TEXT.test(out)) errors.push(`${ev.id} ${where} 的${k}有没填上的内容：${out.replace(/\n/g, ' ').slice(0, 50)}`);
+  }
+}
 
 function makeRun() {
   const run = newRun({
@@ -48,18 +58,21 @@ for (const ev of ALL_EVENTS) {
       continue;
     }
     if (!card || !card.title) errors.push(`${ev.id} run() 没有返回标题`);
+    for (const c of Array.isArray(card) ? card : [card]) checkText(run, ev, 'run()', c, ctx.vars);
     const choices = card && Array.isArray(card.choices) ? card.choices.filter((c) => c && !c.disabled) : [];
     const keys = choices.length ? choices.map((c) => c.key) : [null];
     for (const key of keys) {
       const c2 = new Ctx(run);
       c2.ev = ev;
       c2.data = { ...ctx.data };
-      c2.vars = { ...ctx.vars };
+      // 真实流程里，选完选项会新建一个 ctx：data 会保留，vars 不会（见 game.js 的 choose）
+      c2.vars = {};
       try {
         const res = key && ev.on && ev.on[key] ? ev.on[key](c2) : null;
         const list = res == null ? [] : Array.isArray(res) ? res : [res];
         for (const c of list) {
           if (c && !c.title && !c.text) errors.push(`${ev.id} on.${key} 返回了空卡片`);
+          checkText(run, ev, `on.${key}`, c, c2.vars);
         }
         ran++;
       } catch (e) {

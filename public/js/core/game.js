@@ -1,14 +1,16 @@
 // 游戏流程核心：一次「人生」（run）的状态、事件调度、卡片记录、结局
 // 不碰界面。界面层调用 newRun / advance / choose / createBattle / battleDone。
 import { SPECIES, SPECIES_LIST } from '../data/species.js';
+import '../data/species-fixes.js';
 import { ITEMS } from '../data/items.js';
 import { MOVES } from '../data/moves.js';
 import { TALENTS, GRADE_NAMES } from '../data/talents.js';
 import { REGIONS } from '../data/regions.js';
 import { ENDINGS, CHAMPION_VARIANTS } from '../data/endings.js';
+import { ACHIEVEMENTS, ACH_MAP } from '../data/achievements.js';
 import { EVENT_MAP, TRAVEL_EVENTS } from '../data/events/index.js';
 import { rand, ri, pick, chance, weighted, shuffle, uid } from './rng.js';
-import { makeMon, formForTier, stageOf, prevOf, evoList, baseOf, hasFamily, autoMoves, monName } from './monster.js';
+import { makeMon, formForTier, stageOf, prevOf, evoList, baseOf, hasFamily, autoMoves, usableMoves, validateMoves, monName } from './monster.js';
 import { Battle, makeBM } from './battle.js';
 
 export const MAX_LOSSES = 6;
@@ -102,7 +104,9 @@ export function newRun(setup) {
     cardSeq: 0,
     pending: null,
     ending: null,
-    stats: { caught: 0, wins: 0, battles: 0, shinies: 0, evolved: 0, events: 0, npcWins: 0 },
+    stats: { caught: 0, wins: 0, battles: 0, shinies: 0, evolved: 0, events: 0, npcWins: 0, evoCancel: 0, hatched: 0, crits: 0, superEff: 0, endured: 0, transforms: 0, ohko: 0, moveUse: {} },
+    ach: [],
+    achNew: [],
     dexSeen: [],
     dexCaught: [],
   };
@@ -127,6 +131,7 @@ function startChapter(run) {
 export function advance(run) {
   if (run.pending || run.ending) return false;
   if (hatchEggs(run)) return true;
+  if (maybeEvolve(run)) return true;
   let token = run.plan.shift();
   if (token === undefined) {
     startChapter(run);
@@ -143,6 +148,45 @@ export function advance(run) {
     return advance(run);
   }
   execEvent(run, ctx, ev, token === 'travel');
+  return true;
+}
+
+// ───────────────── 进化 ─────────────────
+// 徽章数够了的宝可梦算「准备好了」，之后在旅途中一只一只地发光（卡片在 data/events/evolution.js）。
+// 等待的步数越多越容易触发：第 1 步 15%，第 2 步 45%，第 3 步一定会；刚打赢的那只有 55% 当场进化。
+export function readyToEvolve(run) {
+  const shift = run.mods.evoShift || 0;
+  return run.party.filter(
+    (m) => !m.isEgg && !m.noEvo && (m.evoPause || 0) <= run.stats.events && SPECIES[m.sp] && formForTier(m.sp, run.badges, { shift }) !== m.sp,
+  );
+}
+
+function maybeEvolve(run) {
+  const ev = EVENT_MAP.evo_moment;
+  const ready = ev ? readyToEvolve(run) : [];
+  const hint = run.evoHint;
+  run.evoHint = null;
+  if (!ready.length) return false;
+  for (const m of ready) m.evoWait = (m.evoWait || 0) + 1;
+  let mon = null;
+  let why = 'walk';
+  const fought = hint && ready.find((m) => m.uid === hint.uid);
+  if (fought && fought.evoWait >= 1 && chance(0.55)) {
+    mon = fought;
+    why = 'battle';
+  } else {
+    const due = ready.filter((m) => m.evoWait >= 3);
+    if (due.length) mon = due[0];
+    else {
+      const maybe = ready.filter((m) => chance(m.evoWait >= 2 ? 0.45 : 0.15));
+      if (maybe.length) mon = pick(maybe);
+    }
+  }
+  if (!mon) return false;
+  mon.evoWait = 0;
+  const ctx = new Ctx(run);
+  ctx.data = { uid: mon.uid, why };
+  execEvent(run, ctx, ev, false);
   return true;
 }
 
@@ -228,6 +272,7 @@ export function createBattle(run) {
         hpFrac: spec.carryHp ? m.hpFrac ?? 1 : 1,
         status: spec.carryHp ? m.status : null,
         mul: 1.06 + 0.1 * Math.min(100, m.bond || 0) / 100,
+        moves: (m.moves && validateMoves(m.sp, run.badges, m.moves)) || undefined,
       }),
     );
   let boost = 1;
@@ -254,6 +299,7 @@ export function battleDone(run, b) {
     }
   }
   for (const fm of b.f.team) markSeen(run, fm.sp);
+  addBattleUsage(run, b.usage);
   const ctx = new Ctx(run);
   ctx.ev = EVENT_MAP[p.ev] || { id: p.ev, on: {} };
   ctx.data = p.data || {};
@@ -261,6 +307,7 @@ export function battleDone(run, b) {
   ctx.battle_ = b;
   if (result === 'win') {
     run.stats.wins++;
+    if (b.pa && b.pa.ref) run.evoHint = { uid: b.pa.ref };
     run.chExp = Math.min(4, (run.chExp || 0) + 1);
     if (p.spec.prize) run.money += p.spec.prize;
     ctx.bondAll(2);
@@ -285,6 +332,49 @@ export function battleDone(run, b) {
   settle(run, ctx, h ? h(ctx) : null);
   return true;
 }
+
+/** 把一场对战里玩家这边的统计（battle.js 的 b.usage）累加进这一世的 stats，给成就用 */
+function addBattleUsage(run, u) {
+  if (!u) return;
+  const s = run.stats;
+  s.moveUse = s.moveUse || {};
+  for (const [mid, n] of Object.entries(u.moves || {})) s.moveUse[mid] = (s.moveUse[mid] || 0) + n;
+  for (const k of ['crits', 'superEff', 'endured', 'transforms', 'ohko']) s[k] = (s[k] || 0) + (u[k] || 0);
+}
+
+// ───────────────── 成就 ─────────────────
+/** 解锁一个成就（只记在这一世；界面会读 run.achNew 弹提示并写进跨周目记录） */
+export function unlockAchievement(run, id) {
+  if (!ACH_MAP[id]) {
+    console.warn('未知成就：', id);
+    return false;
+  }
+  run.ach = run.ach || [];
+  run.achNew = run.achNew || [];
+  if (run.ach.includes(id)) return false;
+  run.ach.push(id);
+  run.achNew.push(id);
+  return true;
+}
+
+/** 检查所有带 test 的成就。meta 是跨周目记录；got 是已经解锁过的（跨周目），用来跳过 */
+export function checkAchievements(run, meta, got = {}) {
+  const out = [];
+  for (const a of ACHIEVEMENTS) {
+    if (!a.test || got[a.id] || (run && run.ach && run.ach.includes(a.id))) continue;
+    let ok = false;
+    try {
+      ok = !!a.test(run || EMPTY_RUN, meta || {}, SPECIES, ENDINGS);
+    } catch {
+      ok = false;
+    }
+    if (!ok) continue;
+    if (run) unlockAchievement(run, a.id);
+    out.push(a.id);
+  }
+  return out;
+}
+const EMPTY_RUN = { party: [], legacy: [], flags: {}, rival: {}, stats: { moveUse: {} }, badges: 0, losses: 0, money: -1 };
 
 // ───────────────── 卡片 ─────────────────
 function snapshot(run) {
@@ -355,6 +445,7 @@ function hatchEggs(run) {
   const egg = run.party.find((m) => m.isEgg && m.egg <= 0);
   if (!egg) return false;
   delete egg.isEgg;
+  run.stats.hatched = (run.stats.hatched || 0) + 1;
   const ctx = new Ctx(run);
   ctx.ev = { id: 'hatch' };
   markSeen(run, egg.sp);
@@ -390,6 +481,8 @@ export function championEndings(run) {
   if (alive.some((m) => SPECIES[m.sp].legendary)) out.push('champ_legend');
   if (alive.some((m) => m.origin === 'legacy')) out.push('champ_legacy');
   if (alive.some((m) => m.shiny)) out.push('champ_shiny');
+  if (alive.some((m) => m.sp === '129')) out.push('champ_karp');
+  if (alive.length >= 3 && alive.every((m) => stageOf(m.sp) === 1 && evoList(SPECIES[m.sp]).length > 0)) out.push('champ_unevolved');
   const ordered = CHAMPION_VARIANTS.filter((id) => out.includes(id));
   return ordered.length ? [ordered[0], 'champion', ...ordered.slice(1)] : ['champion'];
 }
@@ -542,7 +635,26 @@ export class Ctx {
     mon.sp = to;
     this.run.stats.evolved++;
     markCaught(this.run, to);
+    delete mon.evoWait;
     return from;
+  }
+  /** 这只宝可梦还有没有下一形态 */
+  canEvolve(mon) {
+    return !!mon && !mon.isEgg && evoList(SPECIES[mon.sp]).length > 0;
+  }
+  /** 立刻进化到下一形态（有分支时随机挑一个，也可以用 to 指定）。返回 { from, to }，不能进化时返回 null。卡片文字由事件自己写 */
+  evolveNext(mon, to) {
+    if (!this.canEvolve(mon)) return null;
+    const list = evoList(SPECIES[mon.sp]);
+    const target = to && list.some((e) => e.to === to) ? to : pick(list).to;
+    if (!SPECIES[target]) return null;
+    const from = this.evolve(mon, target);
+    this.bond(mon, 5);
+    return { from, to: target };
+  }
+  /** 解锁成就，id 见 data/achievements.js */
+  achieve(id) {
+    return unlockAchievement(this.run, id);
   }
 
   /** 从当前地点随机一只野生精灵 */
@@ -627,41 +739,19 @@ export class Ctx {
     return pushCard(this.run, spec, this);
   }
 
-  /** 拿到新徽章之后：进化、学新招式、特训天赋 */
+  /** 拿到新徽章之后：学新招式、特训天赋。进化不在这里，见 maybeEvolve() */
   growUp(oldTier) {
     const run = this.run;
-    const shift = run.mods.evoShift || 0;
-    const oldMoves = {};
-    for (const m of this.alive) oldMoves[m.uid] = autoMoves(m.sp, oldTier);
-    for (const m of this.alive) {
-      const to = formForTier(m.sp, run.badges, { shift });
-      if (to === m.sp) continue;
-      const from = this.evolve(m, to);
-      this.bond(m, 5);
-      const a = SPECIES[from].name;
-      const b = SPECIES[to].name;
-      this.say({
-        kind: 'evolve',
-        icon: 'sparkle',
-        title: pick([`${a}进化成了${b}！`, `咦？${a}的样子……`, `${a}长大了，变成了${b}`, `恭喜！${a}进化了！`]),
-        text: pick([
-          `${a}的身体突然发出耀眼的白光——光芒散去后，站在那里的是【${b}】！`,
-          `那天夜里，${a}一直睡不安稳。第二天早上，你看到的是一只【${b}】。它看起来有点不好意思。`,
-          `徽章入手的瞬间，${a}也像是受到了鼓舞，在光芒中进化成了【${b}】！`,
-          `「咔、咔……」${a}的身体在变化。几秒钟后，【${b}】骄傲地挺起了胸膛。`,
-        ]),
-      });
-    }
     const lines = [];
     for (const m of this.alive) {
-      const now = autoMoves(m.sp, run.badges);
-      const fresh = now.filter((mid) => !oldMoves[m.uid].includes(mid));
-      if (fresh.length) lines.push(`【${SPECIES[m.sp].name}】学会了${fresh.map((x) => `「${MOVES_NAME(x)}」`).join('、')}`);
+      const before = new Set(usableMoves(m.sp, oldTier));
+      const fresh = usableMoves(m.sp, run.badges).filter((mid) => !before.has(mid) && MOVES[mid] && MOVES[mid].cat !== 'status');
+      if (fresh.length) lines.push(`【${SPECIES[m.sp].name}】学会了${fresh.slice(0, 3).map((x) => `「${MOVES_NAME(x)}」`).join('、')}`);
     }
-    if (lines.length) this.say({ kind: 'story', icon: 'book', title: '队伍学会了新招式', text: lines.join('\n') });
+    if (lines.length) this.say({ kind: 'story', icon: 'book', title: '队伍学会了新招式', text: `${lines.join('\n')}\n想换招式，打开队伍点「配招」。` });
     if (run.mods.train) {
       this.train(run.mods.train);
-      this.say({ kind: 'story', icon: 'dumbbell', title: '训练狂魔的加练时间', text: '别人庆祝的时候，你带着全队跑了二十圈。大家都变强了一点。' });
+      this.say({ kind: 'story', icon: 'dumbbell', title: '训练狂魔的加练时间', text: '别人在庆祝，你带着全队跑了二十圈。全队变强了一点，你自己差点没跑回来。' });
     }
   }
 

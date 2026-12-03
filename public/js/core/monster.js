@@ -1,5 +1,6 @@
 // 精灵相关的计算：进化链、能力值、自动配招
 // 这个文件前端和 Worker 都会用到，不要在这里引用 window / document。
+import '../data/move-fixes.js'; // 必须最先执行：给共享的 MOVES 打补丁（变威力招式、变化招式效果、noop 标记）
 import { SPECIES, SPECIES_LIST } from '../data/species.js';
 import { MOVES, LADDERS } from '../data/moves.js';
 import { uid } from './rng.js';
@@ -99,7 +100,39 @@ export function calcStats(id, lvl) {
 
 const LEARN_CACHE = {};
 
-/** 招式表：[[招式id, 第几枚徽章后学会], ...] */
+/** 有特殊伤害规则的招式（固定伤害、看体力、看羁绊、一击必杀）按 70 威力看待；看自己体力的喷火类按满血威力 */
+function movePower(m) {
+  if (m.fixed != null || m.lowHp || m.bondPow || m.ohko) return 70;
+  return m.pow || 0;
+}
+
+/** 攻击招式（noop 不算） */
+function isAttack(m) {
+  return !!m && m.cat !== 'status' && !m.noop;
+}
+
+/** 自动配招时不会挑的招式：没效果的、自爆类、一击必杀 */
+function autoBanned(m) {
+  return !!m && (m.noop || m.selfKO || m.ohko);
+}
+
+/** 威力越大，越晚才能用：≤50 → 0，≤60 → 1，≤75 → 2，≤85 → 3，≤95 → 4，≤105 → 5，≤120 → 6，更高 → 7 */
+function powTier(p) {
+  return p <= 50 ? 0 : p <= 60 ? 1 : p <= 75 ? 2 : p <= 85 ? 3 : p <= 95 ? 4 : p <= 105 ? 5 : p <= 120 ? 6 : 7;
+}
+
+function moveTier(m) {
+  if (!m || m.noop) return 0;
+  let t = m.cat === 'status' ? 0 : powTier(movePower(m));
+  if (m.selfKO || m.ohko) t = Math.max(t, 5);
+  return t;
+}
+
+/**
+ * 招式表：[[招式id, 第几枚徽章后学会], ...]
+ * 官方学招表里进化型一出生就会 120+ 威力的招式，这里按威力往后推：实际档位 = max(表里的档位, 威力档位)。
+ * 保底：最早能学到攻击招式的那一档，至少留一个攻击招式（必要时把最弱的那个提前）。
+ */
 export function learnset(id) {
   if (LEARN_CACHE[id]) return LEARN_CACHE[id];
   const s = SPECIES[id];
@@ -131,34 +164,110 @@ export function learnset(id) {
     if (!MOVES[m]) continue;
     if (best[m] === undefined || t < best[m]) best[m] = t;
   }
-  const out = Object.entries(best).sort((a, b) => a[1] - b[1]);
+  const eff = {};
+  for (const [m, t] of Object.entries(best)) eff[m] = Math.max(t, moveTier(MOVES[m]));
+  const attacks = Object.keys(best).filter((m) => isAttack(MOVES[m]) && !autoBanned(MOVES[m]));
+  if (attacks.length) {
+    const first = Math.min(...attacks.map((m) => best[m]));
+    if (!attacks.some((m) => eff[m] <= first)) {
+      const weakest = attacks.slice().sort((a, b) => movePower(MOVES[a]) - movePower(MOVES[b]) || best[a] - best[b])[0];
+      eff[weakest] = first;
+    }
+  }
+  const out = Object.entries(eff).sort((a, b) => a[1] - b[1]);
   LEARN_CACHE[id] = out;
   return out;
 }
 
-/** 当前进度下所有能用的招式 */
+/** 当前进度下学会的所有招式（含 noop，图鉴等处用） */
 export function knownMoves(id, tier) {
   return learnset(id).filter(([, t]) => t <= tier).map(([m]) => m);
 }
 
-function moveScore(s, m) {
-  if (m.cat === 'status') return 0;
-  const pref = s.stats[1] >= s.stats[3] ? 'phys' : 'spec';
-  const stab = s.types.includes(m.type) ? 1.5 : 1;
-  const acc = m.acc === 0 ? 1.05 : m.acc / 100;
-  const catMul = m.cat === pref ? 1 : 0.75;
-  const recoil = m.recoil ? 0.9 : 1;
-  const selfDrop = m.who === 'self' && m.stat && Object.values(m.stat).some((v) => v < 0) ? 0.92 : 1;
-  return m.pow * stab * acc * catMul * recoil * selfDrop * (m.crit ? 1.06 : 1);
+/**
+ * 当前进度下真正能用的招式：去掉 noop。
+ * 只会 noop 招式的（第一章的鲤鱼王只会跃起）就留着它们；什么都不会就用「挣扎」。
+ */
+export function usableMoves(id, tier) {
+  const known = knownMoves(id, tier);
+  const ok = known.filter((m) => !MOVES[m].noop);
+  if (ok.length) return ok;
+  return known.length ? known : ['struggle'];
 }
 
-/** 自动挑选 4 个招式：本系最强 → 打击面 → 一个变化招式 → 补满 */
+/** 玩家自己配的招式里现在还能用的部分（去重、最多 4 个）；一个都不剩返回 null */
+export function validateMoves(id, tier, list) {
+  if (!Array.isArray(list) || !SPECIES[id]) return null;
+  const ok = new Set(usableMoves(id, tier));
+  const out = [];
+  for (const m of list) if (ok.has(m) && !out.includes(m)) out.push(m);
+  return out.length ? out.slice(0, 4) : null;
+}
+
+/** 自动配招打分用的威力估计：看情况才强的招式（满血时的抓狂、蛮干）打折，固定伤害按数值估 */
+function scorePower(m) {
+  if (typeof m.fixed === 'number') return m.fixed * 1.75; // 龙之怒 70、音爆 35
+  if (m.fixed === 'endeavor') return 40;
+  if (m.lowHp) return 50;
+  return movePower(m);
+}
+
+function moveScore(s, m) {
+  if (!isAttack(m)) return 0;
+  const pref = s.stats[1] >= s.stats[3] ? 'phys' : 'spec';
+  const flat = m.fixed != null || m.ohko; // 固定伤害不看攻防，也没有本系加成
+  const stab = s.types.includes(m.type) ? (flat ? 1.2 : 1.5) : 1;
+  const acc = m.acc === 0 ? 1.05 : m.acc / 100;
+  const catMul = flat || m.cat === pref ? 1 : 0.75;
+  const recoil = m.recoil ? 0.9 : 1;
+  const selfDrop = m.who === 'self' && m.stat && Object.values(m.stat).some((v) => v < 0) ? 0.92 : 1;
+  const late = m.pri < 0 ? 0.9 : 1;
+  return scorePower(m) * stab * acc * catMul * recoil * selfDrop * late * (m.crit ? 1.06 : 1);
+}
+
+/** 变化招式的大致价值（自动配招挑「最有用的一个」用），0 = 不值得带 */
+function statusScore(s, m) {
+  if (!m || m.noop || m.cat !== 'status' || m.selfKO) return 0;
+  const pref = s.stats[1] >= s.stats[3] ? 'phys' : 'spec';
+  const acc = m.acc === 0 ? 1 : m.acc / 100;
+  let v = 0;
+  if (m.transform) v += 100;
+  if (m.heal) v += 30 + m.heal * 0.6;
+  if (m.rest) v += 35;
+  if (m.st) v += ({ slp: 55, par: 45, brn: 42, psn: 40, frz: 50 }[m.st[0]] || 30) * acc;
+  if (m.yawn) v += 30;
+  if (m.seed) v += 35 * acc;
+  if (m.confuse) v += (m.stat ? 15 : 25) * acc;
+  if (m.metronome) v += 30;
+  if (m.curse) v += s.types.includes('ghost') ? 20 : 30;
+  if (m.protect) v += 10;
+  if (m.endure) v += 5;
+  if (m.focus) v += 12;
+  if (m.haze) v += 8;
+  if (m.cure) v += 10;
+  if (m.stat && !m.confuse) {
+    for (const [k, raw] of Object.entries(m.stat)) {
+      const x = Math.max(-2, Math.min(2, raw));
+      if (m.who === 'self') {
+        const w = k === (pref === 'phys' ? 'atk' : 'spa') ? 18 : k === 'atk' || k === 'spa' ? 4 : k === 'spe' ? 9 : 6;
+        v += x * w;
+      } else if (x < 0) v += -x * 6 * acc;
+    }
+  }
+  if (m.hpCost) v *= 0.6;
+  return Math.max(0, v);
+}
+
+/** 自动挑选最多 4 个招式：本系最强 → 一个打击面 → 最多一个有用的变化招式 → 用攻击招式补满 */
 export function autoMoves(id, tier) {
   const s = SPECIES[id];
-  const pool = knownMoves(id, tier).map((mid) => ({ mid, m: MOVES[mid], sc: moveScore(s, MOVES[mid]) }));
+  const usable = usableMoves(id, tier);
+  let ids = usable.filter((mid) => !autoBanned(MOVES[mid]));
+  if (!ids.length) ids = usable; // 鲤鱼王那种：除此之外什么都不会
+  const pool = ids.map((mid) => ({ mid, m: MOVES[mid], sc: moveScore(s, MOVES[mid]) }));
   const picks = [];
   const has = (mid) => picks.includes(mid);
-  const dmg = pool.filter((x) => x.m.cat !== 'status').sort((a, b) => b.sc - a.sc);
+  const dmg = pool.filter((x) => isAttack(x.m)).sort((a, b) => b.sc - a.sc);
   for (const t of s.types) {
     const best = dmg.find((x) => x.m.type === t && !has(x.mid));
     if (best) picks.push(best.mid);
@@ -166,16 +275,17 @@ export function autoMoves(id, tier) {
   const coveredTypes = () => picks.map((mid) => MOVES[mid].type);
   const cov = dmg.find((x) => !has(x.mid) && !coveredTypes().includes(x.m.type) && x.sc >= 50);
   if (cov && picks.length < 4) picks.push(cov.mid);
-  const status = pool.filter((x) => x.m.cat === 'status');
-  if (status.length && picks.length < 4 && tier >= 1) picks.push(status[status.length - 1].mid);
+  const status = pool
+    .filter((x) => x.m.cat === 'status')
+    .map((x, i) => ({ ...x, st: statusScore(s, x.m) + i * 0.01 })) // 同分时选后学会的
+    .filter((x) => x.st > 0)
+    .sort((a, b) => b.st - a.st);
+  if (status.length && picks.length < 4 && (tier >= 1 || picks.length < 2)) picks.push(status[0].mid);
   for (const x of dmg) {
     if (picks.length >= 4) break;
     if (!has(x.mid)) picks.push(x.mid);
   }
-  for (const x of status) {
-    if (picks.length >= 4) break;
-    if (!has(x.mid)) picks.push(x.mid);
-  }
+  if (!picks.length) picks.push(...ids.slice(0, 4)); // 一个攻击招式都没有、变化招式也没用（只会瞬间移动的凯西）
   return picks.slice(0, 4);
 }
 

@@ -12,9 +12,36 @@ import { SEED_CHAMPIONS } from '../public/js/data/seed-champions.js';
 import { learnset, evoList } from '../public/js/core/monster.js';
 import { newRun, advance, choose, createBattle, battleDone } from '../public/js/core/game.js';
 import { setSeed } from '../public/js/core/rng.js';
+import { ACHIEVEMENTS, ACH_MAP } from '../public/js/data/achievements.js';
+import { hasIcon } from '../public/js/ui/icons.js';
+import fs from 'node:fs';
 
 const problems = [];
 const bad = (msg) => problems.push(msg);
+
+// 卡片文字里不该出现的东西：undefined / NaN / 没填上的 {占位符}
+const BAD_TEXT = /undefined|NaN|\[object|\{[a-zA-Z_]+\}/;
+const textHits = new Map();
+function scanText(where, s) {
+  if (typeof s !== 'string' || !BAD_TEXT.test(s)) return;
+  const k = `${where}：${s.replace(/\n/g, ' ').slice(0, 60)}`;
+  textHits.set(k, (textHits.get(k) || 0) + 1);
+}
+
+// 事件里引用的结局和成就 id 必须存在
+const EV_DIR = new URL('../public/js/data/events/', import.meta.url);
+for (const f of fs.readdirSync(EV_DIR).filter((x) => x.endsWith('.js'))) {
+  const src = fs.readFileSync(new URL(f, EV_DIR), 'utf8');
+  for (const m of src.matchAll(/ctx\.end\(\s*'([a-z_0-9]+)'/g)) if (!ENDINGS[m[1]]) bad(`events/${f}：结局 ${m[1]} 没有在 endings.js 里定义`);
+  for (const m of src.matchAll(/ctx\.achieve\(\s*'([a-z_0-9]+)'/g)) if (!ACH_MAP[m[1]]) bad(`events/${f}：成就 ${m[1]} 没有在 achievements.js 里定义`);
+}
+const achIds = new Set();
+for (const a of ACHIEVEMENTS) {
+  if (achIds.has(a.id)) bad(`成就 id 重复：${a.id}`);
+  achIds.add(a.id);
+  if (!hasIcon(a.icon)) bad(`成就 ${a.id}：图标 ${a.icon} 不存在`);
+}
+for (const [id, e] of Object.entries(ENDINGS)) if (!hasIcon(e.icon)) bad(`结局 ${id}：图标 ${e.icon} 不存在`);
 const sp = (id, where) => SPECIES[id] || bad(`${where}：精灵编号 ${id} 不存在`);
 
 // 精灵
@@ -82,8 +109,22 @@ for (let i = 0; i < N; i++) {
   const run = newRun({ name: '检查', region: regions[i % regions.length], talents, attrs: { courage: 5, wisdom: 5, charm: 5, luck: 5 }, legacy: [], npcPool: SEED_CHAMPIONS, pastSelves: [] });
   try {
     let k = 0;
+    let seen = 0;
     while (!run.ending && k++ < 4000) {
+      for (; seen < run.log.length; seen++) {
+        const c = run.log[seen];
+        scanText('标题', c.title);
+        scanText('正文', c.text);
+        for (const ch of c.choices || []) scanText('选项', ch.label);
+      }
       const p = run.pending;
+      if (p && p.type === 'battle') {
+        const f = p.spec.foe;
+        scanText('对手名', f.name);
+        scanText('对手台词', f.intro);
+        scanText('对手台词', f.winLine);
+        scanText('对手台词', f.loseLine);
+      }
       if (p && p.type === 'choice') {
         const card = run.log.find((c) => c.n === p.card);
         const ok = card.choices.filter((c) => !c.disabled);
@@ -108,7 +149,9 @@ for (let i = 0; i < N; i++) {
   }
 }
 
-console.log(`精灵 ${SPECIES_LIST.length} 只 · 招式 ${Object.keys(MOVES).length} 个 · 事件 ${ALL_EVENTS.length} 个 · 天赋 ${TALENTS.length} 个 · 结局 ${Object.keys(ENDINGS).length} 个`);
+for (const [k, n] of [...textHits.entries()].sort((a, b) => b[1] - a[1]).slice(0, 15)) bad(`卡片文字有问题（出现 ${n} 次）→ ${k}`);
+
+console.log(`宝可梦 ${SPECIES_LIST.length} 只 · 招式 ${Object.keys(MOVES).length} 个 · 事件 ${ALL_EVENTS.length} 个 · 天赋 ${TALENTS.length} 个 · 结局 ${Object.keys(ENDINGS).length} 个 · 成就 ${ACHIEVEMENTS.length} 个`);
 console.log(`模拟 ${N} 局：成为冠军 ${champs} 次`, endings);
 if (problems.length) {
   console.log(`\n发现 ${problems.length} 个问题：`);

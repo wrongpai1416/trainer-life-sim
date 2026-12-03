@@ -170,7 +170,7 @@ async function submitChampion(req, env) {
   if (!Array.isArray(body.team) || body.team.length < 1 || body.team.length > 6) return json({ error: '队伍数据不对' }, 400);
   const team = [];
   for (const m of body.team) {
-    if (!m || typeof m.sp !== 'string' || !SPECIES[m.sp]) return json({ error: '队伍里有不存在的精灵' }, 400);
+    if (!m || typeof m.sp !== 'string' || !SPECIES[m.sp]) return json({ error: '队伍里有不存在的宝可梦' }, 400);
     team.push({ sp: m.sp, shiny: !!m.shiny });
   }
   if (team.filter((m) => SPECIES[m.sp].legendary).length > 2) return json({ error: '队伍数据不对' }, 400);

@@ -43,10 +43,27 @@ const META_DEFAULT = {
   pastSelves: [],
   myChampions: [],
   lastName: '',
+  achievements: {},
 };
 
 export function loadMeta() {
-  return { ...META_DEFAULT, ...read(K_META, {}) };
+  const m = { ...META_DEFAULT, ...read(K_META, {}) };
+  if (!m.achievements || typeof m.achievements !== 'object') m.achievements = {};
+  return m;
+}
+
+/** 把新解锁的成就写进跨周目记录，返回真正第一次解锁的那些 */
+export function recordAchievements(ids) {
+  if (!ids || !ids.length) return { meta: loadMeta(), fresh: [] };
+  const meta = loadMeta();
+  const fresh = [];
+  for (const id of ids) {
+    if (meta.achievements[id]) continue;
+    meta.achievements[id] = Date.now();
+    fresh.push(id);
+  }
+  if (fresh.length) saveMeta(meta);
+  return { meta, fresh };
 }
 export function saveMeta(meta) {
   write(K_META, meta);
