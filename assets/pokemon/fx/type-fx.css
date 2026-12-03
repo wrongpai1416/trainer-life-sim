@@ -1,0 +1,340 @@
+/* ============================================================
+   宝可梦招式特效包 · type-fx.css
+   18 种属性的纯 CSS 打击特效，无图片、无依赖。
+   用法：<div class="tfx" data-type="fire"><i></i><i></i><i></i></div>
+   把 .tfx 放进精灵外层容器（position: relative），触发一次即可。
+   想重播：移除再添加 class="tfx tfx-play"（见 type-fx.js）。
+   可调变量：--tfx-size（基准尺寸，默认 120px）、--tfx-dur（时长，默认 .7s）
+   ============================================================ */
+
+.tfx {
+  --tfx-c1: #ffffff;
+  --tfx-c2: #cfd8e3;
+  --tfx-size: min(100%, 160px);
+  --tfx-dur: 0.7s;
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: 0;
+  isolation: isolate;
+}
+.tfx-play { animation: tfx-flash var(--tfx-dur) ease-out both; }
+.tfx > i {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  display: block;
+  width: var(--tfx-size);
+  height: var(--tfx-size);
+  border-radius: 50%;
+  opacity: 0;
+}
+
+@keyframes tfx-flash {
+  0%   { opacity: 0; }
+  8%   { opacity: 1; }
+  70%  { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes tfx-ring  { from { transform: scale(0.2); opacity: 0.9; } to { transform: scale(2.4); opacity: 0; } }
+@keyframes tfx-pop   { 0% { transform: scale(0.3) rotate(0deg); opacity: 1; } 100% { transform: scale(1.6) rotate(90deg); opacity: 0; } }
+@keyframes tfx-rise  { 0% { transform: translateY(30%) scale(0.6); opacity: 0; } 25% { opacity: 1; } 100% { transform: translateY(-70%) scale(1.2); opacity: 0; } }
+@keyframes tfx-fall  { 0% { transform: translateY(-30%) scale(0.7); opacity: 0; } 25% { opacity: 1; } 100% { transform: translateY(70%) scale(1.1); opacity: 0; } }
+@keyframes tfx-spin  { from { transform: rotate(0deg) scale(0.5); opacity: 0; } 30% { opacity: 1; } to { transform: rotate(220deg) scale(1.8); opacity: 0; } }
+@keyframes tfx-burst { 0% { transform: scale(0.2); opacity: 1; } 60% { opacity: 0.6; } 100% { transform: scale(2.1); opacity: 0; } }
+@keyframes tfx-flick { 0%,100% { opacity: 0; } 10%,30%,55% { opacity: 1; } 20%,45% { opacity: 0.2; } }
+@keyframes tfx-shake { 0%,100% { transform: translate(0,0); } 25% { transform: translate(-4%,2%); } 50% { transform: translate(4%,-3%); } 75% { transform: translate(-2%,-1%); } }
+
+/* ── 通用层：内核闪光 + 冲击环 ── */
+.tfx > i:nth-child(1) {
+  background: radial-gradient(circle, #fff 0 12%, var(--tfx-c1) 28%, transparent 68%);
+  animation: tfx-burst var(--tfx-dur) ease-out both;
+}
+.tfx > i:nth-child(2) {
+  border: 3px solid var(--tfx-c1);
+  box-shadow: 0 0 24px var(--tfx-c2), inset 0 0 24px var(--tfx-c2);
+  animation: tfx-ring var(--tfx-dur) ease-out both;
+}
+.tfx > i:nth-child(3) {
+  background:
+    radial-gradient(circle at 30% 30%, var(--tfx-c1) 0 4px, transparent 5px) 0 0 / 26px 26px,
+    radial-gradient(circle at 70% 60%, var(--tfx-c2) 0 3px, transparent 4px) 8px 10px / 30px 30px;
+  animation: tfx-pop var(--tfx-dur) ease-out both;
+}
+
+/* ── fire ── */
+.tfx[data-type="fire"] { --tfx-c1: #ff9d3c; --tfx-c2: #ff3d1f; }
+.tfx[data-type="fire"] > i:nth-child(1) {
+  border-radius: 50% 50% 46% 54% / 62% 60% 40% 38%;
+  background: radial-gradient(circle at 50% 78%, #fff2b0 0 10%, #ffb43c 34%, #ff3d1f 62%, transparent 74%);
+  animation: tfx-rise var(--tfx-dur) ease-out both, tfx-shake 0.18s linear 2;
+}
+.tfx[data-type="fire"] > i:nth-child(2) {
+  border: 0;
+  background:
+    radial-gradient(circle at 35% 70%, #ffd166 0 3px, transparent 4px),
+    radial-gradient(circle at 62% 84%, #ff7a33 0 4px, transparent 5px),
+    radial-gradient(circle at 78% 62%, #ffe29a 0 2px, transparent 3px);
+  background-size: 60% 60%, 70% 70%, 50% 50%;
+  animation: tfx-rise calc(var(--tfx-dur) * 0.9) ease-out both;
+}
+.tfx[data-type="fire"] > i:nth-child(3) { background: radial-gradient(circle, #ffb43c 0 3px, transparent 4px) 0 0 / 18px 22px; animation: tfx-rise var(--tfx-dur) ease-out both; }
+
+/* ── water ── */
+.tfx[data-type="water"] { --tfx-c1: #5fb8ff; --tfx-c2: #1f6fe0; }
+.tfx[data-type="water"] > i:nth-child(1) {
+  background: radial-gradient(circle at 50% 45%, #eaffff 0 14%, #6ec8ff 40%, #1f6fe0 66%, transparent 76%);
+  animation: tfx-burst var(--tfx-dur) ease-out both;
+}
+.tfx[data-type="water"] > i:nth-child(2) {
+  border-color: #9fdcff;
+  border-width: 4px;
+  animation: tfx-ring calc(var(--tfx-dur) * 1.05) cubic-bezier(.2,.7,.3,1) both;
+}
+.tfx[data-type="water"] > i:nth-child(3) {
+  background: radial-gradient(circle at 50% 40%, #cdf3ff 0 5px, transparent 6px) 0 0 / 22px 26px;
+  animation: tfx-fall var(--tfx-dur) ease-in both;
+}
+
+/* ── electric ── */
+.tfx[data-type="electric"] { --tfx-c1: #ffe94d; --tfx-c2: #ffd000; }
+.tfx[data-type="electric"] > i:nth-child(1) {
+  border-radius: 0;
+  background:
+    linear-gradient(115deg, transparent 46%, #fff 47% 50%, transparent 51%) 0 0 / 26px 26px,
+    linear-gradient(-60deg, transparent 46%, #fffbe0 47% 49%, transparent 50%) 6px 4px / 30px 30px;
+  animation: tfx-flick var(--tfx-dur) steps(2, end) both;
+}
+.tfx[data-type="electric"] > i:nth-child(2) {
+  border-radius: 0;
+  border: 0;
+  background: conic-gradient(from 0deg, transparent 0 42%, #fff59a 44% 46%, transparent 48% 92%, #fff 94% 96%, transparent 98%);
+  animation: tfx-spin calc(var(--tfx-dur) * 0.8) steps(6, end) both;
+}
+.tfx[data-type="electric"] > i:nth-child(3) { background: radial-gradient(circle, #fffde0 0 3px, transparent 4px) 0 0 / 20px 20px; animation: tfx-flick var(--tfx-dur) steps(3, end) both; }
+
+/* ── grass ── */
+.tfx[data-type="grass"] { --tfx-c1: #7ed957; --tfx-c2: #2f9e44; }
+.tfx[data-type="grass"] > i:nth-child(1) {
+  border-radius: 50%;
+  background: radial-gradient(circle, #efffdc 0 12%, #8ce06a 38%, #2f9e44 64%, transparent 74%);
+  animation: tfx-burst var(--tfx-dur) ease-out both;
+}
+.tfx[data-type="grass"] > i:nth-child(2) {
+  border: 0;
+  background:
+    radial-gradient(ellipse 22% 40% at 30% 60%, #9be870 0 60%, transparent 62%),
+    radial-gradient(ellipse 20% 36% at 66% 44%, #63c24a 0 60%, transparent 62%),
+    radial-gradient(ellipse 16% 30% at 52% 74%, #c6f59a 0 60%, transparent 62%);
+  animation: tfx-spin calc(var(--tfx-dur) * 1.1) ease-out both;
+}
+.tfx[data-type="grass"] > i:nth-child(3) { background: radial-gradient(circle, #a8f07a 0 3px, transparent 4px) 0 0 / 24px 24px; animation: tfx-pop var(--tfx-dur) ease-out both; }
+
+/* ── ice ── */
+.tfx[data-type="ice"] { --tfx-c1: #b7f0ff; --tfx-c2: #4fa8e0; }
+.tfx[data-type="ice"] > i:nth-child(1) {
+  background: radial-gradient(circle, #ffffff 0 12%, #c8f3ff 34%, #5fb4e6 62%, transparent 72%);
+  animation: tfx-burst var(--tfx-dur) ease-out both;
+}
+.tfx[data-type="ice"] > i:nth-child(2) {
+  border: 0;
+  background: conic-gradient(from 20deg, #d8f8ff 0 3%, transparent 4% 12%, #a6e8ff 13% 16%, transparent 17% 29%, #e8fcff 30% 33%, transparent 34% 47%, #9fe0ff 48% 51%, transparent 52% 66%, #dff9ff 67% 70%, transparent 71%);
+  clip-path: polygon(50% 0, 62% 34%, 98% 30%, 70% 56%, 88% 94%, 52% 70%, 22% 96%, 32% 58%, 2% 40%, 40% 36%);
+  animation: tfx-pop calc(var(--tfx-dur) * 1.1) ease-out both;
+}
+.tfx[data-type="ice"] > i:nth-child(3) { background: radial-gradient(circle, #eafcff 0 3px, transparent 4px) 0 0 / 22px 22px; animation: tfx-fall var(--tfx-dur) ease-in both; }
+
+/* ── fighting ── */
+.tfx[data-type="fighting"] { --tfx-c1: #ff8a5b; --tfx-c2: #c0392b; }
+.tfx[data-type="fighting"] > i:nth-child(1) {
+  background: radial-gradient(circle, #fff1e6 0 10%, #ff8a5b 34%, #b02e1f 66%, transparent 76%);
+  animation: tfx-burst calc(var(--tfx-dur) * 0.85) ease-out both;
+}
+.tfx[data-type="fighting"] > i:nth-child(2) {
+  border: 0;
+  background:
+    linear-gradient(72deg, transparent 44%, #ffe3d2 46% 48%, transparent 50%) 0 0 / 34px 34px,
+    linear-gradient(-72deg, transparent 44%, #ffb08c 46% 48%, transparent 50%) 10px 6px / 40px 40px;
+  animation: tfx-pop calc(var(--tfx-dur) * 0.8) steps(3, end) both;
+}
+.tfx[data-type="fighting"] > i:nth-child(3) { background: radial-gradient(circle, #ffd9c2 0 4px, transparent 5px) 0 0 / 26px 26px; animation: tfx-pop var(--tfx-dur) ease-out both; }
+
+/* ── poison ── */
+.tfx[data-type="poison"] { --tfx-c1: #c77dff; --tfx-c2: #6a1b9a; }
+.tfx[data-type="poison"] > i:nth-child(1) {
+  background: radial-gradient(circle, #f3e0ff 0 12%, #c77dff 38%, #6a1b9a 66%, transparent 76%);
+  animation: tfx-burst var(--tfx-dur) ease-out both;
+}
+.tfx[data-type="poison"] > i:nth-child(2) {
+  border: 0;
+  background:
+    radial-gradient(circle at 32% 70%, #e3b7ff 0 9%, transparent 10%) 0 0 / 44px 44px,
+    radial-gradient(circle at 64% 52%, #b06bdd 0 7%, transparent 8%) 8px 12px / 52px 52px;
+  animation: tfx-rise calc(var(--tfx-dur) * 1.2) ease-out both;
+}
+.tfx[data-type="poison"] > i:nth-child(3) { background: radial-gradient(circle, #d9a6ff 0 4px, transparent 5px) 0 0 / 24px 28px; animation: tfx-rise var(--tfx-dur) ease-out both; }
+
+/* ── ground ── */
+.tfx[data-type="ground"] { --tfx-c1: #d2a15f; --tfx-c2: #7a4b1e; }
+.tfx[data-type="ground"] > i:nth-child(1) {
+  background: radial-gradient(circle, #f6e3c4 0 10%, #cf9a56 36%, #6f4218 68%, transparent 78%);
+  animation: tfx-burst calc(var(--tfx-dur) * 0.9) ease-out both;
+}
+.tfx[data-type="ground"] > i:nth-child(2) {
+  border: 0;
+  background:
+    linear-gradient(90deg, transparent 0 44%, #a8753a 45% 55%, transparent 56%) 0 0 / 30px 30px,
+    linear-gradient(0deg, transparent 0 44%, #8a5a28 45% 55%, transparent 56%) 12px 8px / 36px 36px;
+  clip-path: polygon(50% 100%, 6% 46%, 26% 52%, 18% 12%, 46% 40%, 50% 0, 56% 40%, 82% 14%, 74% 52%, 94% 46%);
+  animation: tfx-rise calc(var(--tfx-dur) * 0.85) cubic-bezier(.2,.8,.3,1) both;
+}
+.tfx[data-type="ground"] > i:nth-child(3) { background: radial-gradient(circle, #c99a5c 0 5px, transparent 6px) 0 0 / 26px 22px; animation: tfx-rise var(--tfx-dur) ease-out both; }
+
+/* ── flying ── */
+.tfx[data-type="flying"] { --tfx-c1: #a9d6ff; --tfx-c2: #5b8fd6; }
+.tfx[data-type="flying"] > i:nth-child(1) {
+  background: radial-gradient(circle, #ffffff 0 10%, #cbe6ff 36%, #5b8fd6 68%, transparent 78%);
+  animation: tfx-burst calc(var(--tfx-dur) * 0.8) ease-out both;
+}
+.tfx[data-type="flying"] > i:nth-child(2) {
+  border: 0;
+  background:
+    linear-gradient(96deg, transparent 44%, #e9f5ff 45% 47%, transparent 48%) 0 0 / 60px 22px,
+    linear-gradient(96deg, transparent 44%, #b6d8ff 45% 47%, transparent 48%) 18px 10px / 74px 26px;
+  animation: tfx-spin calc(var(--tfx-dur) * 0.7) ease-out both;
+}
+.tfx[data-type="flying"] > i:nth-child(3) { background: radial-gradient(circle, #dcefff 0 3px, transparent 4px) 0 0 / 28px 20px; animation: tfx-spin var(--tfx-dur) linear both; }
+
+/* ── psychic ── */
+.tfx[data-type="psychic"] { --tfx-c1: #ff7ce5; --tfx-c2: #9b3bd6; }
+.tfx[data-type="psychic"] > i:nth-child(1) {
+  background: radial-gradient(circle, #fff 0 8%, #ffb3f0 26%, #b05ce0 56%, transparent 74%);
+  animation: tfx-burst calc(var(--tfx-dur) * 1.1) ease-out both;
+}
+.tfx[data-type="psychic"] > i:nth-child(2) {
+  border: 0;
+  background: repeating-radial-gradient(circle, #ffd6f7 0 2px, transparent 3px 14px);
+  animation: tfx-ring calc(var(--tfx-dur) * 1.2) ease-out both;
+}
+.tfx[data-type="psychic"] > i:nth-child(3) {
+  background: conic-gradient(from 0deg, transparent 0 30%, #ffb3f0 32% 34%, transparent 36% 64%, #c77dff 66% 68%, transparent 70%);
+  animation: tfx-spin calc(var(--tfx-dur) * 1.3) linear both;
+}
+
+/* ── bug ── */
+.tfx[data-type="bug"] { --tfx-c1: #b5d334; --tfx-c2: #6b8e23; }
+.tfx[data-type="bug"] > i:nth-child(1) {
+  background: radial-gradient(circle, #f1ffc4 0 10%, #b5d334 38%, #5f7d1a 68%, transparent 78%);
+  animation: tfx-burst var(--tfx-dur) ease-out both;
+}
+.tfx[data-type="bug"] > i:nth-child(2) {
+  border: 0;
+  background:
+    radial-gradient(circle at 30% 30%, #e6ff9a 0 8%, transparent 9%) 0 0 / 30px 30px,
+    radial-gradient(circle at 70% 70%, #cbe86b 0 6%, transparent 7%) 6px 8px / 34px 34px;
+  animation: tfx-pop calc(var(--tfx-dur) * 0.9) steps(4, end) both;
+}
+.tfx[data-type="bug"] > i:nth-child(3) { background: radial-gradient(circle, #d7f37a 0 3px, transparent 4px) 0 0 / 18px 18px; animation: tfx-pop var(--tfx-dur) ease-out both; }
+
+/* ── rock ── */
+.tfx[data-type="rock"] { --tfx-c1: #d9c08a; --tfx-c2: #8b6d3f; }
+.tfx[data-type="rock"] > i:nth-child(1) {
+  background: radial-gradient(circle, #fdf2d0 0 10%, #cbb07a 36%, #7d5f33 68%, transparent 78%);
+  animation: tfx-burst calc(var(--tfx-dur) * 0.85) ease-out both;
+}
+.tfx[data-type="rock"] > i:nth-child(2) {
+  border: 0;
+  background: conic-gradient(from 0deg, #c9ae78 0 12%, transparent 13% 24%, #a98c56 25% 37%, transparent 38% 50%, #e0c898 51% 63%, transparent 64% 76%, #8f7240 77% 89%, transparent 90%);
+  clip-path: polygon(50% 0, 72% 16%, 96% 40%, 82% 66%, 58% 98%, 34% 76%, 6% 58%, 22% 30%);
+  animation: tfx-pop calc(var(--tfx-dur) * 0.9) ease-out both;
+}
+.tfx[data-type="rock"] > i:nth-child(3) { background: radial-gradient(circle, #e3cfa0 0 5px, transparent 6px) 0 0 / 24px 24px; animation: tfx-rise var(--tfx-dur) ease-out both; }
+
+/* ── ghost ── */
+.tfx[data-type="ghost"] { --tfx-c1: #b39ddb; --tfx-c2: #4a148c; }
+.tfx[data-type="ghost"] > i:nth-child(1) {
+  background: radial-gradient(circle, #f0e6ff 0 8%, #b39ddb 30%, #4a148c 62%, transparent 74%);
+  mix-blend-mode: screen;
+  animation: tfx-burst calc(var(--tfx-dur) * 1.2) ease-out both;
+}
+.tfx[data-type="ghost"] > i:nth-child(2) {
+  border: 2px dashed #d1c4e9;
+  animation: tfx-spin calc(var(--tfx-dur) * 1.4) ease-out both;
+}
+.tfx[data-type="ghost"] > i:nth-child(3) {
+  background:
+    radial-gradient(circle at 40% 60%, #e6dcff 0 6%, transparent 7%) 0 0 / 40px 40px,
+    radial-gradient(circle at 68% 34%, #b39ddb 0 5%, transparent 6%) 10px 12px / 46px 46px;
+  animation: tfx-rise calc(var(--tfx-dur) * 1.2) ease-out both;
+}
+
+/* ── dragon ── */
+.tfx[data-type="dragon"] { --tfx-c1: #7aa2ff; --tfx-c2: #2b3fb0; }
+.tfx[data-type="dragon"] > i:nth-child(1) {
+  background: radial-gradient(circle, #ffffff 0 8%, #9dbcff 30%, #2b3fb0 62%, transparent 74%);
+  animation: tfx-burst calc(var(--tfx-dur) * 1.05) ease-out both;
+}
+.tfx[data-type="dragon"] > i:nth-child(2) {
+  border: 0;
+  background: conic-gradient(from 0deg, transparent 0 20%, #cfe0ff 21% 24%, transparent 25% 45%, #7aa2ff 46% 50%, transparent 51% 70%, #e6efff 71% 74%, transparent 75%);
+  animation: tfx-spin calc(var(--tfx-dur) * 1.15) cubic-bezier(.3,.9,.2,1) both;
+}
+.tfx[data-type="dragon"] > i:nth-child(3) { background: radial-gradient(circle, #bcd4ff 0 3px, transparent 4px) 0 0 / 26px 26px; animation: tfx-spin calc(var(--tfx-dur) * 1.3) linear both; }
+
+/* ── dark ── */
+.tfx[data-type="dark"] { --tfx-c1: #8e7bb8; --tfx-c2: #1a1026; }
+.tfx[data-type="dark"] > i:nth-child(1) {
+  background: radial-gradient(circle, #cbb6ee 0 6%, #5e3f8a 30%, #120a1d 64%, transparent 76%);
+  animation: tfx-burst calc(var(--tfx-dur) * 1.1) ease-out both;
+}
+.tfx[data-type="dark"] > i:nth-child(2) {
+  border: 0;
+  background: conic-gradient(from 30deg, #2a1c3d 0 6%, transparent 7% 22%, #4b2f6b 23% 28%, transparent 29% 47%, #1a1026 48% 55%, transparent 56% 74%, #3d2857 75% 80%, transparent 81%);
+  clip-path: polygon(50% 0, 58% 38%, 100% 42%, 64% 58%, 80% 100%, 50% 70%, 20% 100%, 36% 58%, 0 42%, 42% 38%);
+  animation: tfx-pop calc(var(--tfx-dur) * 1.05) ease-out both;
+}
+.tfx[data-type="dark"] > i:nth-child(3) { background: radial-gradient(circle, #9b7bd1 0 3px, transparent 4px) 0 0 / 28px 28px; animation: tfx-pop var(--tfx-dur) ease-out both; }
+
+/* ── steel ── */
+.tfx[data-type="steel"] { --tfx-c1: #d8e3ef; --tfx-c2: #7f8fa3; }
+.tfx[data-type="steel"] > i:nth-child(1) {
+  background: radial-gradient(circle, #ffffff 0 10%, #dfe9f5 34%, #8fa2b8 66%, transparent 76%);
+  animation: tfx-burst calc(var(--tfx-dur) * 0.75) ease-out both;
+}
+.tfx[data-type="steel"] > i:nth-child(2) {
+  border: 0;
+  background: linear-gradient(115deg, transparent 38%, #ffffff 43% 47%, #b7c8da 48% 51%, transparent 56%) 0 0 / 100% 100%;
+  animation: tfx-pop calc(var(--tfx-dur) * 0.7) ease-out both;
+}
+.tfx[data-type="steel"] > i:nth-child(3) { background: radial-gradient(circle, #fff 0 2px, transparent 3px) 0 0 / 20px 20px; animation: tfx-flick var(--tfx-dur) steps(2, end) both; }
+
+/* ── fairy ── */
+.tfx[data-type="fairy"] { --tfx-c1: #ffb6e1; --tfx-c2: #e0559f; }
+.tfx[data-type="fairy"] > i:nth-child(1) {
+  background: radial-gradient(circle, #fff 0 10%, #ffd1ec 34%, #e0559f 66%, transparent 76%);
+  animation: tfx-burst calc(var(--tfx-dur) * 1.1) ease-out both;
+}
+.tfx[data-type="fairy"] > i:nth-child(2) {
+  border: 0;
+  background:
+    radial-gradient(circle at 30% 34%, #fff 0 5%, transparent 6%) 0 0 / 40px 40px,
+    radial-gradient(circle at 68% 62%, #ffd1ec 0 4%, transparent 5%) 12px 6px / 46px 46px,
+    radial-gradient(circle at 50% 84%, #ff9ad6 0 3%, transparent 4%) 4px 14px / 38px 38px;
+  animation: tfx-pop calc(var(--tfx-dur) * 1.2) ease-out both;
+}
+.tfx[data-type="fairy"] > i:nth-child(3) { background: radial-gradient(circle, #ffe3f2 0 3px, transparent 4px) 0 0 / 22px 22px; animation: tfx-rise var(--tfx-dur) ease-out both; }
+
+/* ── normal ── */
+.tfx[data-type="normal"] { --tfx-c1: #f2f4f8; --tfx-c2: #b9c2cf; }
+.tfx[data-type="normal"] > i:nth-child(2) { border: 4px solid #e8edf4; }
+
+/* 尊重系统减弱动态偏好：只留一次柔和的淡入淡出 */
+@keyframes tfx-fade { from { opacity: 0; } 20% { opacity: 0.5; } to { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .tfx-play { animation: tfx-fade 0.3s ease-out both; }
+  .tfx > i { animation: none !important; opacity: 0.35; }
+}

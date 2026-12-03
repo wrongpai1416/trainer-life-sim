@@ -1,0 +1,16 @@
+{
+  "name": "trainer-life-sim",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "原创精灵 × 人生重开模拟器，部署在 Cloudflare Workers 上",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "check": "node scripts/check.mjs",
+    "sprites": "node scripts/sprite-thumbs.mjs && node scripts/sprite-list.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "^4.170.0"
+  }
+}

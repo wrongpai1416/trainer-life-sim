@@ -1,0 +1,1055 @@
+{
+  "$comment": "来自 Pokémon Showdown 客户端的招式特效素材清单",
+  "source": "https://play.pokemonshowdown.com/fx/",
+  "count": 151,
+  "failed": [],
+  "files": [
+    {
+      "name": "alpha.png",
+      "bytes": 6480,
+      "url": "https://play.pokemonshowdown.com/fx/alpha.png",
+      "cached": true,
+      "category": "effect"
+    },
+    {
+      "name": "angry.png",
+      "bytes": 192,
+      "url": "https://play.pokemonshowdown.com/fx/angry.png",
+      "cached": true,
+      "category": "effect"
+    },
+    {
+      "name": "bg-beach.png",
+      "bytes": 6491,
+      "url": "https://play.pokemonshowdown.com/fx/bg-beach.png",
+      "cached": true,
+      "category": "ui"
+    },
+    {
+      "name": "bg-beachshore.png",
+      "bytes": 5009,
+      "url": "https://play.pokemonshowdown.com/fx/bg-beachshore.png",
+      "cached": true,
+      "category": "ui"
+    },
+    {
+      "name": "bg-city.png",
+      "bytes": 5564,
+      "url": "https://play.pokemonshowdown.com/fx/bg-city.png",
+      "cached": true,
+      "category": "ui"
+    },
+    {
+      "name": "bg-dampcave.png",
+      "bytes": 6810,
+      "url": "https://play.pokemonshowdown.com/fx/bg-dampcave.png",
+      "cached": true,
+      "category": "ui"
+    },
+    {
+      "name": "bg-deepsea.png",
+      "bytes": 5791,
+      "url": "https://play.pokemonshowdown.com/fx/bg-deepsea.png",
+      "cached": true,
+      "category": "ui"
+    },
+    {
+      "name": "bg-desert.png",
+      "bytes": 6215,
+      "url": "https://play.pokemonshowdown.com/fx/bg-desert.png",
+      "cached": true,
+      "category": "ui"
+    },
+    {
+      "name": "bg-earthycave.png",
+      "bytes": 7012,
+      "url": "https://play.pokemonshowdown.com/fx/bg-earthycave.png",
+      "cached": true,
+      "category": "ui"
+    },
+    {
+      "name": "bg-forest.png",
+      "bytes": 7970,
+      "url": "https://play.pokemonshowdown.com/fx/bg-forest.png",
+      "cached": true,
+      "category": "ui"
+    },
+    {
+      "name": "bg-gen1-spl.png",
+      "bytes": 1205,
+      "url": "https://play.pokemonshowdown.com/fx/bg-gen1-spl.png",
+      "cached": true,
+      "category": "ui"
+    },
+    {
+      "name": "bg-gen1.png",
+      "bytes": 1067,
+      "url": "https://play.pokemonshowdown.com/fx/bg-gen1.png",
+      "cached": true,
+      "category": "ui"
+    },
+    {
+      "name": "bg-gen2-spl.png",
+      "bytes": 9676,
+      "url": "https://play.pokemonshowdown.com/fx/bg-gen2-spl.png",
+      "cached": true,
+      "category": "ui"
+    },
+    {
+      "name": "bg-gen2.png",
+      "bytes": 9504,
+      "url": "https://play.pokemonshowdown.com/fx/bg-gen2.png",
+      "cached": true,
+      "category": "ui"
+    },
+    {
+      "name": "bg-gen3-arena.png",
+      "bytes": 2596,
+      "url": "https://play.pokemonshowdown.com/fx/bg-gen3-arena.png",
+      "cached": true,
+      "category": "ui"
+    },
+    {
+      "name": "bg-gen3-cave.png",
+      "bytes": 2771,
+      "url": "https://play.pokemonshowdown.com/fx/bg-gen3-cave.png",
+      "cached": true,
+      "category": "ui"
+    },
+    {
+      "name": "bg-gen3-forest.png",
+      "bytes": 3142,
+      "url": "https://play.pokemonshowdown.com/fx/bg-gen3-forest.png",
+      "cached": true,
+      "category": "ui"
+    },
+    {
+      "name": "bg-gen3-ocean.png",
+      "bytes": 2687,
+      "url": "https://play.pokemonshowdown.com/fx/bg-gen3-ocean.png",
+      "cached": true,
+      "category": "ui"
+    },
+    {
+      "name": "bg-gen3-sand.png",
+      "bytes": 7601,
+      "url": "https://play.pokemonshowdown.com/fx/bg-gen3-sand.png",
+      "cached": true,
+      "category": "ui"
+    },
+    {
+      "name": "bg-gen3-spl.png",
+      "bytes": 53050,
+      "url": "https://play.pokemonshowdown.com/fx/bg-gen3-spl.png",
+      "cached": true,
+      "category": "ui"
+    },
+    {
+      "name": "bg-gen3.png",
+      "bytes": 2599,
+      "url": "https://play.pokemonshowdown.com/fx/bg-gen3.png",
+      "cached": true,
+      "category": "ui"
+    },
+    {
+      "name": "bg-gen4-cave.png",
+      "bytes": 28241,
+      "url": "https://play.pokemonshowdown.com/fx/bg-gen4-cave.png",
+      "cached": true,
+      "category": "ui"
+    },
+    {
+      "name": "bg-gen4-indoors.png",
+      "bytes": 27816,
+      "url": "https://play.pokemonshowdown.com/fx/bg-gen4-indoors.png",
+      "cached": true,
+      "category": "ui"
+    },
+    {
+      "name": "bg-gen4-snow.png",
+      "bytes": 18940,
+      "url": "https://play.pokemonshowdown.com/fx/bg-gen4-snow.png",
+      "cached": true,
+      "category": "ui"
+    },
+    {
+      "name": "bg-gen4-spl.png",
+      "bytes": 66613,
+      "url": "https://play.pokemonshowdown.com/fx/bg-gen4-spl.png",
+      "cached": true,
+      "category": "ui"
+    },
+    {
+      "name": "bg-gen4-water.png",
+      "bytes": 32040,
+      "url": "https://play.pokemonshowdown.com/fx/bg-gen4-water.png",
+      "cached": true,
+      "category": "ui"
+    },
+    {
+      "name": "bg-gen4.png",
+      "bytes": 43527,
+      "url": "https://play.pokemonshowdown.com/fx/bg-gen4.png",
+      "cached": true,
+      "category": "ui"
+    },
+    {
+      "name": "bg-icecave.png",
+      "bytes": 8421,
+      "url": "https://play.pokemonshowdown.com/fx/bg-icecave.png",
+      "cached": true,
+      "category": "ui"
+    },
+    {
+      "name": "bg-meadow.png",
+      "bytes": 10255,
+      "url": "https://play.pokemonshowdown.com/fx/bg-meadow.png",
+      "cached": true,
+      "category": "ui"
+    },
+    {
+      "name": "bg-mountain.png",
+      "bytes": 8463,
+      "url": "https://play.pokemonshowdown.com/fx/bg-mountain.png",
+      "cached": true,
+      "category": "ui"
+    },
+    {
+      "name": "bg-npa.png",
+      "bytes": 125229,
+      "url": "https://play.pokemonshowdown.com/fx/bg-npa.png",
+      "cached": true,
+      "category": "ui"
+    },
+    {
+      "name": "bg-river.png",
+      "bytes": 8333,
+      "url": "https://play.pokemonshowdown.com/fx/bg-river.png",
+      "cached": true,
+      "category": "ui"
+    },
+    {
+      "name": "bg-route.png",
+      "bytes": 9473,
+      "url": "https://play.pokemonshowdown.com/fx/bg-route.png",
+      "cached": true,
+      "category": "ui"
+    },
+    {
+      "name": "bg-scl.png",
+      "bytes": 108591,
+      "url": "https://play.pokemonshowdown.com/fx/bg-scl.png",
+      "cached": true,
+      "category": "ui"
+    },
+    {
+      "name": "bg-space.jpg",
+      "bytes": 244896,
+      "url": "https://play.pokemonshowdown.com/fx/bg-space.jpg",
+      "category": "ui"
+    },
+    {
+      "name": "bg-spl.png",
+      "bytes": 104387,
+      "url": "https://play.pokemonshowdown.com/fx/bg-spl.png",
+      "cached": true,
+      "category": "ui"
+    },
+    {
+      "name": "bg-thunderplains.png",
+      "bytes": 7950,
+      "url": "https://play.pokemonshowdown.com/fx/bg-thunderplains.png",
+      "cached": true,
+      "category": "ui"
+    },
+    {
+      "name": "bg-volcanocave.png",
+      "bytes": 8488,
+      "url": "https://play.pokemonshowdown.com/fx/bg-volcanocave.png",
+      "cached": true,
+      "category": "ui"
+    },
+    {
+      "name": "bg-wcop.png",
+      "bytes": 401551,
+      "url": "https://play.pokemonshowdown.com/fx/bg-wcop.png",
+      "cached": true,
+      "category": "ui"
+    },
+    {
+      "name": "bg.jpg",
+      "bytes": 8440,
+      "url": "https://play.pokemonshowdown.com/fx/bg.jpg",
+      "category": "ui"
+    },
+    {
+      "name": "bg.png",
+      "bytes": 61379,
+      "url": "https://play.pokemonshowdown.com/fx/bg.png",
+      "cached": true,
+      "category": "ui"
+    },
+    {
+      "name": "blackwisp.png",
+      "bytes": 3902,
+      "url": "https://play.pokemonshowdown.com/fx/blackwisp.png",
+      "cached": true,
+      "category": "effect"
+    },
+    {
+      "name": "bluefireball.png",
+      "bytes": 1360,
+      "url": "https://play.pokemonshowdown.com/fx/bluefireball.png",
+      "cached": true,
+      "category": "effect"
+    },
+    {
+      "name": "bone.png",
+      "bytes": 197,
+      "url": "https://play.pokemonshowdown.com/fx/bone.png",
+      "cached": true,
+      "category": "effect"
+    },
+    {
+      "name": "bottombite.png",
+      "bytes": 1057,
+      "url": "https://play.pokemonshowdown.com/fx/bottombite.png",
+      "cached": true,
+      "category": "effect"
+    },
+    {
+      "name": "caltrop.png",
+      "bytes": 2054,
+      "url": "https://play.pokemonshowdown.com/fx/caltrop.png",
+      "cached": true,
+      "category": "effect"
+    },
+    {
+      "name": "client-bg-charizards.jpg",
+      "bytes": 185268,
+      "url": "https://play.pokemonshowdown.com/fx/client-bg-charizards.jpg",
+      "category": "ui"
+    },
+    {
+      "name": "client-bg-horizon.jpg",
+      "bytes": 297817,
+      "url": "https://play.pokemonshowdown.com/fx/client-bg-horizon.jpg",
+      "category": "ui"
+    },
+    {
+      "name": "client-bg-ocean.jpg",
+      "bytes": 108101,
+      "url": "https://play.pokemonshowdown.com/fx/client-bg-ocean.jpg",
+      "category": "ui"
+    },
+    {
+      "name": "client-bg-psday.jpg",
+      "bytes": 153812,
+      "url": "https://play.pokemonshowdown.com/fx/client-bg-psday.jpg",
+      "category": "ui"
+    },
+    {
+      "name": "client-bg-shaymin.jpg",
+      "bytes": 220586,
+      "url": "https://play.pokemonshowdown.com/fx/client-bg-shaymin.jpg",
+      "category": "ui"
+    },
+    {
+      "name": "client-bg.jpg",
+      "bytes": 108715,
+      "url": "https://play.pokemonshowdown.com/fx/client-bg.jpg",
+      "category": "ui"
+    },
+    {
+      "name": "client-bgsheet.png",
+      "bytes": 133730,
+      "url": "https://play.pokemonshowdown.com/fx/client-bgsheet.png",
+      "cached": true,
+      "category": "ui"
+    },
+    {
+      "name": "client-topbar-bg.png",
+      "bytes": 1616,
+      "url": "https://play.pokemonshowdown.com/fx/client-topbar-bg.png",
+      "cached": true,
+      "category": "ui"
+    },
+    {
+      "name": "closebuttonsheet.png",
+      "bytes": 362,
+      "url": "https://play.pokemonshowdown.com/fx/closebuttonsheet.png",
+      "cached": true,
+      "category": "effect"
+    },
+    {
+      "name": "electroball.png",
+      "bytes": 6904,
+      "url": "https://play.pokemonshowdown.com/fx/electroball.png",
+      "cached": true,
+      "category": "effect"
+    },
+    {
+      "name": "energyball.png",
+      "bytes": 3694,
+      "url": "https://play.pokemonshowdown.com/fx/energyball.png",
+      "cached": true,
+      "category": "effect"
+    },
+    {
+      "name": "faintleft.png",
+      "bytes": 433,
+      "url": "https://play.pokemonshowdown.com/fx/faintleft.png",
+      "cached": true,
+      "category": "effect"
+    },
+    {
+      "name": "faintright.png",
+      "bytes": 433,
+      "url": "https://play.pokemonshowdown.com/fx/faintright.png",
+      "cached": true,
+      "category": "effect"
+    },
+    {
+      "name": "feather.png",
+      "bytes": 1960,
+      "url": "https://play.pokemonshowdown.com/fx/feather.png",
+      "cached": true,
+      "category": "effect"
+    },
+    {
+      "name": "fireball.png",
+      "bytes": 1254,
+      "url": "https://play.pokemonshowdown.com/fx/fireball.png",
+      "cached": true,
+      "category": "effect"
+    },
+    {
+      "name": "fist.png",
+      "bytes": 763,
+      "url": "https://play.pokemonshowdown.com/fx/fist.png",
+      "cached": true,
+      "category": "effect"
+    },
+    {
+      "name": "fist1.png",
+      "bytes": 754,
+      "url": "https://play.pokemonshowdown.com/fx/fist1.png",
+      "cached": true,
+      "category": "effect"
+    },
+    {
+      "name": "flareball.png",
+      "bytes": 8003,
+      "url": "https://play.pokemonshowdown.com/fx/flareball.png",
+      "cached": true,
+      "category": "effect"
+    },
+    {
+      "name": "foot.png",
+      "bytes": 2514,
+      "url": "https://play.pokemonshowdown.com/fx/foot.png",
+      "cached": true,
+      "category": "effect"
+    },
+    {
+      "name": "gear.png",
+      "bytes": 3630,
+      "url": "https://play.pokemonshowdown.com/fx/gear.png",
+      "cached": true,
+      "category": "effect"
+    },
+    {
+      "name": "gender-f.png",
+      "bytes": 116,
+      "url": "https://play.pokemonshowdown.com/fx/gender-f.png",
+      "cached": true,
+      "category": "effect"
+    },
+    {
+      "name": "gender-m.png",
+      "bytes": 119,
+      "url": "https://play.pokemonshowdown.com/fx/gender-m.png",
+      "cached": true,
+      "category": "effect"
+    },
+    {
+      "name": "greenmetal1.png",
+      "bytes": 2124,
+      "url": "https://play.pokemonshowdown.com/fx/greenmetal1.png",
+      "cached": true,
+      "category": "effect"
+    },
+    {
+      "name": "greenmetal2.png",
+      "bytes": 2131,
+      "url": "https://play.pokemonshowdown.com/fx/greenmetal2.png",
+      "cached": true,
+      "category": "effect"
+    },
+    {
+      "name": "groupchat.png",
+      "bytes": 492647,
+      "url": "https://play.pokemonshowdown.com/fx/groupchat.png",
+      "cached": true,
+      "category": "effect"
+    },
+    {
+      "name": "hangman0.png",
+      "bytes": 133,
+      "url": "https://play.pokemonshowdown.com/fx/hangman0.png",
+      "cached": true,
+      "category": "ui"
+    },
+    {
+      "name": "hangman1.png",
+      "bytes": 244,
+      "url": "https://play.pokemonshowdown.com/fx/hangman1.png",
+      "cached": true,
+      "category": "ui"
+    },
+    {
+      "name": "hangman2.png",
+      "bytes": 287,
+      "url": "https://play.pokemonshowdown.com/fx/hangman2.png",
+      "cached": true,
+      "category": "ui"
+    },
+    {
+      "name": "hangman3.png",
+      "bytes": 329,
+      "url": "https://play.pokemonshowdown.com/fx/hangman3.png",
+      "cached": true,
+      "category": "ui"
+    },
+    {
+      "name": "hangman4.png",
+      "bytes": 372,
+      "url": "https://play.pokemonshowdown.com/fx/hangman4.png",
+      "cached": true,
+      "category": "ui"
+    },
+    {
+      "name": "hangman5.png",
+      "bytes": 410,
+      "url": "https://play.pokemonshowdown.com/fx/hangman5.png",
+      "cached": true,
+      "category": "ui"
+    },
+    {
+      "name": "hangman6.png",
+      "bytes": 412,
+      "url": "https://play.pokemonshowdown.com/fx/hangman6.png",
+      "cached": true,
+      "category": "ui"
+    },
+    {
+      "name": "hangman7.png",
+      "bytes": 469,
+      "url": "https://play.pokemonshowdown.com/fx/hangman7.png",
+      "cached": true,
+      "category": "ui"
+    },
+    {
+      "name": "heart.png",
+      "bytes": 809,
+      "url": "https://play.pokemonshowdown.com/fx/heart.png",
+      "cached": true,
+      "category": "effect"
+    },
+    {
+      "name": "hitmarker.png",
+      "bytes": 530,
+      "url": "https://play.pokemonshowdown.com/fx/hitmarker.png",
+      "cached": true,
+      "category": "effect"
+    },
+    {
+      "name": "iceball.png",
+      "bytes": 6443,
+      "url": "https://play.pokemonshowdown.com/fx/iceball.png",
+      "cached": true,
+      "category": "effect"
+    },
+    {
+      "name": "icicle-pink.png",
+      "bytes": 1162,
+      "url": "https://play.pokemonshowdown.com/fx/icicle-pink.png",
+      "cached": true,
+      "category": "effect"
+    },
+    {
+      "name": "icicle.png",
+      "bytes": 1068,
+      "url": "https://play.pokemonshowdown.com/fx/icicle.png",
+      "cached": true,
+      "category": "effect"
+    },
+    {
+      "name": "impact.png",
+      "bytes": 2656,
+      "url": "https://play.pokemonshowdown.com/fx/impact.png",
+      "cached": true,
+      "category": "effect"
+    },
+    {
+      "name": "item.png",
+      "bytes": 149,
+      "url": "https://play.pokemonshowdown.com/fx/item.png",
+      "cached": true,
+      "category": "effect"
+    },
+    {
+      "name": "leaf1.png",
+      "bytes": 1680,
+      "url": "https://play.pokemonshowdown.com/fx/leaf1.png",
+      "cached": true,
+      "category": "effect"
+    },
+    {
+      "name": "leaf2.png",
+      "bytes": 1675,
+      "url": "https://play.pokemonshowdown.com/fx/leaf2.png",
+      "cached": true,
+      "category": "effect"
+    },
+    {
+      "name": "leftchop.png",
+      "bytes": 5624,
+      "url": "https://play.pokemonshowdown.com/fx/leftchop.png",
+      "cached": true,
+      "category": "effect"
+    },
+    {
+      "name": "leftclaw.png",
+      "bytes": 355,
+      "url": "https://play.pokemonshowdown.com/fx/leftclaw.png",
+      "cached": true,
+      "category": "effect"
+    },
+    {
+      "name": "leftslash.png",
+      "bytes": 719,
+      "url": "https://play.pokemonshowdown.com/fx/leftslash.png",
+      "cached": true,
+      "category": "effect"
+    },
+    {
+      "name": "lightning.png",
+      "bytes": 21730,
+      "url": "https://play.pokemonshowdown.com/fx/lightning.png",
+      "cached": true,
+      "category": "effect"
+    },
+    {
+      "name": "mafia-cop.png",
+      "bytes": 614,
+      "url": "https://play.pokemonshowdown.com/fx/mafia-cop.png",
+      "cached": true,
+      "category": "ui"
+    },
+    {
+      "name": "mafia-dead.png",
+      "bytes": 288,
+      "url": "https://play.pokemonshowdown.com/fx/mafia-dead.png",
+      "cached": true,
+      "category": "ui"
+    },
+    {
+      "name": "mafia-doctor.png",
+      "bytes": 520,
+      "url": "https://play.pokemonshowdown.com/fx/mafia-doctor.png",
+      "cached": true,
+      "category": "ui"
+    },
+    {
+      "name": "mafia-fool.png",
+      "bytes": 420,
+      "url": "https://play.pokemonshowdown.com/fx/mafia-fool.png",
+      "cached": true,
+      "category": "ui"
+    },
+    {
+      "name": "mafia-godfather.png",
+      "bytes": 421,
+      "url": "https://play.pokemonshowdown.com/fx/mafia-godfather.png",
+      "cached": true,
+      "category": "ui"
+    },
+    {
+      "name": "mafia-goon.png",
+      "bytes": 606,
+      "url": "https://play.pokemonshowdown.com/fx/mafia-goon.png",
+      "cached": true,
+      "category": "ui"
+    },
+    {
+      "name": "mafia-hooker.png",
+      "bytes": 711,
+      "url": "https://play.pokemonshowdown.com/fx/mafia-hooker.png",
+      "cached": true,
+      "category": "ui"
+    },
+    {
+      "name": "mafia-mafia.png",
+      "bytes": 552,
+      "url": "https://play.pokemonshowdown.com/fx/mafia-mafia.png",
+      "cached": true,
+      "category": "ui"
+    },
+    {
+      "name": "mafia-mayor.png",
+      "bytes": 569,
+      "url": "https://play.pokemonshowdown.com/fx/mafia-mayor.png",
+      "cached": true,
+      "category": "ui"
+    },
+    {
+      "name": "mafia-villager.png",
+      "bytes": 374,
+      "url": "https://play.pokemonshowdown.com/fx/mafia-villager.png",
+      "cached": true,
+      "category": "ui"
+    },
+    {
+      "name": "mafia-werewolf.png",
+      "bytes": 513,
+      "url": "https://play.pokemonshowdown.com/fx/mafia-werewolf.png",
+      "cached": true,
+      "category": "ui"
+    },
+    {
+      "name": "mail.png",
+      "bytes": 99,
+      "url": "https://play.pokemonshowdown.com/fx/mail.png",
+      "cached": true,
+      "category": "effect"
+    },
+    {
+      "name": "mistball.png",
+      "bytes": 7103,
+      "url": "https://play.pokemonshowdown.com/fx/mistball.png",
+      "cached": true,
+      "category": "effect"
+    },
+    {
+      "name": "moon.png",
+      "bytes": 3128,
+      "url": "https://play.pokemonshowdown.com/fx/moon.png",
+      "cached": true,
+      "category": "effect"
+    },
+    {
+      "name": "mudwisp.png",
+      "bytes": 17661,
+      "url": "https://play.pokemonshowdown.com/fx/mudwisp.png",
+      "cached": true,
+      "category": "effect"
+    },
+    {
+      "name": "mute.png",
+      "bytes": 3163,
+      "url": "https://play.pokemonshowdown.com/fx/mute.png",
+      "cached": true,
+      "category": "effect"
+    },
+    {
+      "name": "omega.png",
+      "bytes": 6503,
+      "url": "https://play.pokemonshowdown.com/fx/omega.png",
+      "cached": true,
+      "category": "effect"
+    },
+    {
+      "name": "petal.png",
+      "bytes": 699,
+      "url": "https://play.pokemonshowdown.com/fx/petal.png",
+      "cached": true,
+      "category": "effect"
+    },
+    {
+      "name": "pointer.png",
+      "bytes": 3781,
+      "url": "https://play.pokemonshowdown.com/fx/pointer.png",
+      "cached": true,
+      "category": "effect"
+    },
+    {
+      "name": "poisoncaltrop.png",
+      "bytes": 2081,
+      "url": "https://play.pokemonshowdown.com/fx/poisoncaltrop.png",
+      "cached": true,
+      "category": "effect"
+    },
+    {
+      "name": "poisonwisp.png",
+      "bytes": 3738,
+      "url": "https://play.pokemonshowdown.com/fx/poisonwisp.png",
+      "cached": true,
+      "category": "effect"
+    },
+    {
+      "name": "pokeball.png",
+      "bytes": 1675,
+      "url": "https://play.pokemonshowdown.com/fx/pokeball.png",
+      "cached": true,
+      "category": "item"
+    },
+    {
+      "name": "purplewisp.png",
+      "bytes": 3738,
+      "url": "https://play.pokemonshowdown.com/fx/purplewisp.png",
+      "cached": true,
+      "category": "effect"
+    },
+    {
+      "name": "rainbow.png",
+      "bytes": 4112,
+      "url": "https://play.pokemonshowdown.com/fx/rainbow.png",
+      "cached": true,
+      "category": "effect"
+    },
+    {
+      "name": "rightchop.png",
+      "bytes": 4658,
+      "url": "https://play.pokemonshowdown.com/fx/rightchop.png",
+      "cached": true,
+      "category": "effect"
+    },
+    {
+      "name": "rightclaw.png",
+      "bytes": 356,
+      "url": "https://play.pokemonshowdown.com/fx/rightclaw.png",
+      "cached": true,
+      "category": "effect"
+    },
+    {
+      "name": "rightslash.png",
+      "bytes": 669,
+      "url": "https://play.pokemonshowdown.com/fx/rightslash.png",
+      "cached": true,
+      "category": "effect"
+    },
+    {
+      "name": "rock1.png",
+      "bytes": 1119,
+      "url": "https://play.pokemonshowdown.com/fx/rock1.png",
+      "cached": true,
+      "category": "effect"
+    },
+    {
+      "name": "rock2.png",
+      "bytes": 1017,
+      "url": "https://play.pokemonshowdown.com/fx/rock2.png",
+      "cached": true,
+      "category": "effect"
+    },
+    {
+      "name": "rock3.png",
+      "bytes": 2035,
+      "url": "https://play.pokemonshowdown.com/fx/rock3.png",
+      "cached": true,
+      "category": "effect"
+    },
+    {
+      "name": "rocks.png",
+      "bytes": 377,
+      "url": "https://play.pokemonshowdown.com/fx/rocks.png",
+      "cached": true,
+      "category": "effect"
+    },
+    {
+      "name": "shadowball.png",
+      "bytes": 4346,
+      "url": "https://play.pokemonshowdown.com/fx/shadowball.png",
+      "cached": true,
+      "category": "effect"
+    },
+    {
+      "name": "shell.png",
+      "bytes": 27017,
+      "url": "https://play.pokemonshowdown.com/fx/shell.png",
+      "cached": true,
+      "category": "effect"
+    },
+    {
+      "name": "shine.png",
+      "bytes": 4123,
+      "url": "https://play.pokemonshowdown.com/fx/shine.png",
+      "cached": true,
+      "category": "effect"
+    },
+    {
+      "name": "sound.png",
+      "bytes": 4869,
+      "url": "https://play.pokemonshowdown.com/fx/sound.png",
+      "cached": true,
+      "category": "effect"
+    },
+    {
+      "name": "stare.png",
+      "bytes": 691,
+      "url": "https://play.pokemonshowdown.com/fx/stare.png",
+      "cached": true,
+      "category": "effect"
+    },
+    {
+      "name": "switchleft.png",
+      "bytes": 473,
+      "url": "https://play.pokemonshowdown.com/fx/switchleft.png",
+      "cached": true,
+      "category": "effect"
+    },
+    {
+      "name": "switchright.png",
+      "bytes": 475,
+      "url": "https://play.pokemonshowdown.com/fx/switchright.png",
+      "cached": true,
+      "category": "effect"
+    },
+    {
+      "name": "sword.png",
+      "bytes": 1671,
+      "url": "https://play.pokemonshowdown.com/fx/sword.png",
+      "cached": true,
+      "category": "effect"
+    },
+    {
+      "name": "topbite.png",
+      "bytes": 1029,
+      "url": "https://play.pokemonshowdown.com/fx/topbite.png",
+      "cached": true,
+      "category": "effect"
+    },
+    {
+      "name": "ultra.png",
+      "bytes": 1837,
+      "url": "https://play.pokemonshowdown.com/fx/ultra.png",
+      "cached": true,
+      "category": "effect"
+    },
+    {
+      "name": "versus.png",
+      "bytes": 321,
+      "url": "https://play.pokemonshowdown.com/fx/versus.png",
+      "cached": true,
+      "category": "effect"
+    },
+    {
+      "name": "waterwisp.png",
+      "bytes": 4555,
+      "url": "https://play.pokemonshowdown.com/fx/waterwisp.png",
+      "cached": true,
+      "category": "effect"
+    },
+    {
+      "name": "weather-electricterrain.png",
+      "bytes": 86019,
+      "url": "https://play.pokemonshowdown.com/fx/weather-electricterrain.png",
+      "cached": true,
+      "category": "weather"
+    },
+    {
+      "name": "weather-grassyterrain.png",
+      "bytes": 90761,
+      "url": "https://play.pokemonshowdown.com/fx/weather-grassyterrain.png",
+      "cached": true,
+      "category": "weather"
+    },
+    {
+      "name": "weather-gravity.png",
+      "bytes": 4616,
+      "url": "https://play.pokemonshowdown.com/fx/weather-gravity.png",
+      "cached": true,
+      "category": "weather"
+    },
+    {
+      "name": "weather-hail.png",
+      "bytes": 71654,
+      "url": "https://play.pokemonshowdown.com/fx/weather-hail.png",
+      "cached": true,
+      "category": "weather"
+    },
+    {
+      "name": "weather-magicroom.png",
+      "bytes": 4704,
+      "url": "https://play.pokemonshowdown.com/fx/weather-magicroom.png",
+      "cached": true,
+      "category": "weather"
+    },
+    {
+      "name": "weather-mistyterrain.png",
+      "bytes": 69224,
+      "url": "https://play.pokemonshowdown.com/fx/weather-mistyterrain.png",
+      "cached": true,
+      "category": "weather"
+    },
+    {
+      "name": "weather-psychicterrain.png",
+      "bytes": 36187,
+      "url": "https://play.pokemonshowdown.com/fx/weather-psychicterrain.png",
+      "cached": true,
+      "category": "weather"
+    },
+    {
+      "name": "weather-raindance.jpg",
+      "bytes": 50009,
+      "url": "https://play.pokemonshowdown.com/fx/weather-raindance.jpg",
+      "category": "weather"
+    },
+    {
+      "name": "weather-sandstorm.png",
+      "bytes": 104599,
+      "url": "https://play.pokemonshowdown.com/fx/weather-sandstorm.png",
+      "cached": true,
+      "category": "weather"
+    },
+    {
+      "name": "weather-strongwind.png",
+      "bytes": 27644,
+      "url": "https://play.pokemonshowdown.com/fx/weather-strongwind.png",
+      "cached": true,
+      "category": "weather"
+    },
+    {
+      "name": "weather-sunnyday.jpg",
+      "bytes": 24355,
+      "url": "https://play.pokemonshowdown.com/fx/weather-sunnyday.jpg",
+      "category": "weather"
+    },
+    {
+      "name": "weather-trickroom.png",
+      "bytes": 18473,
+      "url": "https://play.pokemonshowdown.com/fx/weather-trickroom.png",
+      "cached": true,
+      "category": "weather"
+    },
+    {
+      "name": "weather-wonderroom.png",
+      "bytes": 4715,
+      "url": "https://play.pokemonshowdown.com/fx/weather-wonderroom.png",
+      "cached": true,
+      "category": "weather"
+    },
+    {
+      "name": "web.png",
+      "bytes": 5928,
+      "url": "https://play.pokemonshowdown.com/fx/web.png",
+      "cached": true,
+      "category": "effect"
+    },
+    {
+      "name": "wisp.png",
+      "bytes": 3003,
+      "url": "https://play.pokemonshowdown.com/fx/wisp.png",
+      "cached": true,
+      "category": "effect"
+    },
+    {
+      "name": "z-symbol.png",
+      "bytes": 4863,
+      "url": "https://play.pokemonshowdown.com/fx/z-symbol.png",
+      "cached": true,
+      "category": "effect"
+    }
+  ]
+}

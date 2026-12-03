@@ -1,0 +1,2833 @@
+{
+  "$comment": "按编号一一对应：自研 001 → 全国图鉴 0001（妙蛙种子），手改 pick.dex 即可换图",
+  "mode": "identity",
+  "generatedAt": "2026-12-02T14:41:23.773Z",
+  "map": [
+    {
+      "localId": "001",
+      "local": {
+        "id": "001",
+        "name": "芽芽兔",
+        "types": [
+          "grass"
+        ],
+        "bst": 310,
+        "rarity": 3
+      },
+      "pick": {
+        "dex": "0001",
+        "name": "妙蛙种子",
+        "types": [
+          "grass",
+          "poison"
+        ],
+        "bst": 318
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "002",
+      "local": {
+        "id": "002",
+        "name": "叶耳兔",
+        "types": [
+          "grass"
+        ],
+        "bst": 405,
+        "rarity": 3
+      },
+      "pick": {
+        "dex": "0002",
+        "name": "妙蛙草",
+        "types": [
+          "grass",
+          "poison"
+        ],
+        "bst": 405
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "003",
+      "local": {
+        "id": "003",
+        "name": "森冠兔",
+        "types": [
+          "grass",
+          "fairy"
+        ],
+        "bst": 530,
+        "rarity": 3
+      },
+      "pick": {
+        "dex": "0003",
+        "name": "妙蛙花",
+        "types": [
+          "grass",
+          "poison"
+        ],
+        "bst": 525
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "004",
+      "local": {
+        "id": "004",
+        "name": "星火犬",
+        "types": [
+          "fire"
+        ],
+        "bst": 310,
+        "rarity": 3
+      },
+      "pick": {
+        "dex": "0004",
+        "name": "小火龙",
+        "types": [
+          "fire"
+        ],
+        "bst": 309
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "005",
+      "local": {
+        "id": "005",
+        "name": "焰尾犬",
+        "types": [
+          "fire"
+        ],
+        "bst": 405,
+        "rarity": 3
+      },
+      "pick": {
+        "dex": "0005",
+        "name": "火恐龙",
+        "types": [
+          "fire"
+        ],
+        "bst": 405
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "006",
+      "local": {
+        "id": "006",
+        "name": "赤阳獒",
+        "types": [
+          "fire",
+          "dark"
+        ],
+        "bst": 530,
+        "rarity": 3
+      },
+      "pick": {
+        "dex": "0006",
+        "name": "喷火龙",
+        "types": [
+          "fire",
+          "flying"
+        ],
+        "bst": 534
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "007",
+      "local": {
+        "id": "007",
+        "name": "水滴螈",
+        "types": [
+          "water"
+        ],
+        "bst": 310,
+        "rarity": 3
+      },
+      "pick": {
+        "dex": "0007",
+        "name": "杰尼龟",
+        "types": [
+          "water"
+        ],
+        "bst": 314
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "008",
+      "local": {
+        "id": "008",
+        "name": "涟漪螈",
+        "types": [
+          "water"
+        ],
+        "bst": 405,
+        "rarity": 3
+      },
+      "pick": {
+        "dex": "0008",
+        "name": "卡咪龟",
+        "types": [
+          "water"
+        ],
+        "bst": 405
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "009",
+      "local": {
+        "id": "009",
+        "name": "瀑灵螈",
+        "types": [
+          "water",
+          "psychic"
+        ],
+        "bst": 530,
+        "rarity": 3
+      },
+      "pick": {
+        "dex": "0009",
+        "name": "水箭龟",
+        "types": [
+          "water"
+        ],
+        "bst": 530
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "010",
+      "local": {
+        "id": "010",
+        "name": "竹笋熊",
+        "types": [
+          "grass"
+        ],
+        "bst": 310,
+        "rarity": 3
+      },
+      "pick": {
+        "dex": "0010",
+        "name": "绿毛虫",
+        "types": [
+          "bug"
+        ],
+        "bst": 195
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "011",
+      "local": {
+        "id": "011",
+        "name": "竹节熊",
+        "types": [
+          "grass"
+        ],
+        "bst": 405,
+        "rarity": 3
+      },
+      "pick": {
+        "dex": "0011",
+        "name": "铁甲蛹",
+        "types": [
+          "bug"
+        ],
+        "bst": 205
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "012",
+      "local": {
+        "id": "012",
+        "name": "翠竹武熊",
+        "types": [
+          "grass",
+          "fighting"
+        ],
+        "bst": 530,
+        "rarity": 3
+      },
+      "pick": {
+        "dex": "0012",
+        "name": "巴大蝶",
+        "types": [
+          "bug",
+          "flying"
+        ],
+        "bst": 395
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "013",
+      "local": {
+        "id": "013",
+        "name": "灯笼狐",
+        "types": [
+          "fire"
+        ],
+        "bst": 310,
+        "rarity": 3
+      },
+      "pick": {
+        "dex": "0013",
+        "name": "独角虫",
+        "types": [
+          "bug",
+          "poison"
+        ],
+        "bst": 195
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "014",
+      "local": {
+        "id": "014",
+        "name": "灯火狐",
+        "types": [
+          "fire"
+        ],
+        "bst": 405,
+        "rarity": 3
+      },
+      "pick": {
+        "dex": "0014",
+        "name": "铁壳蛹",
+        "types": [
+          "bug",
+          "poison"
+        ],
+        "bst": 205
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "015",
+      "local": {
+        "id": "015",
+        "name": "九焰灵狐",
+        "types": [
+          "fire",
+          "ghost"
+        ],
+        "bst": 530,
+        "rarity": 3
+      },
+      "pick": {
+        "dex": "0015",
+        "name": "大针蜂",
+        "types": [
+          "bug",
+          "poison"
+        ],
+        "bst": 395
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "016",
+      "local": {
+        "id": "016",
+        "name": "锦鲤鲤",
+        "types": [
+          "water"
+        ],
+        "bst": 310,
+        "rarity": 3
+      },
+      "pick": {
+        "dex": "0016",
+        "name": "波波",
+        "types": [
+          "normal",
+          "flying"
+        ],
+        "bst": 251
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "017",
+      "local": {
+        "id": "017",
+        "name": "跃锦鲤",
+        "types": [
+          "water"
+        ],
+        "bst": 405,
+        "rarity": 3
+      },
+      "pick": {
+        "dex": "0017",
+        "name": "比比鸟",
+        "types": [
+          "normal",
+          "flying"
+        ],
+        "bst": 349
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "018",
+      "local": {
+        "id": "018",
+        "name": "化龙鲤",
+        "types": [
+          "water",
+          "dragon"
+        ],
+        "bst": 530,
+        "rarity": 3
+      },
+      "pick": {
+        "dex": "0018",
+        "name": "大比鸟",
+        "types": [
+          "normal",
+          "flying"
+        ],
+        "bst": 479
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "019",
+      "local": {
+        "id": "019",
+        "name": "花蜜雀",
+        "types": [
+          "grass"
+        ],
+        "bst": 310,
+        "rarity": 3
+      },
+      "pick": {
+        "dex": "0019",
+        "name": "小拉达",
+        "types": [
+          "normal"
+        ],
+        "bst": 253
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "020",
+      "local": {
+        "id": "020",
+        "name": "扶桑蜂鸟",
+        "types": [
+          "grass",
+          "flying"
+        ],
+        "bst": 405,
+        "rarity": 3
+      },
+      "pick": {
+        "dex": "0020",
+        "name": "拉达",
+        "types": [
+          "normal"
+        ],
+        "bst": 413
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "021",
+      "local": {
+        "id": "021",
+        "name": "花冠极乐鸟",
+        "types": [
+          "grass",
+          "flying"
+        ],
+        "bst": 530,
+        "rarity": 3
+      },
+      "pick": {
+        "dex": "0021",
+        "name": "烈雀",
+        "types": [
+          "normal",
+          "flying"
+        ],
+        "bst": 262
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "022",
+      "local": {
+        "id": "022",
+        "name": "熔岩蟹",
+        "types": [
+          "fire"
+        ],
+        "bst": 310,
+        "rarity": 3
+      },
+      "pick": {
+        "dex": "0022",
+        "name": "大嘴雀",
+        "types": [
+          "normal",
+          "flying"
+        ],
+        "bst": 442
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "023",
+      "local": {
+        "id": "023",
+        "name": "火山蟹",
+        "types": [
+          "fire"
+        ],
+        "bst": 405,
+        "rarity": 3
+      },
+      "pick": {
+        "dex": "0023",
+        "name": "阿柏蛇",
+        "types": [
+          "poison"
+        ],
+        "bst": 288
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "024",
+      "local": {
+        "id": "024",
+        "name": "岩浆巨蟹",
+        "types": [
+          "fire",
+          "rock"
+        ],
+        "bst": 530,
+        "rarity": 3
+      },
+      "pick": {
+        "dex": "0024",
+        "name": "阿柏怪",
+        "types": [
+          "poison"
+        ],
+        "bst": 448
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "025",
+      "local": {
+        "id": "025",
+        "name": "浪仔豚",
+        "types": [
+          "water"
+        ],
+        "bst": 310,
+        "rarity": 3
+      },
+      "pick": {
+        "dex": "0025",
+        "name": "皮卡丘",
+        "types": [
+          "electric"
+        ],
+        "bst": 320
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "026",
+      "local": {
+        "id": "026",
+        "name": "跃浪豚",
+        "types": [
+          "water"
+        ],
+        "bst": 405,
+        "rarity": 3
+      },
+      "pick": {
+        "dex": "0026",
+        "name": "雷丘",
+        "types": [
+          "electric"
+        ],
+        "bst": 485
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "027",
+      "local": {
+        "id": "027",
+        "name": "深海歌豚",
+        "types": [
+          "water",
+          "fairy"
+        ],
+        "bst": 530,
+        "rarity": 3
+      },
+      "pick": {
+        "dex": "0027",
+        "name": "穿山鼠",
+        "types": [
+          "ground"
+        ],
+        "bst": 300
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "028",
+      "local": {
+        "id": "028",
+        "name": "松果鹿",
+        "types": [
+          "grass"
+        ],
+        "bst": 310,
+        "rarity": 3
+      },
+      "pick": {
+        "dex": "0028",
+        "name": "穿山王",
+        "types": [
+          "ground"
+        ],
+        "bst": 450
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "029",
+      "local": {
+        "id": "029",
+        "name": "松枝鹿",
+        "types": [
+          "grass"
+        ],
+        "bst": 405,
+        "rarity": 3
+      },
+      "pick": {
+        "dex": "0029",
+        "name": "尼多兰",
+        "types": [
+          "poison"
+        ],
+        "bst": 275
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "030",
+      "local": {
+        "id": "030",
+        "name": "雪松角鹿",
+        "types": [
+          "grass",
+          "ice"
+        ],
+        "bst": 530,
+        "rarity": 3
+      },
+      "pick": {
+        "dex": "0030",
+        "name": "尼多娜",
+        "types": [
+          "poison"
+        ],
+        "bst": 365
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "031",
+      "local": {
+        "id": "031",
+        "name": "炉芯猫",
+        "types": [
+          "fire"
+        ],
+        "bst": 310,
+        "rarity": 3
+      },
+      "pick": {
+        "dex": "0031",
+        "name": "尼多后",
+        "types": [
+          "poison",
+          "ground"
+        ],
+        "bst": 505
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "032",
+      "local": {
+        "id": "032",
+        "name": "熔炉猫",
+        "types": [
+          "fire"
+        ],
+        "bst": 405,
+        "rarity": 3
+      },
+      "pick": {
+        "dex": "0032",
+        "name": "尼多朗",
+        "types": [
+          "poison"
+        ],
+        "bst": 273
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "033",
+      "local": {
+        "id": "033",
+        "name": "锻炉狮",
+        "types": [
+          "fire",
+          "steel"
+        ],
+        "bst": 530,
+        "rarity": 3
+      },
+      "pick": {
+        "dex": "0033",
+        "name": "尼多力诺",
+        "types": [
+          "poison"
+        ],
+        "bst": 365
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "034",
+      "local": {
+        "id": "034",
+        "name": "角角鲸",
+        "types": [
+          "water"
+        ],
+        "bst": 310,
+        "rarity": 3
+      },
+      "pick": {
+        "dex": "0034",
+        "name": "尼多王",
+        "types": [
+          "poison",
+          "ground"
+        ],
+        "bst": 505
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "035",
+      "local": {
+        "id": "035",
+        "name": "冰角鲸",
+        "types": [
+          "water"
+        ],
+        "bst": 405,
+        "rarity": 3
+      },
+      "pick": {
+        "dex": "0035",
+        "name": "皮皮",
+        "types": [
+          "fairy"
+        ],
+        "bst": 323
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "036",
+      "local": {
+        "id": "036",
+        "name": "极光独角鲸",
+        "types": [
+          "water",
+          "ice"
+        ],
+        "bst": 530,
+        "rarity": 3
+      },
+      "pick": {
+        "dex": "0036",
+        "name": "皮可西",
+        "types": [
+          "fairy"
+        ],
+        "bst": 483
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "037",
+      "local": {
+        "id": "037",
+        "name": "绒毛雀",
+        "types": [
+          "normal",
+          "flying"
+        ],
+        "bst": 251,
+        "rarity": 1
+      },
+      "pick": {
+        "dex": "0037",
+        "name": "六尾",
+        "types": [
+          "fire"
+        ],
+        "bst": 299
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "038",
+      "local": {
+        "id": "038",
+        "name": "疾风雀",
+        "types": [
+          "normal",
+          "flying"
+        ],
+        "bst": 349,
+        "rarity": 1
+      },
+      "pick": {
+        "dex": "0038",
+        "name": "九尾",
+        "types": [
+          "fire"
+        ],
+        "bst": 505
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "039",
+      "local": {
+        "id": "039",
+        "name": "苍穹隼",
+        "types": [
+          "normal",
+          "flying"
+        ],
+        "bst": 489,
+        "rarity": 2
+      },
+      "pick": {
+        "dex": "0039",
+        "name": "胖丁",
+        "types": [
+          "normal",
+          "fairy"
+        ],
+        "bst": 270
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "040",
+      "local": {
+        "id": "040",
+        "name": "囤囤鼠",
+        "types": [
+          "normal"
+        ],
+        "bst": 258,
+        "rarity": 1
+      },
+      "pick": {
+        "dex": "0040",
+        "name": "胖可丁",
+        "types": [
+          "normal",
+          "fairy"
+        ],
+        "bst": 435
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "041",
+      "local": {
+        "id": "041",
+        "name": "仓鼠大王",
+        "types": [
+          "normal"
+        ],
+        "bst": 433,
+        "rarity": 2
+      },
+      "pick": {
+        "dex": "0041",
+        "name": "超音蝠",
+        "types": [
+          "poison",
+          "flying"
+        ],
+        "bst": 245
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "042",
+      "local": {
+        "id": "042",
+        "name": "叶卷虫",
+        "types": [
+          "bug"
+        ],
+        "bst": 195,
+        "rarity": 1
+      },
+      "pick": {
+        "dex": "0042",
+        "name": "大嘴蝠",
+        "types": [
+          "poison",
+          "flying"
+        ],
+        "bst": 455
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "043",
+      "local": {
+        "id": "043",
+        "name": "茧茧",
+        "types": [
+          "bug"
+        ],
+        "bst": 205,
+        "rarity": 1
+      },
+      "pick": {
+        "dex": "0043",
+        "name": "走路草",
+        "types": [
+          "grass",
+          "poison"
+        ],
+        "bst": 320
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "044",
+      "local": {
+        "id": "044",
+        "name": "彩翼蝶",
+        "types": [
+          "bug",
+          "fairy"
+        ],
+        "bst": 395,
+        "rarity": 2
+      },
+      "pick": {
+        "dex": "0044",
+        "name": "臭臭花",
+        "types": [
+          "grass",
+          "poison"
+        ],
+        "bst": 395
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "045",
+      "local": {
+        "id": "045",
+        "name": "点点瓢",
+        "types": [
+          "bug"
+        ],
+        "bst": 245,
+        "rarity": 1
+      },
+      "pick": {
+        "dex": "0045",
+        "name": "霸王花",
+        "types": [
+          "grass",
+          "poison"
+        ],
+        "bst": 490
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "046",
+      "local": {
+        "id": "046",
+        "name": "七星斗甲",
+        "types": [
+          "bug",
+          "fighting"
+        ],
+        "bst": 480,
+        "rarity": 2
+      },
+      "pick": {
+        "dex": "0046",
+        "name": "派拉斯",
+        "types": [
+          "bug",
+          "grass"
+        ],
+        "bst": 285
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "047",
+      "local": {
+        "id": "047",
+        "name": "蘑菇丁",
+        "types": [
+          "grass",
+          "poison"
+        ],
+        "bst": 300,
+        "rarity": 1
+      },
+      "pick": {
+        "dex": "0047",
+        "name": "派拉斯特",
+        "types": [
+          "bug",
+          "grass"
+        ],
+        "bst": 405
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "048",
+      "local": {
+        "id": "048",
+        "name": "毒伞菇",
+        "types": [
+          "grass",
+          "poison"
+        ],
+        "bst": 470,
+        "rarity": 2
+      },
+      "pick": {
+        "dex": "0048",
+        "name": "毛球",
+        "types": [
+          "bug",
+          "poison"
+        ],
+        "bst": 305
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "049",
+      "local": {
+        "id": "049",
+        "name": "静电松鼠",
+        "types": [
+          "electric"
+        ],
+        "bst": 300,
+        "rarity": 2
+      },
+      "pick": {
+        "dex": "0049",
+        "name": "摩鲁蛾",
+        "types": [
+          "bug",
+          "poison"
+        ],
+        "bst": 450
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "050",
+      "local": {
+        "id": "050",
+        "name": "雷尾飞鼠",
+        "types": [
+          "electric",
+          "flying"
+        ],
+        "bst": 455,
+        "rarity": 2
+      },
+      "pick": {
+        "dex": "0050",
+        "name": "地鼠",
+        "types": [
+          "ground"
+        ],
+        "bst": 265
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "051",
+      "local": {
+        "id": "051",
+        "name": "掘掘鼹",
+        "types": [
+          "ground"
+        ],
+        "bst": 280,
+        "rarity": 1
+      },
+      "pick": {
+        "dex": "0051",
+        "name": "三地鼠",
+        "types": [
+          "ground"
+        ],
+        "bst": 425
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "052",
+      "local": {
+        "id": "052",
+        "name": "钻地鼹王",
+        "types": [
+          "ground",
+          "steel"
+        ],
+        "bst": 470,
+        "rarity": 2
+      },
+      "pick": {
+        "dex": "0052",
+        "name": "喵喵",
+        "types": [
+          "normal"
+        ],
+        "bst": 290
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "053",
+      "local": {
+        "id": "053",
+        "name": "小石墩",
+        "types": [
+          "rock"
+        ],
+        "bst": 280,
+        "rarity": 1
+      },
+      "pick": {
+        "dex": "0053",
+        "name": "猫老大",
+        "types": [
+          "normal"
+        ],
+        "bst": 440
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "054",
+      "local": {
+        "id": "054",
+        "name": "岩墩墩",
+        "types": [
+          "rock",
+          "ground"
+        ],
+        "bst": 380,
+        "rarity": 1
+      },
+      "pick": {
+        "dex": "0054",
+        "name": "可达鸭",
+        "types": [
+          "water"
+        ],
+        "bst": 320
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "055",
+      "local": {
+        "id": "055",
+        "name": "山岳巨像",
+        "types": [
+          "rock",
+          "ground"
+        ],
+        "bst": 500,
+        "rarity": 2
+      },
+      "pick": {
+        "dex": "0055",
+        "name": "哥达鸭",
+        "types": [
+          "water"
+        ],
+        "bst": 500
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "056",
+      "local": {
+        "id": "056",
+        "name": "夜翼蝠",
+        "types": [
+          "poison",
+          "flying"
+        ],
+        "bst": 245,
+        "rarity": 1
+      },
+      "pick": {
+        "dex": "0056",
+        "name": "猴怪",
+        "types": [
+          "fighting"
+        ],
+        "bst": 305
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "057",
+      "local": {
+        "id": "057",
+        "name": "暗夜蝠王",
+        "types": [
+          "poison",
+          "flying"
+        ],
+        "bst": 485,
+        "rarity": 2
+      },
+      "pick": {
+        "dex": "0057",
+        "name": "火暴猴",
+        "types": [
+          "fighting"
+        ],
+        "bst": 455
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "058",
+      "local": {
+        "id": "058",
+        "name": "漂漂母",
+        "types": [
+          "water",
+          "poison"
+        ],
+        "bst": 320,
+        "rarity": 1
+      },
+      "pick": {
+        "dex": "0058",
+        "name": "卡蒂狗",
+        "types": [
+          "fire"
+        ],
+        "bst": 350
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "059",
+      "local": {
+        "id": "059",
+        "name": "毒伞水母",
+        "types": [
+          "water",
+          "poison"
+        ],
+        "bst": 515,
+        "rarity": 2
+      },
+      "pick": {
+        "dex": "0059",
+        "name": "风速狗",
+        "types": [
+          "fire"
+        ],
+        "bst": 555
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "060",
+      "local": {
+        "id": "060",
+        "name": "呆萌鸭",
+        "types": [
+          "water"
+        ],
+        "bst": 320,
+        "rarity": 1
+      },
+      "pick": {
+        "dex": "0060",
+        "name": "蚊香蝌蚪",
+        "types": [
+          "water"
+        ],
+        "bst": 300
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "061",
+      "local": {
+        "id": "061",
+        "name": "冲浪鸭",
+        "types": [
+          "water",
+          "fighting"
+        ],
+        "bst": 480,
+        "rarity": 2
+      },
+      "pick": {
+        "dex": "0061",
+        "name": "蚊香君",
+        "types": [
+          "water"
+        ],
+        "bst": 385
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "062",
+      "local": {
+        "id": "062",
+        "name": "飘飘纸",
+        "types": [
+          "ghost"
+        ],
+        "bst": 290,
+        "rarity": 2
+      },
+      "pick": {
+        "dex": "0062",
+        "name": "蚊香泳士",
+        "types": [
+          "water",
+          "fighting"
+        ],
+        "bst": 510
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "063",
+      "local": {
+        "id": "063",
+        "name": "纸鸢灵",
+        "types": [
+          "ghost",
+          "flying"
+        ],
+        "bst": 470,
+        "rarity": 2
+      },
+      "pick": {
+        "dex": "0063",
+        "name": "凯西",
+        "types": [
+          "psychic"
+        ],
+        "bst": 310
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "064",
+      "local": {
+        "id": "064",
+        "name": "梦眠羊",
+        "types": [
+          "psychic"
+        ],
+        "bst": 310,
+        "rarity": 1
+      },
+      "pick": {
+        "dex": "0064",
+        "name": "勇基拉",
+        "types": [
+          "psychic"
+        ],
+        "bst": 400
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "065",
+      "local": {
+        "id": "065",
+        "name": "梦境羊",
+        "types": [
+          "psychic",
+          "fairy"
+        ],
+        "bst": 490,
+        "rarity": 2
+      },
+      "pick": {
+        "dex": "0065",
+        "name": "胡地",
+        "types": [
+          "psychic"
+        ],
+        "bst": 500
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "066",
+      "local": {
+        "id": "066",
+        "name": "拳拳猴",
+        "types": [
+          "fighting"
+        ],
+        "bst": 305,
+        "rarity": 1
+      },
+      "pick": {
+        "dex": "0066",
+        "name": "腕力",
+        "types": [
+          "fighting"
+        ],
+        "bst": 305
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "067",
+      "local": {
+        "id": "067",
+        "name": "武斗猿",
+        "types": [
+          "fighting"
+        ],
+        "bst": 480,
+        "rarity": 2
+      },
+      "pick": {
+        "dex": "0067",
+        "name": "豪力",
+        "types": [
+          "fighting"
+        ],
+        "bst": 405
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "068",
+      "local": {
+        "id": "068",
+        "name": "绵绵精",
+        "types": [
+          "fairy"
+        ],
+        "bst": 275,
+        "rarity": 1
+      },
+      "pick": {
+        "dex": "0068",
+        "name": "怪力",
+        "types": [
+          "fighting"
+        ],
+        "bst": 505
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "069",
+      "local": {
+        "id": "069",
+        "name": "云絮仙",
+        "types": [
+          "fairy",
+          "flying"
+        ],
+        "bst": 480,
+        "rarity": 2
+      },
+      "pick": {
+        "dex": "0069",
+        "name": "喇叭芽",
+        "types": [
+          "grass",
+          "poison"
+        ],
+        "bst": 300
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "070",
+      "local": {
+        "id": "070",
+        "name": "螺丝钉",
+        "types": [
+          "steel"
+        ],
+        "bst": 280,
+        "rarity": 1
+      },
+      "pick": {
+        "dex": "0070",
+        "name": "口呆花",
+        "types": [
+          "grass",
+          "poison"
+        ],
+        "bst": 390
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "071",
+      "local": {
+        "id": "071",
+        "name": "齿轮兵",
+        "types": [
+          "steel"
+        ],
+        "bst": 380,
+        "rarity": 2
+      },
+      "pick": {
+        "dex": "0071",
+        "name": "大食花",
+        "types": [
+          "grass",
+          "poison"
+        ],
+        "bst": 490
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "072",
+      "local": {
+        "id": "072",
+        "name": "机甲巨像",
+        "types": [
+          "steel",
+          "electric"
+        ],
+        "bst": 520,
+        "rarity": 3
+      },
+      "pick": {
+        "dex": "0072",
+        "name": "玛瑙水母",
+        "types": [
+          "water",
+          "poison"
+        ],
+        "bst": 335
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "073",
+      "local": {
+        "id": "073",
+        "name": "雪团子",
+        "types": [
+          "ice"
+        ],
+        "bst": 280,
+        "rarity": 1
+      },
+      "pick": {
+        "dex": "0073",
+        "name": "毒刺水母",
+        "types": [
+          "water",
+          "poison"
+        ],
+        "bst": 515
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "074",
+      "local": {
+        "id": "074",
+        "name": "雪人大块头",
+        "types": [
+          "ice",
+          "fighting"
+        ],
+        "bst": 460,
+        "rarity": 2
+      },
+      "pick": {
+        "dex": "0074",
+        "name": "小拳石",
+        "types": [
+          "rock",
+          "ground"
+        ],
+        "bst": 300
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "075",
+      "local": {
+        "id": "075",
+        "name": "幼鳞龙",
+        "types": [
+          "dragon"
+        ],
+        "bst": 311,
+        "rarity": 4
+      },
+      "pick": {
+        "dex": "0075",
+        "name": "隆隆石",
+        "types": [
+          "rock",
+          "ground"
+        ],
+        "bst": 390
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "076",
+      "local": {
+        "id": "076",
+        "name": "翼鳞龙",
+        "types": [
+          "dragon"
+        ],
+        "bst": 448,
+        "rarity": 4
+      },
+      "pick": {
+        "dex": "0076",
+        "name": "隆隆岩",
+        "types": [
+          "rock",
+          "ground"
+        ],
+        "bst": 495
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "077",
+      "local": {
+        "id": "077",
+        "name": "天穹巨龙",
+        "types": [
+          "dragon",
+          "flying"
+        ],
+        "bst": 600,
+        "rarity": 4
+      },
+      "pick": {
+        "dex": "0077",
+        "name": "小火马",
+        "types": [
+          "fire"
+        ],
+        "bst": 410
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "078",
+      "local": {
+        "id": "078",
+        "name": "臭臭鼬",
+        "types": [
+          "poison"
+        ],
+        "bst": 310,
+        "rarity": 1
+      },
+      "pick": {
+        "dex": "0078",
+        "name": "烈焰马",
+        "types": [
+          "fire"
+        ],
+        "bst": 500
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "079",
+      "local": {
+        "id": "079",
+        "name": "毒雾鼬",
+        "types": [
+          "poison",
+          "dark"
+        ],
+        "bst": 475,
+        "rarity": 2
+      },
+      "pick": {
+        "dex": "0079",
+        "name": "呆呆兽",
+        "types": [
+          "water",
+          "psychic"
+        ],
+        "bst": 315
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "080",
+      "local": {
+        "id": "080",
+        "name": "甲甲虫",
+        "types": [
+          "bug"
+        ],
+        "bst": 280,
+        "rarity": 1
+      },
+      "pick": {
+        "dex": "0080",
+        "name": "呆壳兽",
+        "types": [
+          "water",
+          "psychic"
+        ],
+        "bst": 490
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "081",
+      "local": {
+        "id": "081",
+        "name": "钢甲虫",
+        "types": [
+          "bug",
+          "steel"
+        ],
+        "bst": 475,
+        "rarity": 2
+      },
+      "pick": {
+        "dex": "0081",
+        "name": "小磁怪",
+        "types": [
+          "electric",
+          "steel"
+        ],
+        "bst": 325
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "082",
+      "local": {
+        "id": "082",
+        "name": "泥鳅鳅",
+        "types": [
+          "water",
+          "ground"
+        ],
+        "bst": 295,
+        "rarity": 1
+      },
+      "pick": {
+        "dex": "0082",
+        "name": "三合一磁怪",
+        "types": [
+          "electric",
+          "steel"
+        ],
+        "bst": 465
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "083",
+      "local": {
+        "id": "083",
+        "name": "泥沼大王",
+        "types": [
+          "water",
+          "ground"
+        ],
+        "bst": 470,
+        "rarity": 2
+      },
+      "pick": {
+        "dex": "0083",
+        "name": "大葱鸭",
+        "types": [
+          "normal",
+          "flying"
+        ],
+        "bst": 377
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "084",
+      "local": {
+        "id": "084",
+        "name": "招财猫",
+        "types": [
+          "normal"
+        ],
+        "bst": 430,
+        "rarity": 3
+      },
+      "pick": {
+        "dex": "0084",
+        "name": "嘟嘟",
+        "types": [
+          "normal",
+          "flying"
+        ],
+        "bst": 310
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "085",
+      "local": {
+        "id": "085",
+        "name": "含羞草精",
+        "types": [
+          "grass",
+          "fairy"
+        ],
+        "bst": 420,
+        "rarity": 2
+      },
+      "pick": {
+        "dex": "0085",
+        "name": "嘟嘟利",
+        "types": [
+          "normal",
+          "flying"
+        ],
+        "bst": 470
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "086",
+      "local": {
+        "id": "086",
+        "name": "灯泡灵",
+        "types": [
+          "electric",
+          "ghost"
+        ],
+        "bst": 440,
+        "rarity": 3
+      },
+      "pick": {
+        "dex": "0086",
+        "name": "小海狮",
+        "types": [
+          "water"
+        ],
+        "bst": 325
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "087",
+      "local": {
+        "id": "087",
+        "name": "甲壳化石兽",
+        "types": [
+          "rock",
+          "water"
+        ],
+        "bst": 380,
+        "rarity": 4
+      },
+      "pick": {
+        "dex": "0087",
+        "name": "白海狮",
+        "types": [
+          "water",
+          "ice"
+        ],
+        "bst": 475
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "088",
+      "local": {
+        "id": "088",
+        "name": "古甲巨兽",
+        "types": [
+          "rock",
+          "water"
+        ],
+        "bst": 515,
+        "rarity": 4
+      },
+      "pick": {
+        "dex": "0088",
+        "name": "臭泥",
+        "types": [
+          "poison"
+        ],
+        "bst": 325
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "089",
+      "local": {
+        "id": "089",
+        "name": "小偷猫",
+        "types": [
+          "dark"
+        ],
+        "bst": 320,
+        "rarity": 2
+      },
+      "pick": {
+        "dex": "0089",
+        "name": "臭臭泥",
+        "types": [
+          "poison"
+        ],
+        "bst": 500
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "090",
+      "local": {
+        "id": "090",
+        "name": "怪盗猫",
+        "types": [
+          "dark"
+        ],
+        "bst": 480,
+        "rarity": 3
+      },
+      "pick": {
+        "dex": "0090",
+        "name": "大舌贝",
+        "types": [
+          "water"
+        ],
+        "bst": 305
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "091",
+      "local": {
+        "id": "091",
+        "name": "拟态泥",
+        "types": [
+          "normal"
+        ],
+        "bst": 360,
+        "rarity": 3
+      },
+      "pick": {
+        "dex": "0091",
+        "name": "刺甲贝",
+        "types": [
+          "water",
+          "ice"
+        ],
+        "bst": 525
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "092",
+      "local": {
+        "id": "092",
+        "name": "小绒狸",
+        "types": [
+          "normal"
+        ],
+        "bst": 325,
+        "rarity": 3
+      },
+      "pick": {
+        "dex": "0092",
+        "name": "鬼斯",
+        "types": [
+          "ghost",
+          "poison"
+        ],
+        "bst": 310
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "093",
+      "local": {
+        "id": "093",
+        "name": "火绒狸",
+        "types": [
+          "fire"
+        ],
+        "bst": 525,
+        "rarity": 3
+      },
+      "pick": {
+        "dex": "0093",
+        "name": "鬼斯通",
+        "types": [
+          "ghost",
+          "poison"
+        ],
+        "bst": 405
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "094",
+      "local": {
+        "id": "094",
+        "name": "水绒狸",
+        "types": [
+          "water"
+        ],
+        "bst": 525,
+        "rarity": 3
+      },
+      "pick": {
+        "dex": "0094",
+        "name": "耿鬼",
+        "types": [
+          "ghost",
+          "poison"
+        ],
+        "bst": 500
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "095",
+      "local": {
+        "id": "095",
+        "name": "雷绒狸",
+        "types": [
+          "electric"
+        ],
+        "bst": 525,
+        "rarity": 3
+      },
+      "pick": {
+        "dex": "0095",
+        "name": "大岩蛇",
+        "types": [
+          "rock",
+          "ground"
+        ],
+        "bst": 385
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "096",
+      "local": {
+        "id": "096",
+        "name": "牧场牛",
+        "types": [
+          "normal"
+        ],
+        "bst": 490,
+        "rarity": 2
+      },
+      "pick": {
+        "dex": "0096",
+        "name": "催眠貘",
+        "types": [
+          "psychic"
+        ],
+        "bst": 328
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "097",
+      "local": {
+        "id": "097",
+        "name": "稻草人",
+        "types": [
+          "grass",
+          "ghost"
+        ],
+        "bst": 440,
+        "rarity": 2
+      },
+      "pick": {
+        "dex": "0097",
+        "name": "引梦貘人",
+        "types": [
+          "psychic"
+        ],
+        "bst": 483
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "098",
+      "local": {
+        "id": "098",
+        "name": "霓虹猫",
+        "types": [
+          "electric",
+          "psychic"
+        ],
+        "bst": 475,
+        "rarity": 3
+      },
+      "pick": {
+        "dex": "0098",
+        "name": "大钳蟹",
+        "types": [
+          "water"
+        ],
+        "bst": 325
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "099",
+      "local": {
+        "id": "099",
+        "name": "招福狸",
+        "types": [
+          "normal",
+          "dark"
+        ],
+        "bst": 450,
+        "rarity": 2
+      },
+      "pick": {
+        "dex": "0099",
+        "name": "巨钳蟹",
+        "types": [
+          "water"
+        ],
+        "bst": 475
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "100",
+      "local": {
+        "id": "100",
+        "name": "风铃精",
+        "types": [
+          "psychic",
+          "steel"
+        ],
+        "bst": 470,
+        "rarity": 3
+      },
+      "pick": {
+        "dex": "0100",
+        "name": "霹雳电球",
+        "types": [
+          "electric"
+        ],
+        "bst": 330
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "101",
+      "local": {
+        "id": "101",
+        "name": "铜钟怪",
+        "types": [
+          "ghost",
+          "steel"
+        ],
+        "bst": 480,
+        "rarity": 3
+      },
+      "pick": {
+        "dex": "0101",
+        "name": "顽皮雷弹",
+        "types": [
+          "electric"
+        ],
+        "bst": 490
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "102",
+      "local": {
+        "id": "102",
+        "name": "鼓鼓蛙",
+        "types": [
+          "water"
+        ],
+        "bst": 320,
+        "rarity": 1
+      },
+      "pick": {
+        "dex": "0102",
+        "name": "蛋蛋",
+        "types": [
+          "grass",
+          "psychic"
+        ],
+        "bst": 325
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "103",
+      "local": {
+        "id": "103",
+        "name": "雷鼓蛙",
+        "types": [
+          "water",
+          "electric"
+        ],
+        "bst": 485,
+        "rarity": 2
+      },
+      "pick": {
+        "dex": "0103",
+        "name": "椰蛋树",
+        "types": [
+          "grass",
+          "psychic"
+        ],
+        "bst": 530
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "104",
+      "local": {
+        "id": "104",
+        "name": "珊瑚宝",
+        "types": [
+          "water",
+          "rock"
+        ],
+        "bst": 380,
+        "rarity": 1
+      },
+      "pick": {
+        "dex": "0104",
+        "name": "卡拉卡拉",
+        "types": [
+          "ground"
+        ],
+        "bst": 320
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "105",
+      "local": {
+        "id": "105",
+        "name": "珊瑚礁王",
+        "types": [
+          "water",
+          "rock"
+        ],
+        "bst": 520,
+        "rarity": 2
+      },
+      "pick": {
+        "dex": "0105",
+        "name": "嘎啦嘎啦",
+        "types": [
+          "ground"
+        ],
+        "bst": 425
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "106",
+      "local": {
+        "id": "106",
+        "name": "熔岩蜥",
+        "types": [
+          "fire"
+        ],
+        "bst": 330,
+        "rarity": 1
+      },
+      "pick": {
+        "dex": "0106",
+        "name": "飞腿郎",
+        "types": [
+          "fighting"
+        ],
+        "bst": 455
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "107",
+      "local": {
+        "id": "107",
+        "name": "火山巨蜥",
+        "types": [
+          "fire",
+          "ground"
+        ],
+        "bst": 500,
+        "rarity": 2
+      },
+      "pick": {
+        "dex": "0107",
+        "name": "快拳郎",
+        "types": [
+          "fighting"
+        ],
+        "bst": 455
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "108",
+      "local": {
+        "id": "108",
+        "name": "椰壳蟹",
+        "types": [
+          "grass",
+          "water"
+        ],
+        "bst": 430,
+        "rarity": 2
+      },
+      "pick": {
+        "dex": "0108",
+        "name": "大舌头",
+        "types": [
+          "normal"
+        ],
+        "bst": 385
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "109",
+      "local": {
+        "id": "109",
+        "name": "星光海星",
+        "types": [
+          "water",
+          "psychic"
+        ],
+        "bst": 470,
+        "rarity": 3
+      },
+      "pick": {
+        "dex": "0109",
+        "name": "瓦斯弹",
+        "types": [
+          "poison"
+        ],
+        "bst": 340
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "110",
+      "local": {
+        "id": "110",
+        "name": "雪绒狐",
+        "types": [
+          "ice",
+          "fairy"
+        ],
+        "bst": 490,
+        "rarity": 3
+      },
+      "pick": {
+        "dex": "0110",
+        "name": "双弹瓦斯",
+        "types": [
+          "poison"
+        ],
+        "bst": 490
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "111",
+      "local": {
+        "id": "111",
+        "name": "冰柱怪",
+        "types": [
+          "ice",
+          "rock"
+        ],
+        "bst": 445,
+        "rarity": 2
+      },
+      "pick": {
+        "dex": "0111",
+        "name": "独角犀牛",
+        "types": [
+          "ground",
+          "rock"
+        ],
+        "bst": 345
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "112",
+      "local": {
+        "id": "112",
+        "name": "驯驯鹿",
+        "types": [
+          "normal",
+          "ice"
+        ],
+        "bst": 465,
+        "rarity": 2
+      },
+      "pick": {
+        "dex": "0112",
+        "name": "钻角犀兽",
+        "types": [
+          "ground",
+          "rock"
+        ],
+        "bst": 485
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "113",
+      "local": {
+        "id": "113",
+        "name": "小雪熊",
+        "types": [
+          "ice"
+        ],
+        "bst": 310,
+        "rarity": 1
+      },
+      "pick": {
+        "dex": "0113",
+        "name": "吉利蛋",
+        "types": [
+          "normal"
+        ],
+        "bst": 450
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "114",
+      "local": {
+        "id": "114",
+        "name": "冰原巨熊",
+        "types": [
+          "ice",
+          "ground"
+        ],
+        "bst": 490,
+        "rarity": 2
+      },
+      "pick": {
+        "dex": "0114",
+        "name": "蔓藤怪",
+        "types": [
+          "grass"
+        ],
+        "bst": 435
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "115",
+      "local": {
+        "id": "115",
+        "name": "青鳞蛇",
+        "types": [
+          "poison"
+        ],
+        "bst": 310,
+        "rarity": 2
+      },
+      "pick": {
+        "dex": "0115",
+        "name": "袋兽",
+        "types": [
+          "normal"
+        ],
+        "bst": 490
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "116",
+      "local": {
+        "id": "116",
+        "name": "毒牙蟒",
+        "types": [
+          "poison",
+          "dragon"
+        ],
+        "bst": 500,
+        "rarity": 3
+      },
+      "pick": {
+        "dex": "0116",
+        "name": "墨海马",
+        "types": [
+          "water"
+        ],
+        "bst": 295
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "117",
+      "local": {
+        "id": "117",
+        "name": "刀锋螳",
+        "types": [
+          "bug",
+          "grass"
+        ],
+        "bst": 450,
+        "rarity": 2
+      },
+      "pick": {
+        "dex": "0117",
+        "name": "海刺龙",
+        "types": [
+          "water"
+        ],
+        "bst": 440
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "118",
+      "local": {
+        "id": "118",
+        "name": "呆呆鱼",
+        "types": [
+          "water"
+        ],
+        "bst": 240,
+        "rarity": 1
+      },
+      "pick": {
+        "dex": "0118",
+        "name": "角金鱼",
+        "types": [
+          "water"
+        ],
+        "bst": 320
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "119",
+      "local": {
+        "id": "119",
+        "name": "岚凰",
+        "types": [
+          "electric",
+          "flying"
+        ],
+        "bst": 580,
+        "rarity": 5
+      },
+      "pick": {
+        "dex": "0119",
+        "name": "金鱼王",
+        "types": [
+          "water"
+        ],
+        "bst": 450
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "120",
+      "local": {
+        "id": "120",
+        "name": "金麟",
+        "types": [
+          "fire",
+          "psychic"
+        ],
+        "bst": 600,
+        "rarity": 5
+      },
+      "pick": {
+        "dex": "0120",
+        "name": "海星星",
+        "types": [
+          "water"
+        ],
+        "bst": 340
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "121",
+      "local": {
+        "id": "121",
+        "name": "潮渊",
+        "types": [
+          "water",
+          "dragon"
+        ],
+        "bst": 600,
+        "rarity": 5
+      },
+      "pick": {
+        "dex": "0121",
+        "name": "宝石海星",
+        "types": [
+          "water",
+          "psychic"
+        ],
+        "bst": 520
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "122",
+      "local": {
+        "id": "122",
+        "name": "极夜龙",
+        "types": [
+          "ice",
+          "dragon"
+        ],
+        "bst": 600,
+        "rarity": 5
+      },
+      "pick": {
+        "dex": "0122",
+        "name": "魔墙人偶",
+        "types": [
+          "psychic",
+          "fairy"
+        ],
+        "bst": 460
+      },
+      "score": 10,
+      "alternatives": []
+    },
+    {
+      "localId": "123",
+      "local": {
+        "id": "123",
+        "name": "星愿",
+        "types": [
+          "psychic",
+          "fairy"
+        ],
+        "bst": 600,
+        "rarity": 5
+      },
+      "pick": {
+        "dex": "0123",
+        "name": "飞天螳螂",
+        "types": [
+          "bug",
+          "flying"
+        ],
+        "bst": 500
+      },
+      "score": 10,
+      "alternatives": []
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "$comment": "招式特效清单：18 属性各一套纯 CSS 动画。color 与 public/js/data/types.js 保持一致，方便直接接进战斗界面。",
+  "version": 1,
+  "file": "type-fx.css",
+  "player": "type-fx.js",
+  "markup": "<div class=\"tfx\" data-type=\"fire\"><i></i><i></i><i></i></div>",
+  "usage": "把 .tfx 放进 position:relative 的容器（精灵外层），调用 playFx(host, type) 或给 .tfx 加 .tfx-play 类即可重播。",
+  "duration": "0.7s（可用 --tfx-dur 覆盖）",
+  "size": "120px（可用 --tfx-size 覆盖）",
+  "types": {
+    "normal":   { "name": "一般", "color": "#9fa19f", "layers": ["闪光内核", "冲击环", "尘点"], "motion": "burst + ring" },
+    "fire":     { "name": "火",   "color": "#e62829", "layers": ["火苗上窜", "火星", "余烬"], "motion": "rise + shake" },
+    "water":    { "name": "水",   "color": "#2980ef", "layers": ["水核", "水环", "水珠下落"], "motion": "burst + ring + fall" },
+    "electric": { "name": "电",   "color": "#e8b000", "layers": ["闪电斜纹", "电弧旋转", "火花点"], "motion": "steps(2) 闪烁" },
+    "grass":    { "name": "草",   "color": "#3fa129", "layers": ["草核", "叶片旋飞", "孢点"], "motion": "burst + spin" },
+    "ice":      { "name": "冰",   "color": "#3dcef3", "layers": ["冰核", "六角冰晶", "霜点下落"], "motion": "burst + pop" },
+    "fighting": { "name": "格斗", "color": "#ff8000", "layers": ["拳劲核", "冲击十字", "尘点"], "motion": "steps(3) 冲击" },
+    "poison":   { "name": "毒",   "color": "#9141cb", "layers": ["毒核", "气泡上升", "毒点"], "motion": "rise" },
+    "ground":   { "name": "地面", "color": "#915121", "layers": ["土核", "地面崩裂碑", "土块飞溅"], "motion": "rise + cubic-bezier" },
+    "flying":   { "name": "飞行", "color": "#81b9ef", "layers": ["风核", "风切条纹", "气流点"], "motion": "spin" },
+    "psychic":  { "name": "超能", "color": "#ef4179", "layers": ["超能核", "同心波纹", "能量旋臂"], "motion": "ring + spin" },
+    "bug":      { "name": "虫",   "color": "#91a119", "layers": ["虫核", "虫群点阵", "飞虫点"], "motion": "steps(4) 抖动" },
+    "rock":     { "name": "岩石", "color": "#afa981", "layers": ["石核", "碎岩多边形", "石屑"], "motion": "burst + pop" },
+    "ghost":    { "name": "幽灵", "color": "#704170", "layers": ["鬼火核", "虚线魂环", "幽魂点"], "motion": "screen 混合 + rise" },
+    "dragon":   { "name": "龙",   "color": "#5060e1", "layers": ["龙核", "龙息旋涡", "光点旋转"], "motion": "spin + cubic-bezier" },
+    "dark":     { "name": "恶",   "color": "#624d4e", "layers": ["暗核", "撕裂碎片", "暗点"], "motion": "pop" },
+    "steel":    { "name": "钢",   "color": "#60a1b8", "layers": ["钢核", "金属高光扫过", "火星"], "motion": "flash 闪烁" },
+    "fairy":    { "name": "妖精", "color": "#ef70ef", "layers": ["妖精核", "粉星光斑", "星点上升"], "motion": "pop + rise" }
+  }
+}

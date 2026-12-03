@@ -1,0 +1,8 @@
+# 100MB 级别的二进制素材，不进 git。需要时重跑 tools/fetch-sprites.mjs。
+sprites/
+items/
+# 下载缓存与大体积 CSV，按需重新下载
+tools/csv/
+tools/cache/
+# 与 public/fx/showdown 重复的原始特效图
+fx/showdown/
