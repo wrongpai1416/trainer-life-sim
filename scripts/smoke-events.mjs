@@ -50,14 +50,28 @@ for (const ev of ALL_EVENTS) {
     const run = makeRun();
     const ctx = new Ctx(run);
     ctx.ev = ev;
+    // 真实游戏里只有 when() 通过才会调用 run()。这里不管 when() 都会跑一遍 run()（多测一些分支），
+    // 但只有 when() 通过时出的错才算问题
+    let allowed = true;
+    try {
+      allowed = !ev.when || !!ev.when(ctx);
+    } catch (e) {
+      errors.push(`${ev.id} when() 抛错：${e.message}`);
+      continue;
+    }
     let card;
     try {
       card = ev.run(ctx);
     } catch (e) {
-      errors.push(`${ev.id} run() 抛错：${e.message}`);
+      if (allowed) errors.push(`${ev.id} run() 抛错：${e.message}`);
       continue;
     }
-    if (!card || !card.title) errors.push(`${ev.id} run() 没有返回标题`);
+    // run() 返回空，表示这次条件不满足、跳过（引擎也是这样处理的），不算错
+    if (card == null) continue;
+    if (!card.title && !(Array.isArray(card) && card.length && card[0].title)) {
+      if (allowed) errors.push(`${ev.id} run() 没有返回标题`);
+      continue;
+    }
     for (const c of Array.isArray(card) ? card : [card]) checkText(run, ev, 'run()', c, ctx.vars);
     const choices = card && Array.isArray(card.choices) ? card.choices.filter((c) => c && !c.disabled) : [];
     const keys = choices.length ? choices.map((c) => c.key) : [null];

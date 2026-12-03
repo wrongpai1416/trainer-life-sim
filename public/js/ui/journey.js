@@ -12,7 +12,7 @@ import { runBattleUI } from './battle-ui.js';
 import { cardHtml, typeBadges, bondHearts, monBg } from './cards.js';
 import { spriteImg } from './sprite.js';
 import { icon } from './icons.js';
-import { badgeArt, itemArt, typeGlyph } from './art.js';
+import { badgeArt, itemArt, typeGlyph, typeChip } from './art.js';
 import { $, esc, sheet, confirmBox, toast } from './dom.js';
 import { app, go, register, addTimer } from './app.js';
 import { sfx, soundOn, setSound } from './sound.js';
@@ -48,12 +48,15 @@ register('journey', (root, opts = {}) => {
       <div class="purse">${icon('coin')}<span class="m"></span></div>
     </header>
     <main class="timeline" id="timeline" aria-live="polite"></main>
-    <nav class="dock">
-      <button class="dock-btn" data-act="party">${icon('ball')}队伍</button>
-      <button class="dock-btn" data-act="bag">${icon('bag')}背包</button>
-      <button class="go" data-act="next"><span class="un"></span></button>
-      <button class="dock-btn ${app.settings.autoAdvance ? 'on' : ''}" data-act="auto" aria-pressed="${!!app.settings.autoAdvance}">${icon('ff')}自动</button>
-    </nav>
+    <aside class="side">
+      <section class="side-party" aria-label="队伍"></section>
+      <nav class="dock">
+        <button class="dock-btn" data-act="party">${icon('ball')}队伍</button>
+        <button class="dock-btn" data-act="bag">${icon('bag')}背包</button>
+        <button class="go" data-act="next"><span class="un"></span></button>
+        <button class="dock-btn ${app.settings.autoAdvance ? 'on' : ''}" data-act="auto" aria-pressed="${!!app.settings.autoAdvance}">${icon('ff')}自动</button>
+      </nav>
+    </aside>
   </div>`;
 
   const tl = $('#timeline', root);
@@ -63,6 +66,27 @@ register('journey', (root, opts = {}) => {
     root.querySelector('.chap').textContent = run.badges >= 8 ? '最终章' : `第${run.badges + 1}章`;
     root.querySelector('.case').innerHTML = R.gyms.map((g, i) => `<span title="${esc(g.badge)}">${badgeArt(g.type, i < run.badges)}</span>`).join('');
     root.querySelector('.purse .m').textContent = run.money;
+  }
+
+  // 电脑上左边的队伍栏（手机上不显示，见 style.css 的「电脑 / 宽屏」）。队伍没变就不重画
+  let sideKey = '';
+  function side() {
+    const box = root.querySelector('.side-party');
+    if (!box) return;
+    const key = run.party.map((m) => `${m.uid}:${m.sp}:${m.shiny ? 1 : 0}:${m.isEgg ? m.egg : ''}:${Math.floor((m.bond || 0) / 10)}`).join('|') + `#${run.box.length}`;
+    if (key === sideKey) return;
+    sideKey = key;
+    const cells = run.party.map((m) => {
+      if (m.isEgg) {
+        return `<button class="side-mon" data-act="side-party" style="--bg:linear-gradient(135deg,#fff7e0 0 50%,#f6ecd0 50%)"><span class="side-orb">${spriteImg(m.sp, { egg: true })}</span><span class="side-info"><b>蛋</b><small>再走 ${Math.max(1, m.egg)} 段路孵化</small></span></button>`;
+      }
+      const s = SPECIES[m.sp];
+      return `<button class="side-mon" data-act="side-party" style="--bg:${monBg(m.sp)}"><span class="side-orb">${spriteImg(m.sp, { shiny: m.shiny })}</span><span class="side-info"><b>${m.shiny ? '闪光' : ''}${esc(s.name)}${genderTag(m)}</b><span class="side-types">${s.types.map((t) => typeChip(t, { small: true })).join('')}</span>${bondHearts(m.bond || 0)}</span></button>`;
+    });
+    for (let i = run.party.length; i < PARTY_MAX; i++) cells.push(`<div class="side-mon empty">${icon('ball')}</div>`);
+    box.innerHTML = `<h3 class="side-h">${icon('ball')}队伍<small>${run.party.length} / ${PARTY_MAX}</small></h3>
+      <div class="side-mons">${cells.join('')}</div>
+      ${run.box.length ? `<p class="side-note">${icon('home')}寄放在${esc(R.prof)}那里 ${run.box.length} 只</p>` : ''}`;
   }
 
   function footer() {
@@ -108,6 +132,7 @@ register('journey', (root, opts = {}) => {
     lastN = run.log.length ? run.log[run.log.length - 1].n : 0;
     pendingN = run.pending ? run.pending.card : null;
     header();
+    side();
     footer();
     flushAchievements(run);
     requestAnimationFrame(() => {
@@ -192,7 +217,7 @@ register('journey', (root, opts = {}) => {
     if (t.dataset.battle) return startBattle();
     const act = t.dataset.act;
     if (act === 'next') step();
-    else if (act === 'party') partySheet(run, () => render());
+    else if (act === 'party' || act === 'side-party') partySheet(run, () => render());
     else if (act === 'bag') bagSheet(run, () => render());
     else if (act === 'menu') menuSheet(run);
     else if (act === 'auto') {

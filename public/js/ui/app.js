@@ -25,6 +25,8 @@ export function go(name, arg) {
   const root = old.cloneNode(false);
   old.replaceWith(root);
   root.className = `screen-${name}`;
+  // 电脑上标题页、结局页要把整个窗口铺满深色背景（见 style.css 的「电脑 / 宽屏」）
+  document.body.dataset.screen = name;
   window.scrollTo(0, 0);
   fn(root, arg);
 }

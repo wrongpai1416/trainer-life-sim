@@ -58,6 +58,19 @@ img { max-width: 100%; }
 
 /* ── 精灵图 ── */
 .sprite { display: block; width: 100%; height: 100%; object-fit: contain; user-select: none; -webkit-user-drag: none; }
+/* 加载中：淡淡的精灵球。0.25 秒后才出现，已经缓存的图不会闪一下（见 ui/sprite.js） */
+.sprite:not(.ok) {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231D2342' stroke-opacity='.22' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M3 12h6M15 12h6'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E") center / 0 no-repeat;
+  animation: sp-wait 0.2s 0.25s ease-out forwards;
+}
+@keyframes sp-wait { to { background-size: 46%; } }
+.sprite.none { background-size: 46%; animation: none; }
+/* 重试几次都没加载出来：点一下重试 */
+.sprite.fail {
+  cursor: pointer;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231D2342' stroke-opacity='.42' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M3 12h6M15 12h6'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3Cpath d='M16.5 5.5a8 8 0 0 1 3 3.6M19.5 5.2v3.9h-3.9' stroke='%23EF3E2E' stroke-opacity='.9'/%3E%3C/svg%3E") center / 52% no-repeat;
+  animation: none;
+}
 .sprite.back { transform: scaleX(-1); }
 .sprite.shiny { filter: hue-rotate(150deg) saturate(1.35) brightness(1.05); }
 
@@ -490,7 +503,8 @@ img { max-width: 100%; }
 /* ══════════ 对战 ══════════ */
 .battle-mask { position: fixed; inset: 0; z-index: 50; display: flex; justify-content: center; background: #0e1226; opacity: 0; transition: opacity 0.2s; }
 .battle-mask.show { opacity: 1; }
-.battle { position: relative; display: flex; flex-direction: column; width: 100%; max-width: 540px; height: 100%; overflow: hidden; background: var(--ink); user-select: none; }
+/* 只选对战遮罩里的那个：旅途底栏的「开始战斗」按钮也带 battle 这个 class */
+.battle-mask > .battle { position: relative; display: flex; flex-direction: column; width: 100%; max-width: 540px; height: 100%; overflow: hidden; background: var(--ink); user-select: none; }
 .b-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: calc(8px + env(safe-area-inset-top)) 12px 8px; color: #fff; }
 .b-title { display: flex; align-items: center; gap: 8px; min-width: 0; overflow: hidden; font-size: 15px; white-space: nowrap; text-overflow: ellipsis; }
 .b-title .k { flex: none; padding: 1px 8px; color: var(--ink); background: var(--volt); border-radius: 6px; transform: skewX(-10deg); }
@@ -708,3 +722,105 @@ img { max-width: 100%; }
 .mon-head .g .ico { width: 15px; height: 15px; }
 .mon-head .g.male { color: #2f6fd0; }
 .mon-head .g.female { color: #d2467f; }
+
+/* ── 旅途：自动滚到最新卡片时，给底栏留出位置（不然最后一个选项会被「继续」按钮挡住） ── */
+.timeline > * { scroll-margin-bottom: calc(98px + env(safe-area-inset-bottom)); }
+.side-party { display: none; }
+
+/* ══════════ 电脑 / 宽屏（960px 以上） ══════════
+   手机上是一列；电脑上：标题页和结局页铺满整个窗口，旅途页左边是队伍栏、右边是卡片，
+   对战变成横版（上面是场地，下面左边是对话框、右边是指令），弹出面板居中。 */
+@media (min-width: 960px) {
+  #app { max-width: none; }
+  body[data-screen='title'], body[data-screen='ending'] { background: var(--ink); }
+
+  /* 标题页 */
+  .title-screen { justify-content: center; padding: 56px 40px 28px; }
+  .title-ball { width: 150px; height: 150px; margin-top: 0; }
+  .logo .l1 { font-size: 40px; }
+  .logo .l2 { font-size: 96px; }
+  .subtitle { max-width: 32em; font-size: 19px; }
+  .title-menu { max-width: 760px; margin-top: 36px; }
+  .title-menu .btn.primary { justify-self: center; width: 460px; min-height: 68px; font-size: 24px; }
+  .title-menu .btn.cont { justify-self: center; width: 460px; }
+  .tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+  .tile-btn { flex-direction: column; justify-content: center; gap: 8px; min-height: 112px; text-align: center; }
+  .tile-btn .ico { font-size: 30px; }
+  .foot { padding-top: 40px; }
+
+  /* 有顶栏的页面：内容居中，最宽 1120px */
+  .topbar { padding-left: max(16px, calc(50% - 560px)); padding-right: max(16px, calc(50% - 560px)); }
+  .page { max-width: 1120px; margin: 0 auto; padding: 24px 28px 64px; }
+  .dex { grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 14px; }
+  .medals { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; }
+  .champs { grid-template-columns: repeat(auto-fill, minmax(480px, 1fr)); gap: 20px; }
+
+  /* 开局三步：两栏 */
+  .setup-body { max-width: 1080px; margin: 0 auto; padding: 24px 32px 140px; }
+  .setup-body.step-1, .setup-body.step-3 { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); align-items: start; gap: 40px; }
+  .setup-body.step-1 .map-stage { height: min(56vh, 480px); }
+  .talents { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
+  .foot-cta { left: 0; display: flex; justify-content: center; max-width: none; transform: none; }
+  .foot-cta .btn { width: min(100%, 520px); }
+
+  /* 旅途：左边队伍栏，右边卡片 */
+  .journey { display: grid; grid-template-columns: minmax(0, 1fr) 320px minmax(0, 700px) minmax(0, 1fr); grid-template-areas: 'hud hud hud hud' '. side main .'; column-gap: 32px; }
+  .hud { grid-area: hud; padding-left: max(16px, calc(50% - 540px)); padding-right: max(16px, calc(50% - 540px)); }
+  .timeline { grid-area: main; min-width: 0; padding: 24px 0 72px; }
+  .timeline > * { scroll-margin-bottom: 24px; }
+  /* 窗口矮的时候队伍栏自己滚动，下面的「继续」按钮始终看得见 */
+  .side { grid-area: side; position: sticky; top: 86px; align-self: start; display: flex; flex-direction: column; gap: 16px; max-height: calc(100vh - 86px); max-height: calc(100dvh - 86px); padding: 24px 8px 16px 0; }
+  .side .dock { flex: none; }
+  .side-party { display: block; flex: 0 1 auto; min-height: 0; overflow-y: auto; padding: 14px 12px 12px; background: var(--paper); border: var(--line) solid var(--ink); border-radius: 18px; box-shadow: 5px 5px 0 var(--ink); }
+  .side-h { display: flex; align-items: center; gap: 8px; margin: 0 4px 10px; font-size: 20px; font-weight: 400; }
+  .side-h .ico { color: var(--red); }
+  .side-h small { margin-left: auto; font-size: 14px; color: var(--ink-3); }
+  .side-mons { display: grid; gap: 8px; }
+  .side-mon { display: grid; grid-template-columns: 56px minmax(0, 1fr); align-items: center; gap: 10px; padding: 6px 8px 6px 6px; text-align: left; color: var(--ink); background: var(--cloud); border: 2px solid transparent; border-radius: 14px; }
+  .side-mon:hover { border-color: var(--ink); background: var(--volt-2); }
+  .side-orb { width: 56px; height: 56px; padding: 3px; background: var(--bg, var(--mist)); border: 2.5px solid var(--ink); border-radius: 12px; }
+  .side-info { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .side-info b { overflow: hidden; font-size: 16px; font-weight: 400; white-space: nowrap; text-overflow: ellipsis; }
+  .side-info b .g { display: inline-flex; margin-left: 3px; vertical-align: -2px; }
+  .side-info b .g .ico { width: 14px; height: 14px; }
+  .side-info b .g.male { color: #2f6fd0; }
+  .side-info b .g.female { color: #d2467f; }
+  .side-types { display: flex; flex-wrap: wrap; gap: 4px; }
+  .side-mon.empty { display: grid; grid-template-columns: 1fr; place-items: center; height: 72px; font-size: 22px; color: rgba(29, 35, 66, 0.2); background: repeating-linear-gradient(-45deg, rgba(29, 35, 66, 0.035) 0 5px, transparent 5px 10px); border: 2px dashed rgba(29, 35, 66, 0.22); }
+  .side-note { display: flex; align-items: center; gap: 6px; margin: 10px 4px 0; font-family: var(--f-story); font-size: 13px; color: var(--ink-3); }
+  .dock { position: static; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; width: auto; max-width: none; padding: 0; transform: none; background: none; }
+  .dock .go { grid-column: 1 / -1; grid-row: 1; height: 64px; font-size: 22px; }
+  .dock-btn { flex-direction: row; gap: 6px; height: 50px; font-size: 15px; }
+  .dock-btn .ico { font-size: 20px; }
+
+  /* 弹出面板 */
+  .sheet { max-width: 620px; }
+
+  /* 对战：横版 */
+  .battle-mask { align-items: center; padding: 24px; background: rgba(8, 10, 24, 0.92); }
+  /* 下面一行固定高度：切换指令、招式、背包时场地不会跟着变大变小 */
+  .battle-mask > .battle { display: grid; grid-template-columns: minmax(0, 1fr) 440px; grid-template-rows: auto minmax(0, 1fr) 232px; grid-template-areas: 'top top' 'arena arena' 'dialog cmd'; max-width: 1040px; height: min(100%, 780px); border: 4px solid #000; border-radius: 22px; box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55); }
+  .b-top { grid-area: top; padding: 10px 16px 9px; }
+  .arena { grid-area: arena; min-height: 0; }
+  .dialog { grid-area: dialog; align-self: stretch; margin: 14px 0 14px 14px; font-size: 18px; }
+  .cmd { grid-area: cmd; min-height: 0; padding: 14px; overflow-y: auto; }
+  .spot.foe { max-width: 290px; }
+  .spot.me { max-width: 330px; }
+  .plate { width: min(58%, 380px); }
+  .blist { max-height: 146px; }
+
+  /* 结局页 */
+  .ending-screen { padding: 48px 32px 56px; }
+  .ending-screen > * { max-width: 680px; margin-left: auto; margin-right: auto; }
+  .cert h1 { font-size: 46px; }
+}
+
+/* 鼠标悬停（只在有鼠标的设备上生效，手机不受影响） */
+@media (hover: hover) and (pointer: fine) {
+  .tile-btn:hover { background: #323b6b; border-color: rgba(255, 255, 255, 0.4); }
+  .dock-btn:hover { background: var(--volt-2); }
+  /* 用一层半透明白色提亮，不用 filter：filter 加在斜切、带动画的按钮上，有的浏览器会把字画没了 */
+  .btn:hover:not(:disabled), .cbtn:hover:not(:disabled), .mbtn:hover:not(:disabled), .lbtn:hover:not(:disabled), .go:hover:not(:disabled), .talent:hover, .gender-pick:hover { background-image: linear-gradient(rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.14)); }
+  .dex-cell:not(:disabled):hover, .legacy:hover { border-color: var(--red); }
+  .map-nav:hover { background: var(--volt-2); }
+}

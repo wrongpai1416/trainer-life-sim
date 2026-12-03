@@ -70,7 +70,7 @@ register('setup', (root) => {
 
   function shell(title, body, cta) {
     root.innerHTML = `<header class="topbar"><button class="icon-btn inv" data-back aria-label="返回">${icon('back')}</button><h2>${title}</h2><span class="steps" aria-label="第${st.step}步，共3步">${[1, 2, 3].map((i) => `<i class="${i <= st.step ? 'on' : ''}"></i>`).join('')}</span></header>
-      <section class="setup-body">${body}</section>
+      <section class="setup-body step-${st.step}">${body}</section>
       <footer class="foot-cta">${cta}</footer>`;
     root.querySelector('[data-back]').onclick = () => {
       if (st.step === 1) go('title');
@@ -102,14 +102,14 @@ register('setup', (root) => {
     };
     shell(
       '新的人生',
-      `<label class="field" for="nm">训练家的名字<small>最多 8 个字</small></label>
+      `<div class="setup-col"><label class="field" for="nm">训练家的名字<small>最多 8 个字</small></label>
       <div class="name-row"><input class="input" id="nm" maxlength="8" value="${esc(st.name)}" autocomplete="off"><button class="icon-btn" data-dice aria-label="换一个名字">${icon('refresh')}</button></div>
       <p class="field">性别<small>有些剧情会看这个</small></p>
       <div class="gender-row">
         <button class="gender-pick ${st.gender === 'male' ? 'on' : ''}" data-g="male" aria-pressed="${st.gender === 'male'}">${icon('male')}<span>男</span></button>
         <button class="gender-pick ${st.gender === 'female' ? 'on' : ''}" data-g="female" aria-pressed="${st.gender === 'female'}">${icon('female')}<span>女</span></button>
-      </div>
-      <p class="field">出生在哪个地区<small>左右切换</small></p>
+      </div></div>
+      <div class="setup-col"><p class="field">出生在哪个地区<small>左右切换</small></p>
       <div class="map-carousel">
         <button class="icon-btn map-nav" data-prev aria-label="上一个地区">${icon('back')}</button>
         <div class="map-stage" style="--rc:${r.color}">
@@ -123,7 +123,7 @@ register('setup', (root) => {
         <p class="poster-desc">${esc(r.desc)}</p>
         <div class="poster-mons">${r.starters.map((sp) => `<span>${spriteImg(sp)}</span>`).join('')}</div>
         <div class="map-dots">${REGION_LIST.map((x) => `<i class="${x.id === r.id ? 'on' : ''}"></i>`).join('')}</div>
-      </div>`,
+      </div></div>`,
       `<button class="btn primary slant" data-next><span class="un">下一步：抽天赋${icon('arrow')}</span></button>`,
     );
     const nm = root.querySelector('#nm');
@@ -216,7 +216,7 @@ register('setup', (root) => {
       : `<p class="field">前世的伙伴</p><p class="empty-note">当上冠军以后，队伍里有进化形态的宝可梦会记住你。下一世可以带着它的幼年形态出发。</p>`;
     shell(
       '属性',
-      `<div class="attr-wrap">
+      `<div class="setup-col"><div class="attr-wrap">
         ${quadChart(st.attrs)}
         <div class="points">还能分配<b class="${left ? 'left' : ''}">${left}</b>点</div>
         ${ATTR_KEYS.map(
@@ -224,8 +224,8 @@ register('setup', (root) => {
           <div class="stepper"><button class="icon-btn" data-a="${k}" data-d="-1" aria-label="减少${ATTRS[k].name}">${icon('minus')}</button><output>${st.attrs[k]}</output><button class="icon-btn" data-a="${k}" data-d="1" aria-label="增加${ATTRS[k].name}">${icon('plus')}</button></div></div>`,
         ).join('')}
         <p><button class="btn small" data-rand>${icon('refresh')}随机分配</button></p>
-      </div>
-      ${legacyHtml}`,
+      </div></div>
+      <div class="setup-col">${legacyHtml}</div>`,
       `<button class="btn primary slant" data-go ${left === 0 ? '' : 'disabled'}><span class="un">${left === 0 ? `${icon('play')}开始新的人生` : `还有 ${left} 点没分配`}</span></button>`,
     );
     root.querySelectorAll('[data-a]').forEach((b) =>

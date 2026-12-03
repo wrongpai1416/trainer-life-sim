@@ -11,7 +11,8 @@
 - **进化发生在路上**：徽章够了以后，宝可梦会在之后的几步里一只一只地发光，可以「按住B键」取消，分支进化（比如伊布）自己选
 - **其他世界线的冠军**：通关后可以派出自己的队伍，它会出现在别的玩家的旅途里向他们挑战，名人堂能看到战绩
 - **前世的伙伴**：通关队伍里有进化形态的宝可梦（单形态和神兽除外），下一世可以带着它的幼年形态出发
-- 没有图片的宝可梦会自动画占位小怪物，换图只要把 PNG 放进文件夹
+- 宝可梦图片实际加载的是自动生成的小尺寸 WebP（平均 8 KB，对战用的 16 KB，原图要 130 KB），网不好时会自动重试，加载不出来就显示「点一下重试」，不会再用假的占位图顶替
+- 手机和电脑都能玩：电脑上标题页铺满窗口，旅途页左边是队伍栏、右边是卡片，对战是横版
 - 界面里的图标、徽章、灵球、地区插画、战斗场景都是用代码画的（SVG + CSS），不用 emoji，在什么手机上看都一样；字体也随项目一起部署，不依赖谷歌字体
 - 音效和背景音乐都是代码现场合成的，没有音频文件：音乐分标题、旅途、对战、道馆、冠军、结局六首；想用自己的音乐，把文件放进 `public/music/`（见里面的 README）。标题页右上角、旅途菜单能分别开关音乐和音效，对战顶栏的喇叭一键全关
 - 免费游戏，没有打赏，部署在 Cloudflare 免费版上不花钱（见下面「费用」）
@@ -24,7 +25,8 @@ public/                 游戏本体（纯 HTML/CSS/JS，不需要打包）
   css/style.css         样式（开头的 :root 里是全部配色）
   fonts/                自带字体：得意黑（标题、按钮）、霞鹜文楷（剧情正文）
   img/                  网站图标
-  sprites/              宝可梦图片放这里（看里面的 README.md）
+  sprites/              宝可梦图片放这里（PNG 原图；s/、m/ 是 npm run sprites 生成的小图，看里面的 README.md）
+  _headers              浏览器缓存规则（图片、字体缓存一年，不用每次都回服务器确认）
   music/                背景音乐文件放这里（可以空着，看里面的 README.md）
   js/
     config.js           ★ 标题、副标题、页脚——最常改的文件
@@ -87,7 +89,7 @@ npm run dev        # 打开 http://localhost:8787
 | 想做的事 | 改哪里 |
 | --- | --- |
 | 改游戏名、副标题、页脚 | `public/js/config.js` |
-| 换宝可梦图片 | 把 `编号.png` 放进 `public/sprites/`，详见 [public/sprites/README.md](public/sprites/README.md) |
+| 换宝可梦图片 | 把 `编号.png` 放进 `public/sprites/`，然后运行 `npm run sprites`（生成游戏实际加载的小图），详见 [public/sprites/README.md](public/sprites/README.md) |
 | 改宝可梦名字、种族值、进化 | `public/js/data/species.js`（野外出没地点缺了的，`species-fixes.js` 会按属性补上） |
 | 修正招式效果 | `public/js/data/move-fixes.js`（本作模拟不了的招式在这里标成「没效果」，不会被配上） |
 | 改道具的名字、价格、效果 | `public/js/data/items.js` |
@@ -108,7 +110,7 @@ npm run dev        # 打开 http://localhost:8787
 npm run check
 ```
 
-新增宝可梦后，运行 `npm run sprites` 可以重新生成图片清单。
+换图、加图以后运行 `npm run sprites`：它会生成游戏实际加载的小尺寸 WebP、更新图片清单（`public/js/data/sprite-manifest.js`）和 `public/sprites/README.md`。只处理变化过的图片，1025 张全部重做大约 15 秒。
 
 ## 管理玩家内容
 
