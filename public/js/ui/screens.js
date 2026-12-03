@@ -285,9 +285,9 @@ function dexDetail(sp) {
   sheet(
     `No.${sp} ${s.name}`,
     `<div class="dd-head">
-      <span class="orb" style="--bg:${monBg(sp)}">${spriteImg(sp)}</span>
+      <span class="orb" style="--bg:${monBg(sp)}">${spriteImg(sp, { size: 'm', eager: true })}</span>
       <div><span class="no">No.${sp}${s.legendary ? '　传说宝可梦' : ''}</span><h3>${esc(s.name)}</h3><div>${typeBadges(sp)}</div>
-      <p class="file-note">图片文件：sprites/${sp}.png${hasCustomSprite(sp) ? '' : '（现在是占位图）'}</p></div>
+      <p class="file-note">图片文件：sprites/${sp}.png${hasCustomSprite(sp) ? '' : '（还没有图片）'}</p></div>
     </div>
     <p class="story dd-desc">${esc(s.desc)}</p>
     <div class="dd-grid">${hexChart(s.stats)}<div class="statlist">${s.stats.map((v, i) => `<div><span>${STAT_LABELS[i]}</span><b>${v}</b><i style="width:${Math.min(100, (v / 140) * 100)}%"></i></div>`).join('')}</div></div>

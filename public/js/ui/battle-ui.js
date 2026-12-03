@@ -2,7 +2,7 @@
 import { MOVES, STATUS_NAMES, moveDesc } from '../data/moves.js';
 import { ITEMS, BATTLE_ITEMS, BALLS } from '../data/items.js';
 import { TYPES, effectiveness } from '../data/types.js';
-import { spriteImg } from './sprite.js';
+import { spriteImg, preloadSprites } from './sprite.js';
 import { icon } from './icons.js';
 import { ballArt, sceneArt, itemArt, typeGlyph } from './art.js';
 import { el, esc } from './dom.js';
@@ -162,6 +162,8 @@ export function runBattleUI(b, { hint = false, onEnd, playerName = '你' }) {
     <div class="dialog" aria-live="polite"><p class="msg"></p><i class="next"></i></div>
     <div class="cmd"></div>
   </div></div>`);
+  // 先把两边所有宝可梦的对战图要下来，开场动画（约 1.4 秒）结束时多半已经到了
+  preloadSprites([...b.p.team, ...b.f.team].map((m) => m.sp), 'm');
   document.body.appendChild(root);
   requestAnimationFrame(() => root.classList.add('show'));
   playMusic(MUSIC_FOR[spec.kind] || 'battle');
@@ -258,7 +260,7 @@ export function runBattleUI(b, { hint = false, onEnd, playerName = '你' }) {
   function renderSide(side) {
     const m = side === 'p' ? b.pa : b.fa;
     const sp = spot[side];
-    sp.querySelector('.mon').innerHTML = spriteImg(m.sp, { shiny: m.shiny, back: side === 'p' });
+    sp.querySelector('.mon').innerHTML = spriteImg(m.sp, { shiny: m.shiny, back: side === 'p', size: 'm', eager: true });
     sp.querySelector('.mon').classList.remove('sucked');
     sp.classList.remove('faint');
     sp.classList.add('sendin');

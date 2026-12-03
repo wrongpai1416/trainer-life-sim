@@ -1,4 +1,4 @@
-// 生成 public/sprites/README.md（精灵图片清单）。新增精灵后运行：npm run sprites
+// 生成 public/sprites/README.md（宝可梦图片清单）。换图、加图后运行：npm run sprites（会先运行 sprite-thumbs.mjs 生成小图）
 import fs from 'node:fs';
 import { SPECIES_LIST } from '../public/js/data/species.js';
 import { TYPES } from '../public/js/data/types.js';
@@ -12,20 +12,21 @@ const rows = SPECIES_LIST.map((s) => {
   return `| ${s.id}.png | ${s.name} | ${s.types.map((t) => TYPES[t].name).join('/')} | ${stage} | ${have.has(s.id) ? '✅' : '—'} | ${s.desc} |`;
 });
 
-const md = `# 精灵图片
+const md = `# 宝可梦图片
 
-把图片放进这个文件夹就能替换占位图，**不需要改任何代码**。
+把图片放进这个文件夹，然后运行一次 \`npm run sprites\`，**不需要改任何代码**。
 
 ## 规则
 
-1. 文件名 = 精灵编号 + \`.png\`，比如芽芽兔是 \`001.png\`（编号见下表）。
+1. 文件名 = 编号 + \`.png\`，比如皮卡丘是 \`025.png\`（编号见下表）。
 2. 建议用**透明背景**的正方形 PNG，尺寸 256×256 或 512×512 都可以。
-3. 画的时候让精灵**面朝左下方**（对战时对面的精灵用原图，自己的精灵会自动水平翻转）。
-4. 精灵蛋的图片叫 \`egg.png\`。
-5. 闪光精灵会自动在原图上变色，不需要单独画。
-6. 放好以后推送到仓库，Cloudflare 会自动重新部署。没放图的精灵继续显示占位图。
+3. 宝可梦要**面朝左下方**（对战时对面的用原图，自己这边的会自动水平翻转）。
+4. 闪光宝可梦会自动在原图上变色，不需要单独准备。
+5. **放好以后运行 \`npm run sprites\`**。它会在 \`s/\` 和 \`m/\` 两个文件夹里生成小尺寸的 WebP（游戏实际加载的是这些小图，每张不到 20 KB，网差也能加载出来），并更新图片清单 \`public/js/data/sprite-manifest.js\`。只换了 PNG、没运行这一步的话，游戏里看到的还是旧图。
+6. 然后把 PNG、\`s/\`、\`m/\` 和清单一起推送到仓库，Cloudflare 会自动重新部署。
+7. 没有图片的宝可梦会显示一个淡淡的精灵球。
 
-> 在游戏的「精灵图鉴」里勾选「显示全部」，点开任意精灵可以看到它对应的文件名，以及目前是不是占位图。
+> 在游戏的「宝可梦图鉴」里勾选「显示全部」，点开任意一只可以看到它对应的文件名，以及有没有图片。
 
 ## 清单（共 ${SPECIES_LIST.length} 只，已有图片 ${have.size} 张）
 
@@ -35,4 +36,4 @@ ${rows.join('\n')}
 `;
 
 fs.writeFileSync(new URL('README.md', dir), md);
-console.log(`已生成 public/sprites/README.md（${SPECIES_LIST.length} 只精灵，已有 ${have.size} 张图）`);
+console.log(`已生成 public/sprites/README.md（${SPECIES_LIST.length} 只宝可梦，已有 ${have.size} 张图）`);

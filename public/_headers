@@ -1,0 +1,17 @@
+# 浏览器缓存规则。Cloudflare 部署时会读这个文件（它本身不会被当成网页文件发出去）。
+# 默认情况下，每次打开页面浏览器都要回服务器确认一遍每张图有没有变，网不好的时候这一步很容易失败。
+# 宝可梦图片的地址里带着内容指纹（?v=…），换了图地址就会变，所以可以放心缓存一年。
+/sprites/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# 字体文件不会变
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# 地图、招式特效、音乐：缓存一天（换了文件，最晚一天后所有人都能看到新的）
+/maps/*
+  Cache-Control: public, max-age=86400
+/fx/*
+  Cache-Control: public, max-age=86400
+/music/*
+  Cache-Control: public, max-age=86400

@@ -8,7 +8,7 @@
     "dev": "wrangler dev",
     "deploy": "wrangler deploy",
     "check": "node scripts/check.mjs",
-    "sprites": "node scripts/sprite-list.mjs"
+    "sprites": "node scripts/sprite-thumbs.mjs && node scripts/sprite-list.mjs"
   },
   "devDependencies": {
     "wrangler": "^4.170.0"
