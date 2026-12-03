@@ -12,6 +12,7 @@ import { ballArt, regionArt } from './art.js';
 import { esc, toast } from './dom.js';
 import { app, go, register } from './app.js';
 import { sfx } from './sound.js';
+import { playMusic } from './music.js';
 
 const NAMES = ['阿杰', '小鱼', '团子', '阿星', '小满', '十一', '阿木', '林檎', '小葵', '夏天', '橘子', '一一', '小白', '阿乐', '青柠', '可可', '阿远', '南风', '小七', '豆包'];
 const POINTS = 20;
@@ -52,6 +53,7 @@ function quadChart(a) {
 }
 
 register('setup', (root) => {
+  playMusic('title');
   const meta = app.meta;
   const st = {
     step: 1,
@@ -192,7 +194,7 @@ register('setup', (root) => {
           .filter((sp) => SPECIES[sp])
           .map((sp) => `<button class="legacy ${st.legacy.includes(sp) ? 'on' : ''}" data-l="${sp}" data-sfx="none" aria-pressed="${st.legacy.includes(sp)}">${spriteImg(sp)}<span>${esc(SPECIES[sp].name)}</span>${st.legacy.includes(sp) ? stamp('', '同行', 's-new') : ''}</button>`)
           .join('')}</div>`
-      : `<p class="field">前世的伙伴</p><p class="empty-note">当上冠军以后，队伍里有进化形态的精灵会记住你。下一世可以带着它的幼年形态出发。</p>`;
+      : `<p class="field">前世的伙伴</p><p class="empty-note">当上冠军以后，队伍里有进化形态的宝可梦会记住你。下一世可以带着它的幼年形态出发。</p>`;
     shell(
       '属性',
       `<div class="attr-wrap">

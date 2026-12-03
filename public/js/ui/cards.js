@@ -33,7 +33,7 @@ export function stamp(kind, text, cls = '') {
 }
 
 function slot(m, mark, { names }) {
-  const name = m.e ? '精灵蛋' : SPECIES[m.sp].name;
+  const name = m.e ? '蛋' : SPECIES[m.sp].name;
   const bg = m.e ? 'linear-gradient(135deg,#fff7e0 0 50%,#f6ecd0 50%)' : monBg(m.sp);
   const cls = ['slot', mark === 'gone' ? 'gone' : '', m.s && !m.e ? 'shiny' : ''].join(' ');
   return `<div class="${cls}">

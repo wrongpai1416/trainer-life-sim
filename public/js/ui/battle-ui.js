@@ -9,9 +9,42 @@ import { el, esc } from './dom.js';
 import { hpColor } from './cards.js';
 import { loadSettings, saveSettings } from '../core/store.js';
 import { sfx, soundOn, setSound } from './sound.js';
+import { playMusic, musicOn, setMusic } from './music.js';
+import { moveNote } from '../data/move-fixes.js';
+
+// 对战配乐：道馆、劲敌、反派、其他世界线的冠军用 gym；四天王、冠军、传说用 champion；其余用 battle
+const MUSIC_FOR = { gym: 'gym', rival: 'gym', villain: 'gym', npc: 'gym', elite: 'champion', champion: 'champion', legend: 'champion' };
+
+// 对战顶栏的喇叭是总开关：关的时候记住音乐和音效原来的状态，再开时恢复
+let muteMemo = null;
+const anyAudio = () => soundOn() || musicOn();
+function toggleAllAudio() {
+  if (anyAudio()) {
+    muteMemo = { s: soundOn(), m: musicOn() };
+    setSound(false);
+    setMusic(false);
+  } else {
+    const back = muteMemo || { s: true, m: true };
+    muteMemo = null;
+    setMusic(back.m);
+    setSound(back.s);
+  }
+}
+
+/** 招式按钮上那一行：特殊规则的招式不显示假的威力数字 */
+function powLabel(mv) {
+  if (mv.cat === 'status') return '变化';
+  if (mv.ohko) return '一击必杀';
+  if (mv.fixed != null) return '固定伤害';
+  if (mv.lowHp) return '残血更强';
+  if (mv.highHp) return '满血更强';
+  if (mv.bondPow) return '看羁绊';
+  return `威力 ${mv.pow}`;
+}
+const moveTitle = (mv) => [moveDesc(mv), moveNote(mv)].filter(Boolean).join('；');
 
 const TERRAINS = ['grass', 'forest', 'water', 'sea', 'cave', 'mountain', 'city', 'snow', 'volcano', 'ruins', 'night', 'gym', 'league'];
-const KIND = { wild: '野生精灵', trainer: '训练家', gym: '道馆战', rival: '劲敌', villain: '反派', npc: '世界线', elite: '四天王', champion: '冠军战', legend: '传说' };
+const KIND = { wild: '野生宝可梦', trainer: '训练家', gym: '道馆战', rival: '劲敌', villain: '反派', npc: '世界线', elite: '四天王', champion: '冠军战', legend: '传说' };
 const RESULT = { win: ['胜利', 'win'], lose: ['战败', 'lose'], caught: ['收服成功', 'win'], run: ['逃走了', 'lose'] };
 
 // 招式演出：轨迹来自 Showdown 官方动画源码（public/fx/fx-seq.json），
@@ -111,7 +144,7 @@ export function runBattleUI(b, { hint = false, onEnd, playerName = '你' }) {
     <div class="b-top">
       <span class="b-title"><span class="k">${esc(kindLabel)}</span>${wild ? '' : esc(headName(kindLabel, spec.foe.name))}</span>
       <div class="b-tools">
-        <button data-tool="sound" data-sfx="none" aria-label="音效" aria-pressed="${soundOn()}">${icon(soundOn() ? 'sound' : 'mute')}</button>
+        <button data-tool="sound" data-sfx="none" aria-label="声音" aria-pressed="${anyAudio()}">${icon(anyAudio() ? 'sound' : 'mute')}</button>
         <button data-tool="speed" aria-label="战斗速度">${icon('ff')}×${settings.speed}</button>
         <button data-tool="auto" class="${settings.auto ? 'on' : ''}" aria-pressed="${!!settings.auto}">自动</button>
         ${wild ? '' : `<button data-tool="skip">${icon('skip')}跳过</button>`}
@@ -131,6 +164,7 @@ export function runBattleUI(b, { hint = false, onEnd, playerName = '你' }) {
   </div></div>`);
   document.body.appendChild(root);
   requestAnimationFrame(() => root.classList.add('show'));
+  playMusic(MUSIC_FOR[spec.kind] || 'battle');
 
   const q = (s) => root.querySelector(s);
   const arena = q('.arena');
@@ -160,9 +194,9 @@ export function runBattleUI(b, { hint = false, onEnd, playerName = '你' }) {
 
   // ── 工具栏 ──
   q('[data-tool="sound"]').addEventListener('click', (e) => {
-    setSound(!soundOn());
-    e.currentTarget.innerHTML = icon(soundOn() ? 'sound' : 'mute');
-    e.currentTarget.setAttribute('aria-pressed', String(soundOn()));
+    toggleAllAudio();
+    e.currentTarget.innerHTML = icon(anyAudio() ? 'sound' : 'mute');
+    e.currentTarget.setAttribute('aria-pressed', String(anyAudio()));
   });
   q('[data-tool="speed"]').addEventListener('click', (e) => {
     settings.speed = settings.speed >= 3 ? 1 : settings.speed + 1;
@@ -394,7 +428,7 @@ export function runBattleUI(b, { hint = false, onEnd, playerName = '你' }) {
     cmd.innerHTML = `<div class="cmd-grid">
       <button class="cbtn fight" data-c="fight"><span class="un">${icon('swords')}战斗</span></button>
       <button class="cbtn bag" data-c="bag"><span class="un">${icon('bag')}背包</span></button>
-      <button class="cbtn mon" data-c="party"><span class="un">${icon('ball')}精灵</span></button>
+      <button class="cbtn mon" data-c="party"><span class="un">${icon('ball')}宝可梦</span></button>
       <button class="cbtn run" data-c="run" ${spec.canRun ? '' : 'disabled'}><span class="un">${icon('dash')}逃跑</span></button>
     </div>`;
     cmd.querySelector('[data-c="fight"]').onclick = showMoves;
@@ -415,7 +449,7 @@ export function runBattleUI(b, { hint = false, onEnd, playerName = '你' }) {
     cmd.innerHTML = `<div class="moves">${b.pa.moves
       .map((mid, i) => {
         const mv = MOVES[mid];
-        return `<button class="mbtn" style="--tc:${TYPES[mv.type].color}" data-i="${i}" title="${esc(moveDesc(mv))}"><span class="mt">${typeGlyph(mv.type)}</span><b>${esc(mv.name)}</b><small>${TYPES[mv.type].name}　${mv.cat === 'status' ? '变化' : `威力 ${mv.pow}`}</small>${effTag(mv)}</button>`;
+        return `<button class="mbtn" style="--tc:${TYPES[mv.type].color}" data-i="${i}" title="${esc(moveTitle(mv))}"><span class="mt">${typeGlyph(mv.type)}</span><b>${esc(mv.name)}</b><small>${TYPES[mv.type].name}　${powLabel(mv)}</small>${effTag(mv)}</button>`;
       })
       .join('')}</div>${backBtn()}`;
     cmd.querySelectorAll('[data-i]').forEach((btn) => (btn.onclick = () => play(b.act({ type: 'move', idx: Number(btn.dataset.i) }))));
@@ -446,7 +480,7 @@ export function runBattleUI(b, { hint = false, onEnd, playerName = '你' }) {
   function pickRevive(itemId) {
     setMsg('要让谁重新站起来？');
     const list = b.p.team.map((m, i) => ({ m, i })).filter(({ m }) => m.hp <= 0);
-    cmd.innerHTML = `<div class="blist">${list.length ? list.map(({ m, i }) => `<button class="lbtn" data-t="${i}"><span class="pimg">${spriteImg(m.sp, { shiny: m.shiny })}</span><span class="nm2">${esc(m.name)}<small>已经倒下</small></span></button>`).join('') : '<p class="empty-tip">没有倒下的精灵。</p>'}</div>${backBtn()}`;
+    cmd.innerHTML = `<div class="blist">${list.length ? list.map(({ m, i }) => `<button class="lbtn" data-t="${i}"><span class="pimg">${spriteImg(m.sp, { shiny: m.shiny })}</span><span class="nm2">${esc(m.name)}<small>已经倒下</small></span></button>`).join('') : '<p class="empty-tip">没有倒下的宝可梦。</p>'}</div>${backBtn()}`;
     cmd.querySelectorAll('[data-t]').forEach((btn) => (btn.onclick = () => play(b.act({ type: 'item', id: itemId, target: Number(btn.dataset.t) }))));
     cmd.querySelector('[data-back]').onclick = showBag;
   }

@@ -13,6 +13,8 @@ const P = {
   check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
   lock: '<rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3M12 14.5v2.5"/>',
   sound: '<path class="f" d="M3.5 9.3h3.3l4.6-3.9a.6.6 0 0 1 1 .46v12.28a.6.6 0 0 1-1 .46l-4.6-3.9H3.5z"/><path d="M15.5 9.2a4 4 0 0 1 0 5.6M18.3 6.6a7.6 7.6 0 0 1 0 10.8"/>',
+  music: '<path d="M9 17.5V6.2l10-2.2v11.3"/><circle class="f" cx="6.6" cy="17.6" r="2.6"/><circle class="f" cx="16.6" cy="15.4" r="2.6"/>',
+  musicOff: '<path d="M9 17.5V6.2l10-2.2v11.3"/><circle class="f" cx="6.6" cy="17.6" r="2.6"/><circle class="f" cx="16.6" cy="15.4" r="2.6"/><path d="M3.5 3.5l17 17"/>',
   mute: '<path class="f" d="M3.5 9.3h3.3l4.6-3.9a.6.6 0 0 1 1 .46v12.28a.6.6 0 0 1-1 .46l-4.6-3.9H3.5z"/><path d="M15.8 9.6l4.8 4.8M20.6 9.6l-4.8 4.8"/>',
   refresh: '<path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3M19.5 4.5v4h-4"/>',
   plus: '<path d="M12 5v14M5 12h14"/>',

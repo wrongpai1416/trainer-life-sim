@@ -18,6 +18,9 @@ import { ballArt, typeChip, typeGlyph } from './art.js';
 import { esc, rich, plain, sheet, toast, confirmBox } from './dom.js';
 import { app, go, register } from './app.js';
 import { soundOn, setSound } from './sound.js';
+import { playMusic, musicOn, setMusic } from './music.js';
+import { ACHIEVEMENTS } from '../data/achievements.js';
+import { flushAchievements } from './achieve-ui.js';
 
 const REGION_SHORT = { kanto: '关东', johto: '城都', hoenn: '丰缘', sinnoh: '神奥', unova: '合众', kalos: '卡洛斯', alola: '阿罗拉', galar: '伽勒尔', paldea: '帕底亚' };
 const GALLERY_WORDS = { player: '你', lead: '伙伴', region: '这片土地', home: '家乡', rival: '劲敌', prof: '博士' };
@@ -41,7 +44,10 @@ register('title', (root) => {
       ? `<button class="btn cont" data-go="ending">回看上一世<small>${esc(ENDINGS[run.ending.id].name)}</small></button>`
       : '';
   root.innerHTML = `<div class="title-screen">
-    <button class="sound-btn" data-sound data-sfx="none" aria-label="音效" aria-pressed="${soundOn()}">${icon(soundOn() ? 'sound' : 'mute')}</button>
+    <div class="title-audio">
+      <button class="sound-btn" data-music data-sfx="none" aria-label="音乐" aria-pressed="${musicOn()}">${icon(musicOn() ? 'music' : 'musicOff')}</button>
+      <button class="sound-btn" data-sound data-sfx="none" aria-label="音效" aria-pressed="${soundOn()}">${icon(soundOn() ? 'sound' : 'mute')}</button>
+    </div>
     <div class="title-ball">${ballArt('ball')}</div>
     <h1 class="logo">${l1 ? `<span class="l1">${esc(l1)}</span>` : ''}<span class="l2">${esc(l2)}</span></h1>
     <p class="subtitle">${esc(CONFIG.subtitle)}</p>
@@ -50,7 +56,8 @@ register('title', (root) => {
       ${cont}
       <div class="tiles">
         <button class="tile-btn" data-go="endings">${icon('scroll')}<span><b>结局图鉴</b><small>已解锁 ${unlocked} / ${total}</small></span></button>
-        <button class="tile-btn" data-go="dex">${icon('book')}<span><b>精灵图鉴</b><small>收服过 ${meta.dexCaught.length} / ${SPECIES_LIST.length}</small></span></button>
+        <button class="tile-btn" data-go="dex">${icon('book')}<span><b>宝可梦图鉴</b><small>收服过 ${meta.dexCaught.length} / ${SPECIES_LIST.length}</small></span></button>
+        <button class="tile-btn" data-go="achievements">${icon('medal')}<span><b>成就</b><small>已解锁 ${ACHIEVEMENTS.filter((a) => (meta.achievements || {})[a.id]).length} / ${ACHIEVEMENTS.length}</small></span></button>
         <button class="tile-btn" data-go="hall">${icon('trophy')}<span><b>名人堂</b><small>${meta.champions ? `当过 ${meta.champions} 次冠军` : '其他玩家的冠军'}</small></span></button>
       </div>
     </div>
@@ -63,6 +70,15 @@ register('title', (root) => {
     sb.innerHTML = icon(soundOn() ? 'sound' : 'mute');
     sb.setAttribute('aria-pressed', String(soundOn()));
   };
+  const mb = root.querySelector('[data-music]');
+  mb.onclick = () => {
+    setMusic(!musicOn());
+    if (musicOn()) playMusic('title');
+    mb.innerHTML = icon(musicOn() ? 'music' : 'musicOff');
+    mb.setAttribute('aria-pressed', String(musicOn()));
+  };
+  playMusic('title');
+  flushAchievements(null);
   root.querySelectorAll('[data-go]').forEach((b) =>
     (b.onclick = async () => {
       const k = b.dataset.go;
@@ -98,6 +114,8 @@ register('ending', (root) => {
     run._newLegacy = res.newLegacy;
     saveRun(run);
   }
+  playMusic('ending');
+  flushAchievements(run);
   const E = ENDINGS[run.ending.id];
   const extra = (run.ending.extra || []).filter((id) => ENDINGS[id]);
   const s = run.stats;
@@ -188,6 +206,7 @@ register('ending', (root) => {
 
 // ───────────── 结局图鉴 ─────────────
 register('endings', (root, opts = {}) => {
+  playMusic(app.run && !app.run.ending && opts.back === 'journey' ? 'journey' : 'title');
   const got = app.meta.endings;
   const list = Object.entries(ENDINGS);
   root.innerHTML = `${bar('结局图鉴', { meta: `${list.filter(([k]) => got[k]).length} / ${list.length}` })}
@@ -220,10 +239,11 @@ function hexChart(stats) {
 }
 
 register('dex', (root, opts = {}) => {
+  playMusic(app.run && !app.run.ending && opts.back === 'journey' ? 'journey' : 'title');
   const meta = app.meta;
   let all = false;
   function render() {
-    root.innerHTML = `${bar('精灵图鉴', { meta: `收服 ${meta.dexCaught.length} / ${SPECIES_LIST.length}` })}
+    root.innerHTML = `${bar('宝可梦图鉴', { meta: `收服 ${meta.dexCaught.length} / ${SPECIES_LIST.length}` })}
     <div class="page">
       <label class="dex-toggle"><input type="checkbox" ${all ? 'checked' : ''} data-all>显示全部（会剧透，换图时用来核对文件名）</label>
       <div class="dex">${SPECIES_LIST.map((s) => {
@@ -266,7 +286,7 @@ function dexDetail(sp) {
     `No.${sp} ${s.name}`,
     `<div class="dd-head">
       <span class="orb" style="--bg:${monBg(sp)}">${spriteImg(sp)}</span>
-      <div><span class="no">No.${sp}${s.legendary ? '　传说精灵' : ''}</span><h3>${esc(s.name)}</h3><div>${typeBadges(sp)}</div>
+      <div><span class="no">No.${sp}${s.legendary ? '　传说宝可梦' : ''}</span><h3>${esc(s.name)}</h3><div>${typeBadges(sp)}</div>
       <p class="file-note">图片文件：sprites/${sp}.png${hasCustomSprite(sp) ? '' : '（现在是占位图）'}</p></div>
     </div>
     <p class="story dd-desc">${esc(s.desc)}</p>
@@ -290,6 +310,7 @@ function champCard(c, mine = false) {
 }
 
 register('hall', (root, opts = {}) => {
+  playMusic(app.run && !app.run.ending && opts.back === 'journey' ? 'journey' : 'title');
   root.innerHTML = `${bar('名人堂')}
   <div class="page">
     <h3 class="sec">${icon('portal')}我派出的队伍</h3><div class="champs" id="mine"><p class="empty-note">读取中……</p></div>
@@ -307,6 +328,20 @@ register('hall', (root, opts = {}) => {
   fetchRecent()
     .then((list) => (recentEl.innerHTML = list.length ? list.map((c) => champCard(c)).join('') : '<p class="empty-note">还没有人派出队伍。当上冠军后，你可以做第一个。</p>'))
     .catch(() => (recentEl.innerHTML = '<p class="empty-note">名人堂需要联网，部署到 Cloudflare 以后就能看到。</p>'));
+});
+
+// ───────────── 成就 ─────────────
+register('achievements', (root, opts = {}) => {
+  playMusic('title');
+  const got = app.meta.achievements || {};
+  const n = ACHIEVEMENTS.filter((a) => got[a.id]).length;
+  root.innerHTML = `${bar('成就', { meta: `${n} / ${ACHIEVEMENTS.length}` })}
+  <div class="page"><div class="medals">${ACHIEVEMENTS.map((a) => {
+    if (got[a.id]) return `<div class="medal g${a.grade || 0}"><span class="emblem">${icon(hasIcon(a.icon) ? a.icon : 'medal')}</span><b>${esc(a.name)}</b><em>${GRADE_NAMES[a.grade || 0]}</em><p class="story">${esc(a.desc)}</p></div>`;
+    if (a.hidden) return `<div class="medal locked g${a.grade || 0}"><span class="emblem">${icon('lock')}</span><b>？？？</b><em>隐藏成就</em><p class="story">${esc(a.hint ? `提示：${a.hint}` : '还没有人告诉过你这件事。')}</p></div>`;
+    return `<div class="medal locked g${a.grade || 0}"><span class="emblem">${icon('lock')}</span><b>${esc(a.name)}</b><em>${GRADE_NAMES[a.grade || 0]}</em><p class="story">${esc(a.desc)}</p></div>`;
+  }).join('')}</div></div>`;
+  root.querySelector('[data-back]').onclick = () => go(opts.back || 'title');
 });
 
 export { clearRun };

@@ -5,7 +5,7 @@ import { ITEMS } from '../data/items.js';
 import { TYPES } from '../data/types.js';
 import { REGIONS } from '../data/regions.js';
 import { advance, choose, createBattle, battleDone, swapMember, depositMember, moveToFront, useItemOutside, evoTargets, PARTY_MAX } from '../core/game.js';
-import { autoMoves } from '../core/monster.js';
+import { autoMoves, validateMoves, evoList } from '../core/monster.js';
 import { saveRun, saveSettings, clearRun, recordEnding } from '../core/store.js';
 import { reportResult } from '../core/api.js';
 import { runBattleUI } from './battle-ui.js';
@@ -16,6 +16,9 @@ import { badgeArt, itemArt, typeGlyph } from './art.js';
 import { $, esc, sheet, confirmBox, toast } from './dom.js';
 import { app, go, register, addTimer } from './app.js';
 import { sfx, soundOn, setSound } from './sound.js';
+import { flushAchievements, unlockNow } from './achieve-ui.js';
+import { playMusic, musicOn, setMusic } from './music.js';
+import { moveSheet } from './moves-ui.js';
 
 /** 新卡片落下时的声音：拍卡声 + 印章声（和 style.css 里 slap / thump 动画的落点对齐） */
 function cardSfx(cards) {
@@ -106,6 +109,7 @@ register('journey', (root, opts = {}) => {
     pendingN = run.pending ? run.pending.card : null;
     header();
     footer();
+    flushAchievements(run);
     requestAnimationFrame(() => {
       const last = tl.lastElementChild;
       if (last) last.scrollIntoView({ behavior: full ? 'auto' : 'smooth', block: 'end' });
@@ -154,6 +158,7 @@ register('journey', (root, opts = {}) => {
       onEnd(bb) {
         battleDone(run, bb);
         persist();
+        playMusic(run.ending ? 'ending' : 'journey');
         render();
         if (app.settings.autoAdvance) startAuto();
       },
@@ -202,6 +207,7 @@ register('journey', (root, opts = {}) => {
     }
   });
 
+  playMusic(run.ending ? 'ending' : 'journey');
   render(true);
   if (opts.fresh && !run.log.length) step();
   if (app.settings.autoAdvance) startAuto();
@@ -211,15 +217,19 @@ register('journey', (root, opts = {}) => {
 function menuSheet(run) {
   const m = sheet('菜单', `<div class="menu-list">
       <button class="btn" data-m="title">${icon('home')}回到标题（进度已自动保存）</button>
-      <button class="btn" data-m="dex">${icon('book')}精灵图鉴</button>
+      <button class="btn" data-m="dex">${icon('book')}宝可梦图鉴</button>
+      <button class="btn" data-m="music" data-sfx="none" aria-pressed="${musicOn()}"></button>
       <button class="btn" data-m="sound" data-sfx="none" aria-pressed="${soundOn()}"></button>
       <button class="btn danger" data-m="abandon">${icon('refresh')}放弃这一世，重新投胎</button>
     </div>
     <p class="fine">这一世的编号：${esc(run.id)}</p>`);
   const soundBtn = m.root.querySelector('[data-m="sound"]');
+  const musicBtn = m.root.querySelector('[data-m="music"]');
   const paintSound = () => {
     soundBtn.innerHTML = `${icon(soundOn() ? 'sound' : 'mute')}音效：${soundOn() ? '开' : '关'}`;
     soundBtn.setAttribute('aria-pressed', String(soundOn()));
+    musicBtn.innerHTML = `${icon(musicOn() ? 'music' : 'musicOff')}音乐：${musicOn() ? '开' : '关'}`;
+    musicBtn.setAttribute('aria-pressed', String(musicOn()));
   };
   paintSound();
   m.root.querySelectorAll('[data-m]').forEach((b) =>
@@ -229,12 +239,18 @@ function menuSheet(run) {
         setSound(!soundOn());
         return paintSound();
       }
+      if (k === 'music') {
+        setMusic(!musicOn());
+        if (musicOn()) playMusic('journey');
+        return paintSound();
+      }
       m.close();
       if (k === 'title') go('title');
       else if (k === 'dex') go('dex', { back: 'journey' });
       else if (k === 'abandon' && (await confirmBox('放弃以后，这一世的进度会被清除。', '放弃', '再想想'))) {
         clearRun();
         app.run = null;
+        unlockNow('abandon');
         go('setup');
       }
     }),
@@ -250,21 +266,23 @@ export function partySheet(run, onChange) {
   function monCard(mon, i) {
     if (mon.isEgg) {
       return `<div class="mon-card"><div class="mon-img" style="--bg:linear-gradient(135deg,#fff7e0 0 50%,#f6ecd0 50%)">${spriteImg(mon.sp, { egg: true })}</div>
-        <div><div class="mon-head"><b>精灵蛋</b></div><p class="mon-desc story">再走 ${Math.max(1, mon.egg)} 段路就会孵化。时不时能感觉到它在动。</p></div></div>`;
+        <div><div class="mon-head"><b>蛋</b></div><p class="mon-desc story">再走 ${Math.max(1, mon.egg)} 段路就会孵化。时不时能感觉到它在动。</p></div></div>`;
     }
     const s = SPECIES[mon.sp];
-    const moves = autoMoves(mon.sp, run.badges);
+    const custom = mon.moves && validateMoves(mon.sp, run.badges, mon.moves);
+    const moves = custom || autoMoves(mon.sp, run.badges);
+    const canEvo = evoList(s).length > 0;
     return `<div class="mon-card ${swapFrom !== null ? 'pick' : ''}">
       <div class="mon-img" style="--bg:${monBg(mon.sp)}">${spriteImg(mon.sp, { shiny: mon.shiny })}</div>
       <div>
-        <div class="mon-head"><b>${mon.shiny ? '闪光' : ''}${esc(s.name)}</b><span class="no">No.${mon.sp}</span>${i === 0 ? '<em class="tagm lead">首发</em>' : ''}${mon.uid === run.starterUid ? '<em class="tagm">初始伙伴</em>' : ''}${mon.origin === 'legacy' ? '<em class="tagm legacy">前世</em>' : ''}</div>
+        <div class="mon-head"><b>${mon.shiny ? '闪光' : ''}${esc(s.name)}</b><span class="no">No.${mon.sp}</span>${i === 0 ? '<em class="tagm lead">首发</em>' : ''}${mon.uid === run.starterUid ? '<em class="tagm">初始伙伴</em>' : ''}${mon.origin === 'legacy' ? '<em class="tagm legacy">前世</em>' : ''}${mon.noEvo && canEvo ? '<em class="tagm">不进化</em>' : ''}</div>
         <div class="mon-types">${typeBadges(mon.sp)}${bondHearts(mon.bond || 0)}</div>
         <div class="moves-row">${moves.map((mid) => `<span class="mv" style="--tc:${TYPES[MOVES[mid].type].color}" title="${esc(moveDesc(MOVES[mid]))}"><span class="dot">${typeGlyph(MOVES[mid].type)}</span>${esc(MOVES[mid].name)}</span>`).join('')}</div>
         <p class="mon-desc story">${esc(s.desc)}</p>
         ${
           swapFrom !== null
             ? `<button class="btn primary small" data-swapto="${i}">${icon('swap')}换下它</button>`
-            : `<div class="mon-btns">${i > 0 ? `<button class="btn small" data-front="${i}">设为首发</button>` : ''}${!inBattle && run.party.filter((x) => !x.isEgg).length > 1 ? `<button class="btn small" data-dep="${i}">去博士那里休息</button>` : ''}</div>`
+            : `<div class="mon-btns"><button class="btn small primary" data-moves="${i}">${icon('swords')}配招${custom ? '（自选）' : ''}</button>${i > 0 ? `<button class="btn small" data-front="${i}">设为首发</button>` : ''}${mon.noEvo && canEvo ? `<button class="btn small" data-evoon="${i}">允许进化</button>` : ''}${!inBattle && run.party.filter((x) => !x.isEgg).length > 1 ? `<button class="btn small" data-dep="${i}">去博士那里休息</button>` : ''}</div>`
         }
       </div>
     </div>`;
@@ -280,12 +298,30 @@ export function partySheet(run, onChange) {
         box.length
           ? `<div class="box-grid">${box
               .map(
-                (mon, j) => `<div class="box-cell ${swapFrom === j ? 'on' : ''}">${spriteImg(mon.sp, { shiny: mon.shiny, egg: mon.isEgg })}<span>${esc(mon.isEgg ? '精灵蛋' : SPECIES[mon.sp].name)}</span>${inBattle ? '' : `<button class="btn small" data-pick="${j}">${run.party.length < PARTY_MAX ? '加入队伍' : '换进队伍'}</button>`}</div>`,
+                (mon, j) => `<div class="box-cell ${swapFrom === j ? 'on' : ''}">${spriteImg(mon.sp, { shiny: mon.shiny, egg: mon.isEgg })}<span>${esc(mon.isEgg ? '蛋' : SPECIES[mon.sp].name)}</span>${inBattle ? '' : `<button class="btn small" data-pick="${j}">${run.party.length < PARTY_MAX ? '加入队伍' : '换进队伍'}</button>`}</div>`,
               )
               .join('')}</div>`
-          : '<p class="empty-note">还没有寄放的精灵。队伍满 6 只以后，新收服的精灵会自动送到这里。</p>'
+          : '<p class="empty-note">还没有寄放的宝可梦。队伍满 6 只以后，新收服的宝可梦会自动送到这里。</p>'
       }`;
     const on = (sel, fn) => m.body.querySelectorAll(sel).forEach((b) => (b.onclick = () => fn(b)));
+    on('[data-moves]', (b) => {
+      const mon = run.party[Number(b.dataset.moves)];
+      if (!mon || mon.isEgg) return;
+      moveSheet(run, mon, () => {
+        saveRun(run);
+        render();
+        onChange();
+      });
+    });
+    on('[data-evoon]', (b) => {
+      const mon = run.party[Number(b.dataset.evoon)];
+      if (!mon) return;
+      delete mon.noEvo;
+      mon.evoCancels = 0;
+      saveRun(run);
+      toast('好的，下次发光时不会再拦着它了', 'sparkle');
+      render();
+    });
     on('[data-front]', (b) => {
       moveToFront(run, Number(b.dataset.front));
       saveRun(run);
@@ -297,7 +333,7 @@ export function partySheet(run, onChange) {
         saveRun(run);
         render();
         onChange();
-      } else toast('队伍里至少要留一只精灵', 'lock');
+      } else toast('队伍里至少要留一只宝可梦', 'lock');
     });
     on('[data-pick]', (b) => {
       const j = Number(b.dataset.pick);
@@ -309,7 +345,7 @@ export function partySheet(run, onChange) {
       render();
     });
     on('[data-swapto]', (b) => {
-      if (!swapMember(run, Number(b.dataset.swapto), swapFrom)) toast('队伍里至少要留一只能战斗的精灵', 'lock');
+      if (!swapMember(run, Number(b.dataset.swapto), swapFrom)) toast('队伍里至少要留一只能战斗的宝可梦', 'lock');
       swapFrom = null;
       saveRun(run);
       render();
@@ -334,7 +370,7 @@ export function bagSheet(run, onChange) {
       const list = evoTargets(run, pickFor);
       m.body.innerHTML = list.length
         ? `<p class="tip">要对谁使用<b class="hl">${esc(it.name)}</b>？</p><div class="box-grid">${list.map((mon) => `<div class="box-cell">${spriteImg(mon.sp)}<span>${esc(SPECIES[mon.sp].name)}</span><button class="btn primary small" data-evo="${mon.uid}">使用</button></div>`).join('')}</div><p style="margin-top:14px"><button class="btn small" data-back>${icon('back')}返回背包</button></p>`
-        : `<p class="empty-note">队伍里没有对<b class="hl">${esc(it.name)}</b>有反应的精灵。</p><p style="margin-top:14px"><button class="btn small" data-back>${icon('back')}返回背包</button></p>`;
+        : `<p class="empty-note">队伍里没有对<b class="hl">${esc(it.name)}</b>有反应的宝可梦。</p><p style="margin-top:14px"><button class="btn small" data-back>${icon('back')}返回背包</button></p>`;
       m.body.querySelector('[data-back]').onclick = () => render();
       m.body.querySelectorAll('[data-evo]').forEach((x) =>
         (x.onclick = () => {
